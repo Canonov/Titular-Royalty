@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-    <TitularRoyalty.PlayerTitleDef Abstract="True" Name="BasePlayerTitle">
+    <TitularRoyalty2.Titles.PlayerTitleDef Abstract="True" Name="BasePlayerTitle">
         <tags>
             <li>PlayerTitle</li>
         </tags>
         <awardThought>GainedTitle</awardThought>
         <lostThought>LostTitle</lostThought>
-    </TitularRoyalty.PlayerTitleDef>
+    </TitularRoyalty2.Titles.PlayerTitleDef>
 
     <!-- Lowest Level -->
-    <TitularRoyalty.PlayerTitleDef Name="TitularRoyalty_BaseTitleLow" ParentName="BasePlayerTitle" Abstract="True">
+    <TitularRoyalty2.Titles.PlayerTitleDef Name="TitularRoyalty_BaseTitleLow" ParentName="BasePlayerTitle" Abstract="True">
         <favorCost>100</favorCost>
         <canBeInherited>False</canBeInherited>
         <changeHeirQuestPoints>1000</changeHeirQuestPoints>
@@ -17,10 +17,10 @@
         <awardWorkerClass>RoyalTitleAwardWorker_Instant</awardWorkerClass>
 
         <titleTier>Lowborn</titleTier>
-    </TitularRoyalty.PlayerTitleDef>
+    </TitularRoyalty2.Titles.PlayerTitleDef>
 
     <!-- The Gentry -->
-    <TitularRoyalty.PlayerTitleDef Name="TitularRoyalty_BaseTitleMid" ParentName="BasePlayerTitle" Abstract="True">
+    <TitularRoyalty2.Titles.PlayerTitleDef Name="TitularRoyalty_BaseTitleMid" ParentName="BasePlayerTitle" Abstract="True">
         <favorCost>100</favorCost>
         <canBeInherited>False</canBeInherited>
         <changeHeirQuestPoints>1000</changeHeirQuestPoints>
@@ -29,10 +29,10 @@
         <minExpectation>Moderate</minExpectation>
 
         <titleTier>Gentry</titleTier>
-    </TitularRoyalty.PlayerTitleDef>
+    </TitularRoyalty2.Titles.PlayerTitleDef>
 
     <!-- Baronet Plus -->
-    <TitularRoyalty.PlayerTitleDef Name="TitularRoyalty_BaseTitleNoble" ParentName="BasePlayerTitle" Abstract="True">
+    <TitularRoyalty2.Titles.PlayerTitleDef Name="TitularRoyalty_BaseTitleNoble" ParentName="BasePlayerTitle" Abstract="True">
         <favorCost>100</favorCost>
         <canBeInherited>False</canBeInherited>
         <changeHeirQuestPoints>1000</changeHeirQuestPoints>
@@ -44,11 +44,11 @@
 
         <TRInheritable>True</TRInheritable>
         <titleTier>LowNoble</titleTier>
-    </TitularRoyalty.PlayerTitleDef>
+    </TitularRoyalty2.Titles.PlayerTitleDef>
 
 
     <!-- Count Level -->
-    <TitularRoyalty.PlayerTitleDef Name="TitularRoyalty_BaseTitleHighNoble" ParentName="BasePlayerTitle" Abstract="True">
+    <TitularRoyalty2.Titles.PlayerTitleDef Name="TitularRoyalty_BaseTitleHighNoble" ParentName="BasePlayerTitle" Abstract="True">
         <favorCost>100</favorCost>
         <canBeInherited>False</canBeInherited>
         <changeHeirQuestPoints>1000</changeHeirQuestPoints>
@@ -81,11 +81,11 @@
 
         <TRInheritable>True</TRInheritable>
         <titleTier>LowNoble</titleTier>
-    </TitularRoyalty.PlayerTitleDef>
+    </TitularRoyalty2.Titles.PlayerTitleDef>
 
 
     <!-- Duke Level -->
-    <TitularRoyalty.PlayerTitleDef Name="TitularRoyalty_BaseTitleDukePlus" ParentName="BasePlayerTitle" Abstract="True">
+    <TitularRoyalty2.Titles.PlayerTitleDef Name="TitularRoyalty_BaseTitleDukePlus" ParentName="BasePlayerTitle" Abstract="True">
         <favorCost>100</favorCost>
         <canBeInherited>False</canBeInherited>
         <changeHeirQuestPoints>1000</changeHeirQuestPoints>
@@ -139,10 +139,10 @@
 
         <TRInheritable>True</TRInheritable>
         <titleTier>HighNoble</titleTier>
-    </TitularRoyalty.PlayerTitleDef>
+    </TitularRoyalty2.Titles.PlayerTitleDef>
 
     <!-- Family of the King / Emperor -->
-    <TitularRoyalty.PlayerTitleDef Name="TitularRoyalty_BaseTitleRoyalFamily" ParentName="BasePlayerTitle" Abstract="True">
+    <TitularRoyalty2.Titles.PlayerTitleDef Name="TitularRoyalty_BaseTitleRoyalFamily" ParentName="BasePlayerTitle" Abstract="True">
         <favorCost>100</favorCost>
         <canBeInherited>False</canBeInherited>
         <changeHeirQuestPoints>1000</changeHeirQuestPoints>
@@ -167,5 +167,5 @@
 
         <TRInheritable>False</TRInheritable>
         <titleTier>Royalty</titleTier>
-    </TitularRoyalty.PlayerTitleDef>
+    </TitularRoyalty2.Titles.PlayerTitleDef>
 </Defs>

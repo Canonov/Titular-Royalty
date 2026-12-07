@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using TitularRoyalty2.Titles;
 using UnityEngine;
 
 namespace TitularRoyalty.Patches;

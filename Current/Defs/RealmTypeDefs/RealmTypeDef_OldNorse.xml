@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-  <TitularRoyalty.RealmTypeDef>
+  <TitularRoyalty2.Titles.RealmTypeDef>
     <defName>RealmType_Norse</defName>
     <label>Old Norse</label>
     <iconPath>UI/Icons/NorseIcon</iconPath>
@@ -132,5 +132,5 @@
         <labelFemale>Hofuðdróttning</labelFemale>
       </li>    
     </titleOverrides>
-  </TitularRoyalty.RealmTypeDef>
+  </TitularRoyalty2.Titles.RealmTypeDef>
 </Defs>

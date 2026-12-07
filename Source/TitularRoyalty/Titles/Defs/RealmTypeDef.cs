@@ -1,8 +1,10 @@
 ﻿//using System; 
 
+using TitularRoyalty;
 using UnityEngine;
+using Resources = TitularRoyalty.Resources;
 
-namespace TitularRoyalty;
+namespace TitularRoyalty2.Titles;
 
 [UsedImplicitly]
 public class RealmTypeDef : Def

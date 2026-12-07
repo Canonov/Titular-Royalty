@@ -62,4 +62,7 @@
     <Using Include="System.Collections.Generic"/>
     <Using Include="JetBrains.Annotations"/>
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Titles\" />
+  </ItemGroup>
 </Project>

@@ -2,6 +2,7 @@
 using System.IO;
 using System.Text;
 using LudeonTK;
+using TitularRoyalty2.Titles;
 using UnityEngine;
 
 namespace TitularRoyalty;

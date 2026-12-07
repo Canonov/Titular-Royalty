@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using TitularRoyalty2.Titles;
 
 namespace TitularRoyalty;
 

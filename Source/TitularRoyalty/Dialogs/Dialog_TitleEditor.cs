@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using TitularRoyalty2.Titles;
+using UnityEngine;
 using Verse.Grammar;
 
 namespace TitularRoyalty;

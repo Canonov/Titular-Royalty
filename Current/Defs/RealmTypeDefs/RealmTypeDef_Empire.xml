@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
 
-  <TitularRoyalty.RealmTypeDef>
+  <TitularRoyalty2.Titles.RealmTypeDef>
     <defName>RealmType_Empire</defName>
     <label>Empire</label>
 
@@ -32,6 +32,6 @@
         <labelFemale>Empress</labelFemale>
       </li>
     </titleOverrides>
-  </TitularRoyalty.RealmTypeDef>
+  </TitularRoyalty2.Titles.RealmTypeDef>
 
 </Defs>

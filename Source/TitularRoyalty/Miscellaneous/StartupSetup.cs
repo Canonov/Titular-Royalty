@@ -1,4 +1,6 @@
-﻿namespace TitularRoyalty;
+﻿using TitularRoyalty2.Titles;
+
+namespace TitularRoyalty;
 
 [StaticConstructorOnStartup, UsedImplicitly]
 public class StartupSetup

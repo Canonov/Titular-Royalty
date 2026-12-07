@@ -3,7 +3,7 @@
 // ReSharper disable InconsistentNaming
 // ReSharper disable UnassignedField.Global
 
-namespace TitularRoyalty;
+namespace TitularRoyalty2.Titles;
 
 [DefOf]
 public static class PlayerTitleDefOf

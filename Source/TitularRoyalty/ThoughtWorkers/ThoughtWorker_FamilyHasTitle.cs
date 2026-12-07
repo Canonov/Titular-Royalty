@@ -1,4 +1,6 @@
-﻿namespace TitularRoyalty.ThoughtWorkers;
+﻿using TitularRoyalty2.Titles;
+
+namespace TitularRoyalty.ThoughtWorkers;
 
 public class ThoughtWorker_FamilyHasTitle : ThoughtWorker
 {

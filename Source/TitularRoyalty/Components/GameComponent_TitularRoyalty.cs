@@ -1,5 +1,7 @@
 ﻿//using System; 
 
+using TitularRoyalty2.Titles;
+
 namespace TitularRoyalty;
 
 [UsedImplicitly]

@@ -1,6 +1,8 @@
 ﻿//using System; 
 
-namespace TitularRoyalty;
+using TitularRoyalty;
+
+namespace TitularRoyalty2.Titles;
 
 public class PlayerTitleDef : RoyalTitleDef
 {
