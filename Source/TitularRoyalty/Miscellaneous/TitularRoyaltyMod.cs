@@ -34,13 +34,14 @@ public class TitularRoyaltyMod : Mod
     private static void ApplyPatches()
     {
         var harmony = new Harmony("com.TitularRoyalty.patches");
+        var assembly = typeof(TitularRoyaltyMod).Assembly;
         
         // Add icons to the Royal Titles
         if (ModLister.HasActiveModWithName("Vanilla Factions Expanded - Empire")) 
-            harmony.PatchCategory("VFEEmpire");
+            harmony.PatchCategory(assembly, "VFEEmpire");
         
         // Apply Patches
-        harmony.PatchAllUncategorized();
+        harmony.PatchAllUncategorized(assembly);
     }
 
     //Name that shows at the top

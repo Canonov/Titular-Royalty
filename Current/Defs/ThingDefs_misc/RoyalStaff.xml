@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <ThingDef ParentName="BaseMeleeWeapon">
+    <defName>TitularRoyalty_Staff</defName>
+    <label>Staff of Royalty</label>
+    <description>A ceremonial staff made of gold and jewels. While it is a solid weapon to bash people with, its main purpose is ceremonial in nature with it being used to grant titles to members of your colony</description>
+    <graphicData>
+      <texPath>Things/Item/Equipment/RoyalScepter</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+    </graphicData>
+    <techLevel>Medieval</techLevel>
+    <tradeability>None</tradeability>
+    <tradeNeverStack>true</tradeNeverStack>
+    <generateCommonality>0</generateCommonality>
+    <generateAllowChance>0</generateAllowChance>
+    <weaponTags inherit="False">
+      <li>TitleGrantingStaff</li>
+    </weaponTags>
+    <weaponClasses>
+      <li>Melee</li>
+    </weaponClasses>
+    <costList>
+      <Gold>8</Gold>
+    </costList>
+    <recipeMaker>
+      <researchPrerequisite>Smithing</researchPrerequisite>
+      <skillRequirements>
+        <Crafting>6</Crafting>
+      </skillRequirements>
+    </recipeMaker>
+    <statBases>
+      <MarketValue>100</MarketValue>
+      <Mass>1.2</Mass>
+      <WorkToMake>12000</WorkToMake>
+    </statBases>
+    <equippedAngleOffset>-65</equippedAngleOffset>
+    <tools>
+      <li>
+        <label>head</label>
+        <labelUsedInLogging>false</labelUsedInLogging>
+        <capacities>
+          <li>Blunt</li>
+        </capacities>
+        <power>12</power>
+        <cooldownTime>2.6</cooldownTime>
+      </li>
+    </tools>
+    <comps inherit="False">
+      <li Class="CompProperties_EquippableAbility">
+        <abilityDef>TitularRoyalty_Ability_GrantTitle</abilityDef>
+      </li>
+      <li Class="CompProperties_Forbiddable"/>
+    </comps>
+  </ThingDef>
+
+</Defs>
