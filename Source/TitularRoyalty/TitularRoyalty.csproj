@@ -1,36 +1,52 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Authors>Canonov</Authors>
-    <Copyright>Copyright © Canonov 2025</Copyright>
-    <AssemblyVersion>1.9.0.0</AssemblyVersion>
-    <FileVersion>1.9.0.0</FileVersion>
-    
     <TargetFramework>net10.0</TargetFramework>
     <LangVersion>preview</LangVersion>
     
-    <OutDir>..\..\Current\Assemblies\</OutDir>
-    <PlatformTarget>AnyCPU</PlatformTarget>
+    <OutDir>../../Current/Assemblies/</OutDir>
+    
     <Optimize>true</Optimize>
-    <EnableNETAnalyzers>True</EnableNETAnalyzers>
-    <AnalysisLevel>preview-recommended</AnalysisLevel>
     <DebugSymbols>true</DebugSymbols>
-    <DebugType>portable</DebugType>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <NoWarn>$(NoWarn);CA1707;CA1051</NoWarn>
+    <DebugType>embedded</DebugType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+
+    <RootNamespace>TitularRoyalty2</RootNamespace>
+    <OutputType>Library</OutputType>
+
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">/mnt/nu-nvme/SteamLibrary/steamapps/common/RimWorld</RimWorldDir>
   </PropertyGroup>
+
+  <!-- Assembly Info -->
+  <PropertyGroup>
+    <AssemblyName>TitularRoyalty</AssemblyName>
+    <AssemblyVersion>2.0.0.0</AssemblyVersion>
+    <FileVersion>2.0.0.0</FileVersion>
+    <Copyright>Copyright © Canonov 2026</Copyright>
+    <Authors>Canonov</Authors>
+    <Product>Titular Royalty</Product>
+  </PropertyGroup>
+
+  <!-- Packages -->
   <ItemGroup>
     <Reference Include="Assembly-CSharp">
-      <HintPath>..\..\..\..\Assembly-CSharp.dll</HintPath>
-      <Private>False</Private>
+      <HintPath>$(RimWorldDir)/Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Waylith">
+      <HintPath>$(RimWorldDir)/Waylith.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Waylith.Injection">
+      <HintPath>$(RimWorldDir)/Waylith.Injection.dll</HintPath>
+      <Private>false</Private>
     </Reference>
     <Reference Include="UnityStubs">
-      <HintPath>..\..\..\..\UnityStubs.dll</HintPath>
-      <Private>False</Private>
+      <HintPath>$(RimWorldDir)/UnityStubs.dll</HintPath>
+      <Private>false</Private>
     </Reference>
   </ItemGroup>
   
-  <!-- Other References -->
   <ItemGroup>
     <!--<PackageReference Include="Krafs.Rimworld.Ref" Version="1.6.*-*" />-->
     <PackageReference Include="Lib.Harmony" Version="3.0.*-*" ExcludeAssets="runtime" />
