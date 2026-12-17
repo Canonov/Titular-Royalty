@@ -1,46 +1,45 @@
-﻿//using System; 
+namespace TitularRoyalty.Titles.Defs;
 
-using TitularRoyalty;
-
-namespace TitularRoyalty2.Titles;
-
-public class PlayerTitleDef : RoyalTitleDef
+/// <summary>A reusable royal title referenced by vanilla pawn royalty trackers.</summary>
+public sealed class PlayerTitleDef : RoyalTitleDef
 {
     public string iconName;
-    public bool TRInheritable;
-    public TitleTiers titleTier = TitleTiers.Lowborn;
+    public TitleTiers titleTier;
 
-    public RoyalTitleOverride originalTitleFields; // Assigned via StartupSetup
-
-    public QualityCategory GetApparelQualityfromTier()
+    /// <summary>Clears design state while keeping the generated def identity intact.</summary>
+    public void Reset()
     {
-        //TODO: Move these into xml or something
-        return titleTier switch 
-        {
-            TitleTiers.Gentry => QualityCategory.Poor,
-            TitleTiers.LowNoble => QualityCategory.Normal,
-            TitleTiers.HighNoble => QualityCategory.Good,
-            TitleTiers.Royalty => QualityCategory.Excellent,
-            TitleTiers.Sovereign => QualityCategory.Excellent,
-            _ => QualityCategory.Awful,
-        };
-    }
-
-    public void ResetToDefaultValues()
-    {
-        label = originalTitleFields.label;
-        labelFemale = originalTitleFields.labelFemale;
-
-        titleTier = originalTitleFields.titleTier ?? TitleTiers.Lowborn;
-        TRInheritable = originalTitleFields.TRInheritable ?? false;
-        minExpectation = originalTitleFields.minExpectation;
-        allowDignifiedMeditationFocus = originalTitleFields.allowDignifiedMeditationFocus ?? false;
-
+        label = defName;
+        labelFemale = description = iconName = null;
+        titleTier = default;
+        seniority = favorCost = 0;
+        tags = [];
+        awardThought = lostThought = null;
+        minExpectation = null;
+        requiredMinimumApparelQuality = QualityCategory.Awful;
+        canBeInherited = allowDignifiedMeditationFocus = false;
         ClearCachedData();
     }
 
-    public void UpdateInheritance()
+    /// <summary>Replaces this slot's metadata and effects with the current design and rank.</summary>
+    public void ApplyDesign(TitleDesign design, int seniority)
     {
-        canBeInherited = TRSettings.inheritanceEnabled && TRInheritable;
+        Reset();
+        label = design.label;
+        labelFemale = string.IsNullOrWhiteSpace(design.labelFemale) ? null : design.labelFemale;
+        description = design.description;
+        iconName = design.iconName;
+        titleTier = design.tier;
+        this.seniority = seniority;
+        tags = ["PlayerTitle"];
+        favorCost = 100;
+        awardThought = DefDatabase<ThoughtDef>.GetNamed("GainedTitle");
+        lostThought = DefDatabase<ThoughtDef>.GetNamed("LostTitle");
+
+        bool allowPerks = design.Downside >= design.Tier.minimum && design.Balance >= 0;
+        foreach (var feature in design.features)
+            if (feature.points >= 0 || allowPerks)
+                feature.Apply(this);
+        ClearCachedData();
     }
 }

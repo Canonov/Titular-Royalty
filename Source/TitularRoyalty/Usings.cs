@@ -4,3 +4,5 @@ global using System.Linq;
 global using RimWorld;
 global using Verse;
 global using JetBrains.Annotations;
+global using TitularRoyalty.Titles;
+global using TitularRoyalty.Titles.Defs;

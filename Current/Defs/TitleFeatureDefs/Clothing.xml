@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <TitularRoyalty.Titles.Defs.TitleFeatureCategoryDef>
+    <defName>TR_FeatureCategory_Clothing</defName>
+    <label>Clothing</label>
+    <order>1</order>
+  </TitularRoyalty.Titles.Defs.TitleFeatureCategoryDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_Clothing_Normal</defName>
+    <label>Normal</label>
+    <category>TR_FeatureCategory_Clothing</category>
+    <points>1</points>
+    <description>Minimum apparel quality of Normal</description>
+    <iconPath>TRIcons/RankIcon1</iconPath>
+    <exclusionTags>
+      <li>TR_ApparelQuality</li>
+    </exclusionTags>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_Clothing">
+        <quality>Normal</quality>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_Clothing_Good</defName>
+    <label>Good</label>
+    <category>TR_FeatureCategory_Clothing</category>
+    <points>2</points>
+    <description>Minimum apparel quality of Good</description>
+    <iconPath>TRIcons/RankIcon1</iconPath>
+    <exclusionTags>
+      <li>TR_ApparelQuality</li>
+    </exclusionTags>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_Clothing">
+        <quality>Good</quality>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_Clothing_Excellent</defName>
+    <label>Excellent</label>
+    <category>TR_FeatureCategory_Clothing</category>
+    <points>3</points>
+    <description>Minimum apparel quality of Excellent</description>
+    <iconPath>TRIcons/RankIcon1</iconPath>
+    <exclusionTags>
+      <li>TR_ApparelQuality</li>
+    </exclusionTags>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_Clothing">
+        <quality>Excellent</quality>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+</Defs>

@@ -1,305 +1,45 @@
-﻿using TitularRoyalty2.Titles;
 using UnityEngine;
-using Verse.Grammar;
 
 namespace TitularRoyalty;
 
-public class Dialog_TitleEditor : Window
+/// <summary>Edits a private copy of a title and commits only on acceptance.</summary>
+public sealed class Dialog_TitleEditor : Window
 {
-    public override Vector2 InitialSize => new Vector2(550, 410);
-
-    private const int MaxNameLength = 28;
-
-    private string curName;
-    private string curNameFemale;
-    private string newName;
-    private string newNameFemale;
-
-    private bool isInheritable;
-    private bool allowDignifiedMeditation;
-
-    private string iconName;
-
-    private ExpectationDef minExpectation;
-    private TitleTiers titleTier;
-    
-    private RoyalTitleOverride originalOverrides;
-    private readonly PlayerTitleDef titleDef;
-    private readonly Dialog_ManageTitles manageTitles;
-
-    public Dialog_TitleEditor(PlayerTitleDef titleDef, Dialog_ManageTitles manageTitles)
+    private readonly TitleDesign draft;
+    public override Vector2 InitialSize => new(550, 410);
+    public Dialog_TitleEditor(TitleDesign source)
     {
-        doCloseX = true;
-        forcePause = true;
-        draggable = true;
-        closeOnClickedOutside = true;
-        this.titleDef = titleDef;
-
-        if (manageTitles != null)
-        {
-            this.manageTitles = manageTitles;
-            this.manageTitles.titleEditorOpen = true;
-        }
-
-        originalOverrides = GameComponent_TitularRoyalty.Current.GetCustomTitleOverrideFor(this.titleDef);
-        SetDefaultVariables();
+        draft = source.Copy();
+        doCloseX = forcePause = true;
     }
 
-    public override void PreClose()
+    /// <summary>Draws identity, tier, icon and budget controls and opens the feature picker.</summary>
+    public override void DoWindowContents(Rect rect)
     {
-        base.PreClose();
-        if (manageTitles != null)
+        string Field(string key, float y, string value)
         {
-            manageTitles.titleEditorOpen = false;
+            Widgets.Label(new Rect(0, y, 145, 32), key.Translate());
+            return Widgets.TextField(new Rect(148, y, 310, 30), value ?? "");
         }
-    }
-
-    private void SetDefaultVariables()
-    {
-        if (originalOverrides.label is "None" or null)
+        draft.label = Field("TR_Name", 6, draft.label);
+        draft.labelFemale = Field("TR_Female", 44, draft.labelFemale);
+        draft.description = Field("TR_Description", 82, draft.description);
+        if (Widgets.ButtonText(new Rect(0, 126, 218, 34), draft.Tier.LabelCap))
+            Find.WindowStack.Add(new FloatMenu(DefDatabase<TitleTierDef>.AllDefs.OrderBy(t => t.tier)
+                .Select(t => new FloatMenuOption(t.LabelCap, () => draft.tier = t.tier)).ToList()));
+        if (Widgets.ButtonText(new Rect(230, 126, 228, 34), draft.iconName ?? "TR_Icon".Translate().ToString()))
         {
-            curName = titleDef.label;
-            curNameFemale = titleDef.labelFemale;
-        }
-        else
-        {
-            curName = originalOverrides.label;
-
-            curNameFemale = originalOverrides.labelFemale == "None" ? null : originalOverrides.labelFemale;
-        }
-
-        iconName = originalOverrides.iconName ?? titleDef.iconName;
-        isInheritable = originalOverrides.TRInheritable ?? titleDef.TRInheritable;
-        allowDignifiedMeditation =
-            originalOverrides.allowDignifiedMeditationFocus ?? titleDef.allowDignifiedMeditationFocus;
-        minExpectation = originalOverrides.minExpectation ?? titleDef.minExpectation ?? ExpectationDefOf.ExtremelyLow;
-        titleTier = originalOverrides.titleTier ?? titleDef.titleTier;
-    }
-
-    public override void DoWindowContents(Rect inRect)
-    {
-        /* TITLE */
-        var titleRect = new Rect(4, 0, inRect.width - 8, 40);
-
-        Text.Font = GameFont.Medium;
-        Text.Anchor = TextAnchor.MiddleCenter;
-        Widgets.Label(titleRect, "TR_titleeditor_label".Translate());
-        Text.Font = GameFont.Small;
-        Text.Anchor = TextAnchor.UpperLeft;
-
-        /* CONTENT */
-        var contentRect = new Rect(8, titleRect.yMax + GenUI.GapSmall / 2, inRect.width - 16,
-            inRect.height - (titleRect.yMax + GenUI.GapSmall) - 35);
-        var contentRectVisual = new Rect(contentRect);
-        contentRectVisual.height -= 2;
-        contentRect = contentRect.ContractedBy(2);
-        contentRect.x += 2;
-
-        Widgets.DrawTitleBG(contentRectVisual);
-        Widgets.DrawBox(contentRectVisual, -1, BaseContent.WhiteTex);
-
-        var listingStandard = new Listing_Standard();
-        listingStandard.maxOneColumn = true;
-
-        DrawListing(contentRect, listingStandard);
-
-        /* FINALIZE BUTTONS */
-        float iconWidth = 35;
-        var bottomRect = new Rect(contentRectVisual.xMin, contentRectVisual.yMax + 1, contentRectVisual.width,
-            iconWidth);
-        bottomRect.SplitVertically(iconWidth, out var iconRect, out var bottomRowRect);
-
-        Widgets.DrawTitleBG(bottomRect);
-        Widgets.DrawBox(bottomRect, -1, BaseContent.WhiteTex);
-        Widgets.DrawBox(iconRect, -1, BaseContent.WhiteTex);
-
-        //var buttonsRect = bottomRowRect.RightPart(0.4f);
-        var leftButtonRect = bottomRowRect.LeftHalf();
-        var rightButtonRect = bottomRowRect.RightHalf();
-
-        // Icon
-        if (Widgets.ButtonImage(iconRect, Resources.CustomIcons.TryGetValue(iconName) ?? Resources.GetTitleIcon(titleDef) ?? BaseContent.BadTex))
-        {
-            var menuOptions = new List<FloatMenuOption>
-            {
-                new FloatMenuOption("Default", delegate { iconName = null; },
-                    iconTex: Resources.GetTitleIcon(titleTier, GameComponent_TitularRoyalty.Current.realmTypeDef), iconColor: Color.white)
-            };
-            foreach (string key in Resources.CustomIcons.Keys)
-            {
-                menuOptions.Add(new FloatMenuOption(key, delegate { iconName = key; },
-                    iconTex: Resources.CustomIcons.TryGetValue(key, BaseContent.BadTex), iconColor: Color.white));
-            }
-
-            Find.WindowStack.Add(new FloatMenu(menuOptions));
-        }
-
-        // Reset and Submit Buttons
-        if (Widgets.ButtonText(leftButtonRect, "TR_titleeditor_reset".Translate(), false,
-                overrideTextAnchor: TextAnchor.MiddleCenter))
-        {
-            ResetTitleOverride();
-            Messages.Message("Resetting Title", MessageTypeDefOf.NeutralEvent, false);
-        }
-
-        if (Widgets.ButtonText(rightButtonRect, "TR_titleeditor_submit".Translate(), false,
-                overrideTextAnchor: TextAnchor.MiddleCenter))
-        {
-            TrySubmitTitleChanges();
-            this.Close();
-        }
-    }
-
-    private void DrawListing(Rect contentRect, Listing_Standard listingStandard)
-    {
-        listingStandard.Begin(contentRect);
-
-        // Title Labels
-        var namesRect = listingStandard.GetRect(35 + Text.CalcHeight("TR_titleeditor_title".Translate(), contentRect.width) + 10);
-        DrawTitleNamesRow(namesRect);
-        listingStandard.Gap(GenUI.GapSmall);
-
-        // Dropdowns
-        var dropdownRect = listingStandard.GetRect(35);
-        DrawTiersAndExpectationsDropdowns(dropdownRect);
-        listingStandard.Gap(GenUI.GapSmall);
-
-        // Checkbox Settings
-        listingStandard.Gap(GenUI.GapSmall / 2);
-
-        Text.Anchor = TextAnchor.MiddleCenter;
-        listingStandard.Label("TR_titleeditor_checkboxes_label".Translate());
-        Text.Anchor = TextAnchor.UpperLeft;
-
-        listingStandard.Gap(GenUI.GapSmall / 2);
-
-        var checkboxRect = listingStandard.GetRect(28);
-        DrawDoubleCheckboxRow(checkboxRect, "TR_titleeditor_checkbox_inheritable".Translate(), ref isInheritable,
-            "TR_titleeditor_checkbox_allowmeditationfocus".Translate(), ref allowDignifiedMeditation);
-
-        // End the List
-        listingStandard.End();
-    }
-
-    private void DrawTiersAndExpectationsDropdowns(Rect dropdownRect)
-    {
-        Rect titleTiersRect = dropdownRect.LeftHalf();
-        Rect minExpectationsRect = dropdownRect.RightHalf();
-
-        titleTiersRect.width -= 8;
-        minExpectationsRect.width -= 8;
-        minExpectationsRect.x += 4;
-
-        TooltipHandler.TipRegion(titleTiersRect, new TipSignal("TR_titleeditor_titletier_tooltip".Translate()));
-        TooltipHandler.TipRegion(minExpectationsRect, new TipSignal("TR_titleeditor_expectations_tooltip".Translate()));
-
-        if (Widgets.ButtonText(titleTiersRect, "TR_titleeditor_titletier".Translate(titleTier.ToString())))
-        {
-            List<FloatMenuOption> options = Enum.GetValues<TitleTiers>()
-                .Select(tier => new FloatMenuOption(tier.ToString(), () => { titleTier = tier; }))
-                .ToList();
-
+            var options = Resources.CustomIcons.Select(pair => new FloatMenuOption(pair.Key,
+                () => draft.iconName = pair.Key, pair.Value, Color.white)).ToList();
+            options.Insert(0, new FloatMenuOption("TR_Icon".Translate(), () => draft.iconName = null));
             Find.WindowStack.Add(new FloatMenu(options));
         }
-        if (Widgets.ButtonText(minExpectationsRect, "TR_titleeditor_expectations".Translate(minExpectation.ToStringSafe())))
-        {
-            List<FloatMenuOption> options = DefDatabase<ExpectationDef>.AllDefsListForReading
-                .Select(expectation => new FloatMenuOption(expectation.LabelCap, delegate { minExpectation = expectation; }))
-                .ToList();
-
-            Find.WindowStack.Add(new FloatMenu(options));
-        }
-    }
-
-    private void DrawTitleNamesRow(Rect namesRect)
-    {
-        // Labels
-        Rect labelsRect = namesRect.TopPartPixels(namesRect.height - 35 - (GenUI.GapSmall / 2));
-        labelsRect.y += GenUI.GapSmall / 2;
-        Rect maleLabelRect = labelsRect.LeftHalf();
-        Rect femaleLabelRect = labelsRect.RightHalf();
-
-        Text.Anchor = TextAnchor.MiddleCenter;
-        Widgets.Label(maleLabelRect, "TR_titleeditor_title".Translate());
-        Widgets.Label(femaleLabelRect, "TR_titleeditor_titlefemale".Translate());
-        Text.Anchor = TextAnchor.UpperLeft;
-
-        // Input Rects
-        Rect textFieldsRect = namesRect.BottomPartPixels(35);
-        Rect maleNameRect = textFieldsRect.LeftHalf();
-        Rect femaleNameRect = textFieldsRect.RightHalf();
-
-        maleNameRect.width -= 8;
-        femaleNameRect.width -= 8;
-        femaleNameRect.x += 4;
-
-        // Tooltips
-        TooltipHandler.TipRegion(maleNameRect, new TipSignal("TR_titleeditor_title_tooltip".Translate()));
-        TooltipHandler.TipRegion(femaleNameRect, new TipSignal("TR_titleeditor_titlefemale_tooltip".Translate()));
-
-        // User Input
-        curName = Widgets.TextField(maleNameRect, curName, MaxNameLength);
-        curNameFemale = Widgets.TextField(femaleNameRect, curNameFemale, MaxNameLength);
-        newName = curName?.Trim();
-        newNameFemale = curNameFemale?.Trim();
-    }
-
-    private static void DrawDoubleCheckboxRow(Rect checkboxRect, string checkbox1Label, ref bool checkbox1Value,
-        string checkbox2Label, ref bool checkbox2Value)
-    {
-        Rect leftRect = checkboxRect.LeftHalf();
-        Rect rightRect = checkboxRect.RightHalf();
-
-        leftRect.width -= 8;
-        rightRect.width -= 8;
-        rightRect.x += 4;
-
-        Widgets.CheckboxLabeled(leftRect, checkbox1Label, ref checkbox1Value, placeCheckboxNearText: false);
-        Widgets.CheckboxLabeled(rightRect, checkbox2Label, ref checkbox2Value, placeCheckboxNearText: false);
-    }
-
-    private static bool IsValidName(string name, bool femaleTitle = false)
-    {
-        return (femaleTitle || name.Length != 0) 
-               && name.Length <= MaxNameLength 
-               && !GrammarResolver.ContainsSpecialChars(name);
-    }
-
-    /* APPLY METHODS */
-    private void ResetTitleOverride()
-    {
-        originalOverrides = new RoyalTitleOverride();
-        GameComponent_TitularRoyalty.Current.SaveTitleChange(titleDef, originalOverrides);
-        SetDefaultVariables();
-    }
-
-    private void TrySubmitTitleChanges()
-    {
-        /* LABELS */
-        if (!IsValidName(newName))
-        {
-            Messages.Message("Titular Royalty: Male Title is Invalid, is it nothing?, is it over 64 characters or contains special characters?",
-                MessageTypeDefOf.RejectInput, false);
-            return;
-        }
-        if (!IsValidName(newNameFemale, femaleTitle: true))
-        {
-            Messages.Message("Titular Royalty: Female Title is Invalid, is it over 64 characters or contains special characters?",
-                MessageTypeDefOf.RejectInput, false);
-            return;
-        }
-
-        originalOverrides.label = newName;
-        originalOverrides.labelFemale = newNameFemale == string.Empty ? "None" : newNameFemale;
-
-        /* OTHER */
-        originalOverrides.iconName = iconName.NullOrEmpty() ? originalOverrides.iconName : iconName;
-        originalOverrides.TRInheritable = isInheritable;
-        originalOverrides.titleTier = titleTier;
-        originalOverrides.allowDignifiedMeditationFocus = allowDignifiedMeditation;
-        originalOverrides.minExpectation = minExpectation ?? ExpectationDefOf.Low;
-
-        GameComponent_TitularRoyalty.Current.SetupTitle(titleDef);
-        Messages.Message("Titular Royalty: Change Title Success", MessageTypeDefOf.NeutralEvent, false);
+        if (Widgets.ButtonText(new Rect(0, 172, 458, 34), "TR_Features".Translate()))
+            Find.WindowStack.Add(new Dialog_TitleFeatures(draft));
+        Widgets.Label(new Rect(0, 214, 505, 56), string.Join(", ", draft.features.Select(f => f.LabelCap.ToString())));
+        Widgets.Label(new Rect(0, 270, 505, 52), Dialog_TitleFeatures.Budget(draft));
+        if (Widgets.ButtonText(new Rect(0, 330, 160, 34), "Cancel".Translate())) Close();
+        if (Widgets.ButtonText(new Rect(340, 330, 160, 34), "Accept".Translate(), active: draft.Valid) &&
+            Find.PlayerTitles.Save(draft)) Close();
     }
 }

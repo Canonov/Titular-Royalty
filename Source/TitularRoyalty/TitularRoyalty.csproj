@@ -33,6 +33,7 @@
       <HintPath>$(RimWorldDir)/Assembly-CSharp.dll</HintPath>
       <Private>false</Private>
     </Reference>
+    <Reference Include="RimWorldWaylith.PrepatcherCompat" HintPath="$(RimWorldDir)/RimWorldWaylith.PrepatcherCompat.dll" Private="false" />
     <Reference Include="Waylith">
       <HintPath>$(RimWorldDir)/Waylith.dll</HintPath>
       <Private>false</Private>

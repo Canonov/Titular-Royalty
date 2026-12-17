@@ -1,8 +1,8 @@
-﻿using System.Diagnostics.CodeAnalysis;
-using TitularRoyalty2.Titles;
+using System.Diagnostics.CodeAnalysis;
 
 namespace TitularRoyalty;
 
+/// <summary>Caches titled colonists and resolves family relations and tier-based thought stages.</summary>
 [SuppressMessage("Naming", "CA1707:Identifiers should not contain underscores")]
 public static class TitleThoughtUtility
 {
@@ -36,27 +36,19 @@ public static class TitleThoughtUtility
         }
     }
 
+    /// <summary>Forces the next family thought query to rebuild its holder cache.</summary>
     public static void Notify_TitlesChanged()
     {
         titledPlayerPawnsCacheTick = -999999;
     }
 
-    public static bool TryGetPlayerTitle(Pawn pawn, out PlayerTitleDef titleDef)
-    {
-        titleDef = null;
-
-        if (pawn?.Faction != Faction.OfPlayer || pawn?.royalty == null)
-            return false;
-
-        titleDef = pawn.royalty.GetCurrentTitle(Faction.OfPlayer) as PlayerTitleDef;
-        return titleDef != null;
-    }
-
+    /// <summary>Maps tier ordinal to the matching XML thought stage.</summary>
     public static ThoughtState ThoughtStateForTitle(PlayerTitleDef titleDef)
     {
         return ThoughtState.ActiveAtStage((int)titleDef.titleTier);
     }
 
+    /// <summary>Checks direct family relationships recognized by the family thought.</summary>
     public static bool PawnIsCloseFamily(Pawn pawn, Pawn otherPawn)
     {
         if (pawn == null || otherPawn == null || pawn == otherPawn)
@@ -68,13 +60,14 @@ public static class TitleThoughtUtility
             .Any(relation => CloseFamilyRelations.Contains(relation));
     }
 
+    /// <summary>Collects living titled free colonists on maps and in transit.</summary>
     private static void RebuildTitledPlayerPawnsCache(int ticksGame)
     {
         TitledPlayerPawns.Clear();
         titledPlayerPawnsCacheTick = ticksGame;
 
         foreach (Pawn pawn in PawnsFinder.AllMapsCaravansAndTravellingTransporters_Alive_FreeColonists.Where(pawn =>
-                     TryGetPlayerTitle(pawn, out _)))
+                     pawn.Faction == Faction.OfPlayer && pawn.PlayerTitle != null))
         {
             TitledPlayerPawns.Add(pawn);
         }

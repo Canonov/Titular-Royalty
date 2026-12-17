@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <TitularRoyalty.Titles.Defs.TitleTierDef>
+    <defName>TR_Lowborn</defName>
+    <label>Lowborn</label>
+    <tier>Lowborn</tier>
+    <minimum>0</minimum>
+  </TitularRoyalty.Titles.Defs.TitleTierDef>
+  <TitularRoyalty.Titles.Defs.TitleTierDef>
+    <defName>TR_Gentry</defName>
+    <label>Gentry</label>
+    <tier>Gentry</tier>
+    <minimum>1</minimum>
+  </TitularRoyalty.Titles.Defs.TitleTierDef>
+  <TitularRoyalty.Titles.Defs.TitleTierDef>
+    <defName>TR_LowNoble</defName>
+    <label>Low Noble</label>
+    <tier>LowNoble</tier>
+    <minimum>2</minimum>
+  </TitularRoyalty.Titles.Defs.TitleTierDef>
+  <TitularRoyalty.Titles.Defs.TitleTierDef>
+    <defName>TR_HighNoble</defName>
+    <label>High Noble</label>
+    <tier>HighNoble</tier>
+    <minimum>3</minimum>
+  </TitularRoyalty.Titles.Defs.TitleTierDef>
+  <TitularRoyalty.Titles.Defs.TitleTierDef>
+    <defName>TR_Royalty</defName>
+    <label>Royalty</label>
+    <tier>Royalty</tier>
+    <minimum>4</minimum>
+  </TitularRoyalty.Titles.Defs.TitleTierDef>
+  <TitularRoyalty.Titles.Defs.TitleTierDef>
+    <defName>TR_Sovereign</defName>
+    <label>Sovereign</label>
+    <tier>Sovereign</tier>
+    <minimum>5</minimum>
+  </TitularRoyalty.Titles.Defs.TitleTierDef>
+</Defs>

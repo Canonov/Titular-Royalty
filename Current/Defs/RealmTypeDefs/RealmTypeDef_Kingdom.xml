@@ -1,11 +1,162 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <Defs>
-
-  <TitularRoyalty2.Titles.RealmTypeDef>
+  <TitularRoyalty.Titles.Defs.RealmTypeDef>
     <defName>RealmType_Kingdom</defName>
     <label>Kingdom</label>
-
-    <titleOverrides />
-  </TitularRoyalty2.Titles.RealmTypeDef>
-
+    <titles>
+      <li>
+        <label>Freeholder</label>
+        <tier>Lowborn</tier>
+        <features />
+      </li>
+      <li>
+        <label>Yeoman</label>
+        <tier>Lowborn</tier>
+        <features />
+      </li>
+      <li>
+        <label>Gentleman</label>
+        <labelFemale>Lady</labelFemale>
+        <tier>Lowborn</tier>
+        <features />
+      </li>
+      <li>
+        <label>Squire</label>
+        <tier>Lowborn</tier>
+        <features />
+      </li>
+      <li>
+        <label>Esquire</label>
+        <tier>Gentry</tier>
+        <features>
+          <li>TR_Feature_Expectations_Moderate</li>
+        </features>
+      </li>
+      <li>
+        <label>Knight</label>
+        <labelFemale>Dame</labelFemale>
+        <tier>Gentry</tier>
+        <features>
+          <li>TR_Feature_Expectations_Moderate</li>
+        </features>
+      </li>
+      <li>
+        <label>Knight-banneret</label>
+        <description>Medieval noble honorary title of military nobility. Such knights lead other knights.</description>
+        <tier>Gentry</tier>
+        <features>
+          <li>TR_Feature_Expectations_Moderate</li>
+        </features>
+      </li>
+      <li>
+        <label>Lord Commander</label>
+        <labelFemale>Lady Commander</labelFemale>
+        <description>Medieval noble honorary title of military nobility. The head of the knights of the realm.</description>
+        <tier>Gentry</tier>
+        <features>
+          <li>TR_Feature_Expectations_Moderate</li>
+        </features>
+      </li>
+      <li>
+        <label>Baronet</label>
+        <labelFemale>Baronetess</labelFemale>
+        <tier>Gentry</tier>
+        <features>
+          <li>TR_Feature_Expectations_Moderate</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+        </features>
+      </li>
+      <li>
+        <label>Baron</label>
+        <labelFemale>Baroness</labelFemale>
+        <tier>LowNoble</tier>
+        <features>
+          <li>TR_Feature_Expectations_High</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
+      </li>
+      <li>
+        <label>Viscount</label>
+        <labelFemale>Viscountess</labelFemale>
+        <tier>LowNoble</tier>
+        <features>
+          <li>TR_Feature_Expectations_High</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
+      </li>
+      <li>
+        <label>Count</label>
+        <labelFemale>Countess</labelFemale>
+        <tier>LowNoble</tier>
+        <features>
+          <li>TR_Feature_Expectations_SkyHigh</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
+      </li>
+      <li>
+        <label>Duke</label>
+        <labelFemale>Duchess</labelFemale>
+        <tier>HighNoble</tier>
+        <features>
+          <li>TR_Feature_Expectations_SkyHigh</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
+      </li>
+      <li>
+        <label>Archduke</label>
+        <labelFemale>Archduchess</labelFemale>
+        <tier>HighNoble</tier>
+        <features>
+          <li>TR_Feature_Expectations_SkyHigh</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
+      </li>
+      <li>
+        <label>Prince</label>
+        <labelFemale>Princess</labelFemale>
+        <tier>Royalty</tier>
+        <features>
+          <li>TR_Feature_Expectations_Noble</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
+      </li>
+      <li>
+        <label>Crown Prince</label>
+        <labelFemale>Crown Princess</labelFemale>
+        <description>The Main heir of the Realm.</description>
+        <tier>Royalty</tier>
+        <features>
+          <li>TR_Feature_Expectations_Noble</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
+      </li>
+      <li>
+        <label>Prince Consort</label>
+        <labelFemale>Queen</labelFemale>
+        <description>Spouse of the ruler.</description>
+        <tier>Royalty</tier>
+        <features>
+          <li>TR_Feature_Expectations_Noble</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
+      </li>
+      <li>
+        <label>King</label>
+        <labelFemale>Queen</labelFemale>
+        <description>Ruler of your colony.</description>
+        <tier>Sovereign</tier>
+        <features>
+          <li>TR_Feature_Expectations_Royal</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
+      </li>
+    </titles>
+  </TitularRoyalty.Titles.Defs.RealmTypeDef>
 </Defs>

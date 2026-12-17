@@ -1,136 +1,152 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <Defs>
-  <TitularRoyalty2.Titles.RealmTypeDef>
+  <TitularRoyalty.Titles.Defs.RealmTypeDef>
     <defName>RealmType_Norse</defName>
     <label>Old Norse</label>
     <iconPath>UI/Icons/NorseIcon</iconPath>
-
-    <titleOverrides>
-      <li> <!--Karl-->
-        <titleDef>TitularRoyalty_T_LR_Freeman</titleDef>
-        
+    <titles>
+      <li>
         <label>Karl</label>
-        <labelFemale>None</labelFemale>
+        <tier>Lowborn</tier>
+        <features />
       </li>
-    
-      <li> <!--Bond-->
-        <titleDef>TitularRoyalty_T_LR_Yeoman</titleDef>
-        
+      <li>
         <label>Bond</label>
-        <labelFemale>None</labelFemale>
+        <tier>Lowborn</tier>
+        <features />
       </li>
-    
-      <li> <!--Odalsbond-->
-        <titleDef>TitularRoyalty_T_LR_Gentleman</titleDef>
-        
+      <li>
         <label>Odalsbond</label>
-        <labelFemale>None</labelFemale>
+        <tier>Lowborn</tier>
+        <features />
       </li>
-    
-      <li> <!--Jorufægir-->
-        <titleDef>TitularRoyalty_T_LR_Squire</titleDef>
-        
+      <li>
         <label>Jorufægir</label>
-        <labelFemale>None</labelFemale>
+        <tier>Lowborn</tier>
+        <features />
       </li>
-    
-      <li> <!--Drengr-->
-        <titleDef>TitularRoyalty_T_MR_Esquire</titleDef>
-        
+      <li>
         <label>Drengr</label>
-        <labelFemale>None</labelFemale>
+        <tier>Gentry</tier>
+        <features>
+          <li>TR_Feature_Expectations_Moderate</li>
+        </features>
       </li>
-    
-      <li> <!--Hirdmann-->
-        <titleDef>TitularRoyalty_T_MR_Knight</titleDef>
-        
+      <li>
         <label>Hirdmann</label>
-        <labelFemale>None</labelFemale>
+        <tier>Gentry</tier>
+        <features>
+          <li>TR_Feature_Expectations_Moderate</li>
+        </features>
       </li>
-    
-      <li> <!--Víkingr-->
-        <titleDef>TitularRoyalty_T_MR_Bannerete</titleDef>
-        
+      <li>
         <label>Víkingr</label>
-        <labelFemale>None</labelFemale>
+        <description>Medieval noble honorary title of military nobility. Such knights lead other knights.</description>
+        <tier>Gentry</tier>
+        <features>
+          <li>TR_Feature_Expectations_Moderate</li>
+        </features>
       </li>
-    
-      <li> <!--Varangian-->
-        <titleDef>TitularRoyalty_T_MR_Knight_Commander</titleDef>
-        
+      <li>
         <label>Varangian</label>
-        <labelFemale>None</labelFemale>
+        <description>Medieval noble honorary title of military nobility. The head of the knights of the realm.</description>
+        <tier>Gentry</tier>
+        <features>
+          <li>TR_Feature_Expectations_Moderate</li>
+        </features>
       </li>
-    
-      <li> <!--Huskarl-->
-        <titleDef>TitularRoyalty_T_MR_Baronet</titleDef>
-        
+      <li>
         <label>Huskarl</label>
-        <labelFemale>None</labelFemale>
+        <tier>Gentry</tier>
+        <features>
+          <li>TR_Feature_Expectations_Moderate</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+        </features>
       </li>
-    
-      <li> <!--Thane-->
-        <titleDef>TitularRoyalty_T_HR_Baron</titleDef>
-        
+      <li>
         <label>Thane</label>
-        <labelFemale>None</labelFemale>
+        <tier>LowNoble</tier>
+        <features>
+          <li>TR_Feature_Expectations_High</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-    
-      <li> <!--Merkismenn-->
-        <titleDef>TitularRoyalty_T_HR_Viscount</titleDef>
-        
+      <li>
         <label>Merkismenn</label>
-        <labelFemale>None</labelFemale>
+        <tier>LowNoble</tier>
+        <features>
+          <li>TR_Feature_Expectations_High</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-    
-      <li> <!--Hersir-->
-        <titleDef>TitularRoyalty_T_HR_Count</titleDef>
-        
+      <li>
         <label>Hersir</label>
-        <labelFemale>None</labelFemale>
+        <tier>LowNoble</tier>
+        <features>
+          <li>TR_Feature_Expectations_SkyHigh</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-    
-      <li> <!--Jarl-->
-        <titleDef>TitularRoyalty_T_HR_Duke</titleDef>
-        
+      <li>
         <label>Jarl</label>
-        <labelFemale>None</labelFemale>
+        <tier>HighNoble</tier>
+        <features>
+          <li>TR_Feature_Expectations_SkyHigh</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-    
-      <li> <!--Rig-Jarl-->
-        <titleDef>TitularRoyalty_T_HR_Archduke</titleDef>
-        
+      <li>
         <label>Rig-Jarl</label>
-        <labelFemale>None</labelFemale>
+        <tier>HighNoble</tier>
+        <features>
+          <li>TR_Feature_Expectations_SkyHigh</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-    
-      <li> <!--Oðlingr-->
-        <titleDef>TitularRoyalty_T_RY_Prince</titleDef>
-        
+      <li>
         <label>Oðlingr</label>
-        <labelFemale>None</labelFemale>
+        <tier>Royalty</tier>
+        <features>
+          <li>TR_Feature_Expectations_Noble</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-    
-      <li> <!--Kronoðlingr-->
-        <titleDef>TitularRoyalty_T_RY_CrownPrince</titleDef>
-        
+      <li>
         <label>Kronoðlingr</label>
-        <labelFemale>None</labelFemale>
+        <description>The Main heir of the Realm.</description>
+        <tier>Royalty</tier>
+        <features>
+          <li>TR_Feature_Expectations_Noble</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-    
-      <li> <!--Konungr-->
-        <titleDef>TitularRoyalty_T_RY_Consort</titleDef>
-        
+      <li>
         <label>Konungr</label>
         <labelFemale>Dróttning</labelFemale>
+        <description>Spouse of the ruler.</description>
+        <tier>Royalty</tier>
+        <features>
+          <li>TR_Feature_Expectations_Noble</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-    
-      <li> <!--Konungr-->
-        <titleDef>TitularRoyalty_T_RY_King</titleDef>
-        
+      <li>
         <label>Konungr</label>
         <labelFemale>Hofuðdróttning</labelFemale>
-      </li>    
-    </titleOverrides>
-  </TitularRoyalty2.Titles.RealmTypeDef>
+        <description>Ruler of your colony.</description>
+        <tier>Sovereign</tier>
+        <features>
+          <li>TR_Feature_Expectations_Royal</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
+      </li>
+    </titles>
+  </TitularRoyalty.Titles.Defs.RealmTypeDef>
 </Defs>

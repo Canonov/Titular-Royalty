@@ -1,17 +1,19 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 
 namespace TitularRoyalty.Patches;
 
+/// <summary>Adds the map controls shortcut to title management.</summary>
 [HarmonyPatch]
 public class Patch_AddManageTitlesWidget
 {
-	[HarmonyPatch(typeof(PlaySettings), nameof(PlaySettings.DoPlaySettingsGlobalControls))]
-	[HarmonyPostfix]
-	private static void PlaySettings_DoPlaySettingsGlobalControls_Postfix(WidgetRow row, bool worldView)
-	{
-		if (!worldView && row.ButtonIcon(Resources.TRWidget, "Open Titular Royalty Manager"))
-		{
-			Find.WindowStack.Add(new Dialog_ManageTitles());
-		}
-	}
+    /// <summary>Opens the roster from the map view only.</summary>
+    [HarmonyPatch(typeof(PlaySettings), nameof(PlaySettings.DoPlaySettingsGlobalControls))]
+    [HarmonyPostfix]
+    private static void PlaySettings_DoPlaySettingsGlobalControls_Postfix(WidgetRow row, bool worldView)
+    {
+        if (!worldView && row.ButtonIcon(Resources.TRWidget, "Open Titular Royalty Manager"))
+        {
+            Find.WindowStack.Add(new Dialog_ManageTitles());
+        }
+    }
 }

@@ -1,235 +1,87 @@
-﻿using TitularRoyalty2.Titles;
 using UnityEngine;
 
 namespace TitularRoyalty;
 
-public class Dialog_ManageTitles : Window
+/// <summary>Manages the current roster, realm presets and pawn assignments.</summary>
+public sealed class Dialog_ManageTitles : Window
 {
-    // WINDOW OPTIONS
-    public Vector2 scrollPosition = new Vector2(0, 0); 
-    public override Vector2 InitialSize => new Vector2(475, 720);
+    private Vector2 scroll;
+    private TitleManager Manager => Find.PlayerTitles;
+    public override Vector2 InitialSize => new(475, 720);
 
-    public bool titleEditorOpen;
-
-    // Variables for Updating and Setting the Lists
-    private Listing_Standard TitleList;
-    private Rect ContentRect;
-    private Rect ContentViewRect;
-    private Rect TitleRect;
-    private Rect RealmTypeRect;
-    private Rect RealmTypeButtonRect;
-    private Rect ButtonsRect;
-    private Rect LeftButtonRect;
-    private Rect RightButtonRect;
-    private Vector2 titleListScrollPos = new Vector2(0, 0);
-
-    // CONSTRUCTOR
     public Dialog_ManageTitles()
     {
-        doCloseX = true;
-        forcePause = true;
-        draggable = true;
+        doCloseX = forcePause = true;
     }
-    
-    private void DrawRow(Rect rect, PlayerTitleDef titleDef)
+
+    /// <summary>Lists titles from highest to lowest with movement restricted to the same tier.</summary>
+    public override void DoWindowContents(Rect rect)
     {
-        // Copied from the Area manager lol
-        if (Mouse.IsOver(rect))
+        Widgets.Label(new Rect(0, 0, 380, 30), $"{"TR_Command_managetitles_label".Translate()}   {Manager.Designs.Count} / {TitlePool.Capacity}");
+        if (Manager.Designs.Count < TitlePool.Capacity && Widgets.ButtonText(new Rect(0, 34, 140, 32), "TR_New".Translate()))
+            Find.WindowStack.Add(new Dialog_TitleEditor(new()));
+        if (Widgets.ButtonText(new Rect(145, 34, 140, 32), "TR_Presets".Translate()))
+            Find.WindowStack.Add(new FloatMenu(DefDatabase<RealmTypeDef>.AllDefs.Select(p =>
+                new FloatMenuOption(p.LabelCap, () => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                    "TR_Replace".Translate(p.LabelCap), () => Manager.Replace(p), destructive: true)))).ToList()));
+        if (Widgets.ButtonText(new Rect(290, 34, 145, 32), "TR_Revoke".Translate()))
+            Revoke();
+
+        var rows = Manager.Designs.ToArray();
+        var groups = rows.GroupBy(d => d.tier).Reverse().ToArray();
+        Widgets.BeginScrollView(new Rect(0, 76, rect.width, rect.height - 76), ref scroll,
+            new Rect(0, 0, rect.width - 18, rows.Length * 40 + groups.Length * 30));
+        float y = 0;
+        foreach (var group in groups)
         {
-            GUI.color = Color.grey;
-            Widgets.DrawHighlight(rect);
-            GUI.color = Color.white;
-                
-            // Right Click Options
-            if (Event.current.type == EventType.MouseDown && Event.current.button == 1)
+            Widgets.Label(new Rect(0, y, 400, 28), group.First().Tier.LabelCap);
+            y += 30;
+            foreach (var d in group.Reverse())
             {
-                DoRightClickMenu(titleDef);
+                DrawRow(d, y);
+                y += 40;
             }
         }
-
-        Widgets.BeginGroup(rect);
-
-        var widgetRow = new WidgetRow(0f, (rect.height - 24f) / 2);
-        widgetRow.Gap(4f);
-        widgetRow.Icon(Resources.GetTitleIcon(titleDef) ?? BaseContent.BadTex);
-
-        float width = rect.width - widgetRow.FinalX - 28f
-                      - (Text.CalcSize("TR_managetitles_edit".Translate()).x + 6)
-                      - (Text.CalcSize("TR_managetitles_grant".Translate()).x + 6);
-            
-        widgetRow.Label(titleDef.GetLabelCapForBothGenders(), width, titleDef.GetLabelCapForBothGenders());
-
-        // Edit Button, opens the title editor window
-        if (widgetRow.ButtonText("TR_managetitles_edit".Translate(), active: !titleEditorOpen)) 
-        {
-            Find.WindowStack.Add(new Dialog_TitleEditor(titleDef, this));
-        }
-        // Grant Button, opens a targeter, closes the window and grants the title to who you select
-        if (widgetRow.ButtonText("TR_managetitles_grant".Translate(), active: !titleEditorOpen))
-        {
-            Find.Targeter.BeginTargeting(TargetingParameters.ForColonist(), delegate (LocalTargetInfo targetInfo)
-            {
-                targetInfo.Pawn?.royalty?.SetTitle(Faction.OfPlayer, title: titleDef, grantRewards: true);
-            });
-            this.Close();
-        }
-           
-        Widgets.EndGroup();
-    }
-
-    private void DoRightClickMenu(PlayerTitleDef titleDef)
-    {
-        var menuOptions = new List<FloatMenuOption>
-        {
-            // Grant Title
-            new FloatMenuOption("TR_managetitles_m2option_granttitle".Translate(), delegate
-            {
-                Find.Targeter.BeginTargeting(TargetingParameters.ForColonist(),
-                    action: delegate(LocalTargetInfo targetInfo)
-                    {
-                        targetInfo.Pawn?.royalty?.SetTitle(Faction.OfPlayer, titleDef, true);
-                    });
-                this.Close();
-            }, iconTex: Resources.TRCrownWidget, iconColor: Color.white),
-                    
-            // Edit Title
-            new FloatMenuOption("TR_managetitles_m2option_edittitle".Translate(),
-                action: delegate
-                {
-                    Find.WindowStack.Add(new Dialog_TitleEditor(titleDef, this));
-                },
-                iconTex: TexButton.Rename, iconColor: Color.white),
-                    
-            // Reset Title
-            new FloatMenuOption("TR_managetitles_m2option_resettitle".Translate(),
-                action: delegate
-                {
-                    GameComponent_TitularRoyalty.Current.SaveTitleChange(titleDef, new RoyalTitleOverride());
-                },
-                iconTex: TexButton.RenounceTitle, iconColor: Color.white)
-        };
-
-        Find.WindowStack.Add(new FloatMenu(menuOptions));
-        Event.current.Use();
-    }
-
-    /// <summary>
-    /// (Re)loads the title list
-    /// </summary>
-    private void DrawTitleList()
-    {
-        TitleList.Begin(ContentViewRect);
-        TitleList.ColumnWidth = ContentViewRect.width;
-
-        TitleList.Gap(6f);
-
-        foreach (PlayerTitleDef titleDef in TitleDatabase.TitlesBySeniority)
-        {
-            DrawRow(TitleList.GetRect(28f), titleDef);
-        }
-
-        TitleList.Gap(6f);
-        TitleList.End();
-    }
-
-    private static float GetContentHeight(int rowCount)
-    {
-        float result = 6 * 2; // Gaps
-        result += 28 * rowCount; // Row
-
-        return result;
-    }
-
-    public override void DoWindowContents(Rect inRect)
-    {
-        Text.Font = GameFont.Medium;
-
-        //Title
-        TitleRect = new Rect(4, 17, inRect.width - 8, 40);
-        //Widgets.DrawBox(TitleRect, -2, BaseContent.GreyTex);
-        GenUI.SetLabelAlign(TextAnchor.MiddleCenter);
-        Widgets.Label(TitleRect, "TR_managetitles_title".Translate());
-        //Widgets.DrawTitleBG(TitleRect);
-
-        //RealmType
-        RealmTypeRect = new Rect(4, TitleRect.y + TitleRect.height + 7, inRect.width - 8, 40);
-        Widgets.DrawBox(RealmTypeRect, -2, BaseContent.GreyTex);
-        Widgets.DrawTitleBG(RealmTypeRect);
-
-        //Titleset: 
-        Text.Font = GameFont.Medium;
-        var realmTypeLabelRect = RealmTypeRect.LeftHalf().ContractedBy(4);
-        Widgets.Label(realmTypeLabelRect, "TR_realmtype".Translate() + ":");
-        GenUI.ResetLabelAlign();
-
-        //Button with Dropdown to select titleset
-        RealmTypeButtonRect = RealmTypeRect.RightHalf().ContractedBy(4);
-        var realmTypeOptions = new List<FloatMenuOption>();
-            
-        if (Widgets.ButtonText(RealmTypeButtonRect, GameComponent_TitularRoyalty.Current.realmTypeDef.label, active: !titleEditorOpen)) 
-        {
-            foreach (RealmTypeDef realmTypeDef in DefDatabase<RealmTypeDef>.AllDefsListForReading)
-            {
-                realmTypeOptions.Add(new FloatMenuOption(realmTypeDef.label, delegate
-                {
-                    GameComponent_TitularRoyalty.Current.realmTypeDef = realmTypeDef;
-                    Messages.Message("TR_realmtypechanged_notify".Translate(), MessageTypeDefOf.NeutralEvent);
-                }, realmTypeDef.Icon ? realmTypeDef.Icon : BaseContent.BadTex, Color.white));   
-            }
-            realmTypeOptions = realmTypeOptions.OrderBy(x => x.Label).ToList(); //Sort Alphabetically
-            Find.WindowStack.Add(new FloatMenu(realmTypeOptions));
-        }
-
-        //Box for the Content
-        ContentRect = new Rect(4, RealmTypeRect.y + RealmTypeRect.height + 7, inRect.width - 8, 516);
-        Widgets.DrawTitleBG(ContentRect);
-        Widgets.DrawBox(ContentRect, -2, BaseContent.GreyTex);
-
-        //List of Titles
-        TitleList = new Listing_Standard();
-
-        //Titles List
-        ContentViewRect = new Rect(ContentRect);
-        ContentViewRect.width -= 20f;
-        ContentViewRect.height = GetContentHeight(TitleDatabase.Titles.Count);
-
-        Widgets.BeginScrollView(ContentRect, ref titleListScrollPos, ContentViewRect);
-        DrawTitleList();
         Widgets.EndScrollView();
+    }
 
-        //Buttons - Update Titles, 
-        ButtonsRect = new Rect(ContentRect.xMin, ContentRect.yMax + 7, ContentRect.width, 40);
+    /// <summary>Lists all holders, including off-map pawns, for explicit revocation.</summary>
+    private void Revoke()
+    {
+        var options = TitleUtility.GetHolders()
+            .Select(p => new FloatMenuOption($"{p.LabelShort} ({p.PlayerTitle.label})",
+                () => p.RevokeTitle())).ToList();
+        if (options.Count > 0) Find.WindowStack.Add(new FloatMenu(options));
+        else Messages.Message("TR_NoHolders".Translate(), MessageTypeDefOf.RejectInput);
+    }
 
-        Widgets.DrawTitleBG(ButtonsRect);
-        Widgets.DrawBox(ButtonsRect, -2, BaseContent.GreyTex);
-
-        LeftButtonRect = ButtonsRect.LeftHalf();
-
-        LeftButtonRect.height -= 10;
-        LeftButtonRect.y += 5;
-        LeftButtonRect.width -= 18;
-        LeftButtonRect.x += 8;
-
-        RightButtonRect = ButtonsRect.RightHalf();
-
-        RightButtonRect.height -= 10;
-        RightButtonRect.y += 5;
-        RightButtonRect.width -= 18;
-        RightButtonRect.x += 4;
-
-        // Buttons
-        if (Widgets.ButtonText(LeftButtonRect, "TR_managetitles_update".Translate(), active: !titleEditorOpen))
+    /// <summary>Offers management actions through visible buttons and a context menu.</summary>
+    private void DrawRow(TitleDesign d, float y)
+    {
+        void Edit() => Find.WindowStack.Add(new Dialog_TitleEditor(d));
+        void Delete() => Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+            "TR_DeleteConfirm".Translate(d.label), () => Manager.Delete(d), destructive: true));
+        void Grant()
         {
-            GameComponent_TitularRoyalty.Current.SetupAllTitles();
-            DrawTitleList();
-            Messages.Message("TR_managetitles_update_notif".Translate(), MessageTypeDefOf.NeutralEvent);
+            Close();
+            Find.Targeter.BeginTargeting(TargetingParameters.ForColonist(), target => target.Pawn?.GrantTitle(d.Title));
         }
-        if (Widgets.ButtonText(RightButtonRect, "TR_managetitles_resetcustom".Translate(), active: !titleEditorOpen))
+        var row = new Rect(0, y, 424, 36);
+        Widgets.DrawHighlightIfMouseover(row);
+        if (Mouse.IsOver(row) && Event.current.type == EventType.MouseDown && Event.current.button == 1)
         {
-            GameComponent_TitularRoyalty.Current.ResetTitles();
-            Messages.Message("TR_managetitles_resetcustom_notif".Translate(), MessageTypeDefOf.NeutralEvent);
+            Event.current.Use();
+            Find.WindowStack.Add(new FloatMenu([
+                new("TR_Edit".Translate(), Edit), new("TR_Grant".Translate(), Grant), new("TR_Delete".Translate(), Delete)
+            ]));
         }
-        TooltipHandler.TipRegion(LeftButtonRect, "TR_managetitles_update_tooltip".Translate());
-        TooltipHandler.TipRegion(RightButtonRect, "TR_managetitles_resetcustom_tooltip".Translate());
+        Widgets.DrawTextureFitted(new Rect(0, y, 32, 32), Resources.GetTitleIcon(d.Title), 1);
+        Widgets.Label(new Rect(36, y + 5, 144, 28), d.label.Truncate(142));
+        TooltipHandler.TipRegion(row, d.label + "\n" + d.description);
+        if (Manager.CanMove(d, 1) && Widgets.ButtonText(new Rect(180, y, 30, 32), "↑")) Manager.Move(d, 1);
+        if (Manager.CanMove(d, -1) && Widgets.ButtonText(new Rect(212, y, 30, 32), "↓")) Manager.Move(d, -1);
+        if (Widgets.ButtonText(new Rect(244, y, 52, 32), "TR_Edit".Translate())) Edit();
+        if (Widgets.ButtonText(new Rect(298, y, 60, 32), "TR_Grant".Translate())) Grant();
+        if (Widgets.ButtonText(new Rect(360, y, 64, 32), "TR_Delete".Translate())) Delete();
     }
 }

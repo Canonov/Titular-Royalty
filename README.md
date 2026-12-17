@@ -1,16 +1,24 @@
-# Titular Royalty ![GitHub release (latest by date)](https://img.shields.io/github/v/release/CanonOverseer/Rimworld-Titular-Royalty-Mod) [![RimWorld 1.5-1.6](https://img.shields.io/badge/RimWorld-1.5--1.6-green.svg?longCache=true&style=flat)](http://rimworldgame.com/)
- 
- A mod for Rimworld aiming to add Royalty DLC titles to the player's faction for roleplaying purposes.
+# Titular Royalty
 
-## Features
-- Grant your pawns titles at any throne or with the Staff of Royalty (warranty void if used as bashing weapon)
-- Preset custom title lists, based off real noble or imperial titles
-- Mod Settings to change between title sets and enable or disable certain features
-- Custom Title Names available at any throne or via the debug menu
+Create a title hierarchy for your RimWorld colony. The current version targets RimWorld 1.7 with Royalty and Harmony. The published 1.6 version uses the earlier title system.
 
-## How to use Custom Titles
-1. Use the "Title Manager" button at any Vanilla (patches can be made for modded) Throne, then press rename on the title you want to change, press update titles to refresh the list so it applies in game.
-2. If you subscribed before the update make sure steam has updated the mod, you can tell because the preview image has changed in the modlist
+## Managing titles in RimWorld 1.7
+
+Open the title manager from the map controls or a throne. New colonies start with the Kingdom preset. Each save can have up to 50 titles.
+
+- Choose **New title** or **Edit** to change names, description, icon, tier and features. Accept the editor to save your changes.
+- Each downside point pays for one perk point. Meet the tier minimum and keep the remaining balance at zero or above.
+- Use the arrows to move a title within its tier. Higher tiers always outrank lower tiers.
+- Grant a title from its row or target a pawn with the Staff of Royalty. Use **Revoke title** to remove one.
+- Reassign or revoke all holders before deleting a title. Applying a realm preset replaces the entire list and requires an unheld roster.
+
+Inheritance and clothing requirements are configured per title. Holder and family mood effects apply automatically to eligible pawns.
+
+## Development
+
+See the [1.7 architecture and modding guide](Source/TitularRoyalty/ARCHITECTURE.md) for the save model, class responsibilities and examples of adding features and presets.
+
+## Historical release notes and plans
 
 ## 1.8.1 Hotfix
 - Fixed custom title changes resetting after reloading a save in RimWorld 1.6.

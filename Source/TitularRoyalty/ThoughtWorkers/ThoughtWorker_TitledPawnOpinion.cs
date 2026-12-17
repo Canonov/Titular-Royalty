@@ -1,15 +1,15 @@
-﻿using TitularRoyalty2.Titles;
-
 namespace TitularRoyalty.ThoughtWorkers;
 
+/// <summary>Calculates a colonist’s opinion of another titled pawn.</summary>
 public class ThoughtWorker_TitledPawnOpinion : ThoughtWorker
 {
+    /// <summary>Selects the other pawn’s tier and excludes self-opinion.</summary>
     protected override ThoughtState CurrentSocialStateInternal(Pawn p, Pawn otherPawn)
     {
         if (p == otherPawn || p?.Faction != Faction.OfPlayer)
             return ThoughtState.Inactive;
 
-        return TitleThoughtUtility.TryGetPlayerTitle(otherPawn, out PlayerTitleDef titleDef)
+        return otherPawn?.Faction == Faction.OfPlayer && otherPawn.PlayerTitle is { } titleDef
             ? TitleThoughtUtility.ThoughtStateForTitle(titleDef)
             : ThoughtState.Inactive;
     }

@@ -1,129 +1,157 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <Defs>
-  <TitularRoyalty2.Titles.RealmTypeDef>
+  <TitularRoyalty.Titles.Defs.RealmTypeDef>
     <defName>RealmType_Russian</defName>
     <label>Old Russian</label>
     <description>Older Russian Titles, by Alexey Stukov</description>
-
-    <titleOverrides>
-      <!-- ## Lowborn ## -->
-      <li> <!-- Freeman -->
-        <titleDef>TitularRoyalty_T_LR_Freeman</titleDef>
-
+    <titles>
+      <li>
         <label>Smerd</label>
-        <labelFemale>None</labelFemale>
+        <tier>Lowborn</tier>
+        <features />
       </li>
-      <li> <!-- Yeoman -->
-        <titleDef>TitularRoyalty_T_LR_Yeoman</titleDef>
-
+      <li>
         <label>Grid</label>
-        <labelFemale>None</labelFemale>
+        <tier>Lowborn</tier>
+        <features />
       </li>
-
-      <!-- ## Gentry ## -->
-      <li> <!-- Gentleman -->
-        <titleDef>TitularRoyalty_T_LR_Gentleman</titleDef>
-
+      <li>
         <label>Boyar's Child</label>
         <labelFemale>none</labelFemale>
+        <tier>Lowborn</tier>
+        <features />
       </li>
-      <li> <!-- Squire -->
-        <titleDef>TitularRoyalty_T_LR_Squire</titleDef>
-
+      <li>
         <label>Otrok</label>
-        <labelFemale>None</labelFemale>
+        <tier>Lowborn</tier>
+        <features />
       </li>
-      <li> <!-- Esquire -->
-        <titleDef>TitularRoyalty_T_MR_Esquire</titleDef>
-
+      <li>
         <label>Patrimony</label>
-        <labelFemale>None</labelFemale>
+        <tier>Gentry</tier>
+        <features>
+          <li>TR_Feature_Expectations_Moderate</li>
+        </features>
       </li>
-      <li> <!-- Knight -->
-        <titleDef>TitularRoyalty_T_MR_Knight</titleDef>
-
+      <li>
         <label>Ognishchanin</label>
-        <labelFemale>None</labelFemale>
+        <tier>Gentry</tier>
+        <features>
+          <li>TR_Feature_Expectations_Moderate</li>
+        </features>
       </li>
-      <li> <!-- Knight-Bannerete -->
-        <titleDef>TitularRoyalty_T_MR_Bannerete</titleDef>
-
+      <li>
         <label>Vigilante</label>
-        <labelFemale>None</labelFemale>
+        <description>Medieval noble honorary title of military nobility. Such knights lead other knights.</description>
+        <tier>Gentry</tier>
+        <features>
+          <li>TR_Feature_Expectations_Moderate</li>
+        </features>
       </li>
-      <li> <!-- Knight Commander -->
-        <titleDef>TitularRoyalty_T_MR_Knight_Commander</titleDef>
-
+      <li>
         <label>Bogatyr</label>
-        <labelFemale>None</labelFemale>
+        <description>Medieval noble honorary title of military nobility. The head of the knights of the realm.</description>
+        <tier>Gentry</tier>
+        <features>
+          <li>TR_Feature_Expectations_Moderate</li>
+        </features>
       </li>
-
-      <!-- ## Low Nobility ## -->
-      <li> <!-- Baronet -->
-        <titleDef>TitularRoyalty_T_MR_Baronet</titleDef>
-
+      <li>
         <label>Kmet</label>
-        <labelFemale>None</labelFemale>
+        <tier>Gentry</tier>
+        <features>
+          <li>TR_Feature_Expectations_Moderate</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+        </features>
       </li>
-      <li> <!-- Baron -->
-        <titleDef>TitularRoyalty_T_HR_Baron</titleDef>
-
+      <li>
         <label>Boyar</label>
         <labelFemale>Boyarynya</labelFemale>
+        <tier>LowNoble</tier>
+        <features>
+          <li>TR_Feature_Expectations_High</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-      <li> <!-- Viscount -->
-        <titleDef>TitularRoyalty_T_HR_Viscount</titleDef>
-
+      <li>
         <label>Volostel</label>
-        <labelFemale>None</labelFemale>
+        <tier>LowNoble</tier>
+        <features>
+          <li>TR_Feature_Expectations_High</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-
-      <!-- ## High Nobility ## -->
-      <li> <!-- Count -->
-        <titleDef>TitularRoyalty_T_HR_Count</titleDef>
-
+      <li>
         <label>Posadnik</label>
-        <labelFemale>None</labelFemale>
+        <tier>LowNoble</tier>
+        <features>
+          <li>TR_Feature_Expectations_SkyHigh</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-      <li> <!-- Duke -->
-        <titleDef>TitularRoyalty_T_HR_Duke</titleDef>
-
+      <li>
         <label>Knyaz</label>
         <labelFemale>Knyaginya</labelFemale>
+        <tier>HighNoble</tier>
+        <features>
+          <li>TR_Feature_Expectations_SkyHigh</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-      <li> <!-- Archduke -->
-        <titleDef>TitularRoyalty_T_HR_Archduke</titleDef>
-
+      <li>
         <label>Gospodar</label>
-        <labelFemale>None</labelFemale>
+        <tier>HighNoble</tier>
+        <features>
+          <li>TR_Feature_Expectations_SkyHigh</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-
-      <!-- ## Royalty ## -->
-      <li> <!-- Prince -->
-        <titleDef>TitularRoyalty_T_RY_Prince</titleDef>
-
+      <li>
         <label>Knyazshich</label>
         <labelFemale>Knyazshna</labelFemale>
+        <tier>Royalty</tier>
+        <features>
+          <li>TR_Feature_Expectations_Noble</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-      <li> <!-- Crown Prince -->
-        <titleDef>TitularRoyalty_T_RY_CrownPrince</titleDef>
-
+      <li>
         <label>Crown Knyazshich</label>
         <labelFemale>Crown Knyazshna</labelFemale>
+        <description>The Main heir of the Realm.</description>
+        <tier>Royalty</tier>
+        <features>
+          <li>TR_Feature_Expectations_Noble</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-      <li> <!-- Queen (Consort) -->
-        <titleDef>TitularRoyalty_T_RY_Consort</titleDef>
-
+      <li>
         <label>Great Knyaz</label>
         <labelFemale>Great Knyaginya</labelFemale>
+        <description>Spouse of the ruler.</description>
+        <tier>Royalty</tier>
+        <features>
+          <li>TR_Feature_Expectations_Noble</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-      <li> <!-- King -->
-        <titleDef>TitularRoyalty_T_RY_King</titleDef>
-
+      <li>
         <label>Great Knyaz</label>
         <labelFemale>Great Knyaginya</labelFemale>
+        <description>Ruler of your colony.</description>
+        <tier>Sovereign</tier>
+        <features>
+          <li>TR_Feature_Expectations_Royal</li>
+          <li>TR_Feature_Succession_Inheritable</li>
+          <li>TR_Feature_Privileges_DignifiedMeditation</li>
+        </features>
       </li>
-    </titleOverrides>
-
-  </TitularRoyalty2.Titles.RealmTypeDef>
+    </titles>
+  </TitularRoyalty.Titles.Defs.RealmTypeDef>
 </Defs>

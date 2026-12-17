@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <TitularRoyalty.Titles.Defs.TitleFeatureCategoryDef>
+    <defName>TR_FeatureCategory_Expectations</defName>
+    <label>Expectations</label>
+    <order>0</order>
+  </TitularRoyalty.Titles.Defs.TitleFeatureCategoryDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_Expectations_Moderate</defName>
+    <label>Moderate</label>
+    <category>TR_FeatureCategory_Expectations</category>
+    <points>1</points>
+    <description>Minimum expectations of Moderate</description>
+    <iconPath>TRIcons/RankIcon0</iconPath>
+    <exclusionTags>
+      <li>TR_ExpectationLevel</li>
+    </exclusionTags>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_Expectations">
+        <expectation>Moderate</expectation>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_Expectations_High</defName>
+    <label>High</label>
+    <category>TR_FeatureCategory_Expectations</category>
+    <points>2</points>
+    <description>Minimum expectations of High</description>
+    <iconPath>TRIcons/RankIcon0</iconPath>
+    <exclusionTags>
+      <li>TR_ExpectationLevel</li>
+    </exclusionTags>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_Expectations">
+        <expectation>High</expectation>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_Expectations_Noble</defName>
+    <label>Noble</label>
+    <category>TR_FeatureCategory_Expectations</category>
+    <points>4</points>
+    <description>Minimum expectations of Noble</description>
+    <iconPath>TRIcons/RankIcon0</iconPath>
+    <exclusionTags>
+      <li>TR_ExpectationLevel</li>
+    </exclusionTags>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_Expectations">
+        <expectation>Noble</expectation>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_Expectations_Royal</defName>
+    <label>Royal</label>
+    <category>TR_FeatureCategory_Expectations</category>
+    <points>5</points>
+    <description>Minimum expectations of Royal</description>
+    <iconPath>TRIcons/RankIcon0</iconPath>
+    <exclusionTags>
+      <li>TR_ExpectationLevel</li>
+    </exclusionTags>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_Expectations">
+        <expectation>Royal</expectation>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_Expectations_SkyHigh</defName>
+    <label>SkyHigh</label>
+    <category>TR_FeatureCategory_Expectations</category>
+    <points>3</points>
+    <description>Minimum expectations of SkyHigh</description>
+    <iconPath>TRIcons/RankIcon0</iconPath>
+    <exclusionTags>
+      <li>TR_ExpectationLevel</li>
+    </exclusionTags>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_Expectations">
+        <expectation>SkyHigh</expectation>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+</Defs>

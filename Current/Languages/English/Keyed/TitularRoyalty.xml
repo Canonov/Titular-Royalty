@@ -29,7 +29,6 @@
 
 	<TR_managetitles_update>Update Titles</TR_managetitles_update>
 	<TR_managetitles_update_notif>Titles have been updated</TR_managetitles_update_notif>
-	<TR_managetitles_update_tooltip>Refreshes the title cache and applies your changes, also applies titleset if you've changed the settings.</TR_managetitles_update_tooltip> <!-- CHANGED 1.6: Changed "realmtype" to "titleset" -->
 
 	<TR_managetitles_resetcustom>Reset Titles</TR_managetitles_resetcustom>
 	<TR_managetitles_resetcustom_notif>Custom Titles have been reset, click Update Titles to refresh the list.</TR_managetitles_resetcustom_notif>
@@ -55,17 +54,6 @@
 	<TR_titleeditor_titletier_tooltip>The Tier of the title, this doesnt affect much with custom titles, but it does the default icon.</TR_titleeditor_titletier_tooltip>
 	<TR_titleeditor_expectations>Expectations: {0}</TR_titleeditor_expectations>
 	<TR_titleeditor_expectations_tooltip>The minimum expectations a colonist with this title will have, this only applies if they're conceited for now, though I plan to change this later, might take awhile to apply to existing holders.</TR_titleeditor_expectations_tooltip>
-
-	<!-- Settings Menu -->
-	<TR_modname>Titular Royalty</TR_modname>
-	<TR_miscoptionstitle>Miscellaneous Options</TR_miscoptionstitle>
-	<TR_checkbox_vanillainheritance>Vanilla Inheritance</TR_checkbox_vanillainheritance>
-	<TR_checkbox_needsclothesquality>Clothing Quality</TR_checkbox_needsclothesquality>
-	<TR_checkbox_titleholdermoodbonus>Title Holder Mood Bonus</TR_checkbox_titleholdermoodbonus>
-	<TR_checkbox_familytitlemoodbonus>Family Title Mood Bonus</TR_checkbox_familytitlemoodbonus>
-	<TR_checkbox_needsmealquality>Meal Requirements</TR_checkbox_needsmealquality>
-	<TR_checkbox_disableworkroyals>Disable Worktypes</TR_checkbox_disableworkroyals> <!-- Unused, For Now-->
-	<TR_checkbox_titlegivespermitpoints>Title Permit Points</TR_checkbox_titlegivespermitpoints>
 
 	<!-- Miscellaneous -->
 	<TR_realmtype>Titleset</TR_realmtype> 

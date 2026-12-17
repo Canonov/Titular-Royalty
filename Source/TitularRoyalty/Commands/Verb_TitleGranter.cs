@@ -1,25 +1,24 @@
-﻿//using System;
-
 using Verse.AI;
 using UnityEngine;
 
 namespace TitularRoyalty;
 
+/// <summary>Opens the staff’s title picker for a targeted pawn.</summary>
 [UsedImplicitly] // Used by Staff
 public class Verb_TitleGranter : Verb_CastBase
 {
-	public override Texture2D UIIcon => Resources.CrownIcon;
+    public override Texture2D UIIcon => Resources.CrownIcon;
 
-	public override bool ValidateTarget(LocalTargetInfo target, bool showMessages = true) => true;
+    public override bool ValidateTarget(LocalTargetInfo target, bool showMessages = true) => true;
 
-	protected override bool TryCastShot()
-	{
-		if (!(currentTarget.Thing is Pawn) || currentTarget.Pawn.royalty == null) return false;
-			
-		//Log.Message($"Titular Royalty: Opening title GUI for: {currentTarget.Pawn.Name}");
-		var window = new Dialog_ChooseTitles(currentTarget.Pawn);
-		Find.WindowStack.Add(window);
+    /// <summary>Opens the picker only for a pawn with a royalty tracker.</summary>
+    protected override bool TryCastShot()
+    {
+        if (!(currentTarget.Thing is Pawn) || currentTarget.Pawn.royalty == null) return false;
 
-		return true;
-	}
+        var window = new Dialog_ChooseTitles(currentTarget.Pawn);
+        Find.WindowStack.Add(window);
+
+        return true;
+    }
 }

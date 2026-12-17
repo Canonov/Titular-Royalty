@@ -1,81 +1,41 @@
-﻿using TitularRoyalty2.Titles;
 using UnityEngine;
 
 namespace TitularRoyalty;
 
-public class Dialog_ChooseTitles : Window
+/// <summary>Offers active titles for the pawn targeted by the staff.</summary>
+public sealed class Dialog_ChooseTitles : Window
 {
-    private readonly Pawn chosenPawn;
-    private Vector2 scrollPosition = new Vector2(0, 0);
-    private const int ColumnCount = 1;
+    private readonly Pawn pawn;
+    private Vector2 scroll;
 
     public Dialog_ChooseTitles(Pawn targPawn)
     {
-        chosenPawn = targPawn;
-        doCloseX = true;
-        doCloseButton = true;
-        closeOnClickedOutside = true;
+        pawn = targPawn;
+        doCloseX = doCloseButton = closeOnClickedOutside = true;
     }
-    private static string GetDisplayTitle(RoyalTitleDef titleDef, Gender gender)
-    {
-        // Prince-Consort doesn't fit in the GUI and Queen would show up twice
-        if (titleDef == PlayerTitleDefOf.TitularRoyalty_T_RY_Consort)
-        {
-            if (titleDef.GetLabelFor(gender) == PlayerTitleDefOf.TitularRoyalty_T_RY_King.GetLabelFor(gender))
-                return titleDef.GetLabelFor(gender) + "TR_consort".Translate();
-        }
-        // Only women use different titles
-        if (gender == Gender.Female && titleDef.labelFemale != null)
-            return titleDef.labelFemale;
-        
-        return titleDef.label;
-    }
-    public override Vector2 InitialSize => new Vector2(800f / 4f, 500f);
-    public override void DoWindowContents(Rect inRect)
-    {
-        var outRect = new Rect(inRect);
-        outRect.yMin += 30f;
-        outRect.yMax -= 40f;
-        
-        Text.Font = GameFont.Medium;
-        Text.Anchor = TextAnchor.MiddleCenter;
-        Widgets.Label(new Rect(0, 10, inRect.width, 30f), "TR_choosetitle".Translate()); 
-        Text.Font = GameFont.Small;
-        Text.Anchor = TextAnchor.UpperLeft;
-        var viewRect = new Rect(0f, 30f, outRect.width - 16f, TitleDatabase.Titles.Count / 4 * 128f + 256f);
-        Widgets.BeginScrollView(outRect, ref scrollPosition, viewRect);
 
-        var rectIconFirst = new Rect(10, 20f, 80f, 24f);
-        TooltipHandler.TipRegion(rectIconFirst, "TR_CurrentTitle".Translate());
+    public override Vector2 InitialSize => new(200, 500);
 
-        int i = 0;
-        foreach (PlayerTitleDef title in TitleDatabase.TitlesBySeniority)
+    /// <summary>Grants the selected rank and disambiguates duplicate gendered labels.</summary>
+    public override void DoWindowContents(Rect rect)
+    {
+        Widgets.Label(new Rect(0, 0, rect.width - 24, 30), "TR_choosetitle".Translate());
+        var designs = Find.PlayerTitles.Designs;
+        var view = new Rect(0, 0, rect.width - 18, designs.Count * 34);
+        Widgets.BeginScrollView(new Rect(0, 32, rect.width, rect.height - 78), ref scroll, view);
+        for (int i = 0; i < designs.Count; i++)
         {
-            // work with pair.Key and pair.Value
-            var iconRect = new Rect(
-                32 * (i % ColumnCount) + 10,
-                32 * (i / ColumnCount) + 32f,
-                125f, 32f);
-            i++;
-                    
-            TooltipHandler.TipRegion(iconRect, GetDisplayTitle(title, chosenPawn!.gender));
-            if (Widgets.ButtonText(iconRect, GetDisplayTitle(title, chosenPawn!.gender), drawBackground: true))
-            {
-                if (chosenPawn.royalty != null && chosenPawn.royalty.GetCurrentTitle(Faction.OfPlayer) != title)
-                {
-                    try
-                    {
-                        chosenPawn.royalty.SetTitle(Faction.OfPlayer, title, grantRewards: true, sendLetter: true);
-                        this.Close();
-                    }
-                    catch (NullReferenceException ex)
-                    {
-                        Log.Error($"Titular Royalty: Failed vanilla royalty set title\nException Info: {ex}");
-                    }
-                }
-            }
+            var title = designs[^(i + 1)].Title;
+            var row = new Rect(0, i * 34, view.width, 32);
+            string label = title.GetLabelFor(pawn);
+            if (label != title.label && designs.Any(d => d.Title != title && d.Title.GetLabelFor(pawn) == label))
+                label += $" ({title.label})";
+            TooltipHandler.TipRegion(row, label);
+            if (!Widgets.ButtonText(row, label.Truncate(row.width - 12))) continue;
+            pawn.GrantTitle(title);
+            Close();
+            break;
         }
-            
         Widgets.EndScrollView();
     }
 }

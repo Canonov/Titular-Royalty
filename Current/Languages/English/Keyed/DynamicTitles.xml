@@ -1,0 +1,21 @@
+<LanguageData>
+  <TR_Held>Revoke or reassign titles first. Holders include {0}.</TR_Held>
+  <TR_InvalidPreset>This preset exceeds capacity or has invalid titles.</TR_InvalidPreset>
+  <TR_New>New title</TR_New>
+  <TR_Presets>Realm presets</TR_Presets>
+  <TR_Replace>Replace all titles with the {0} preset?</TR_Replace>
+  <TR_Revoke>Revoke title</TR_Revoke>
+  <TR_NoHolders>No titles are held.</TR_NoHolders>
+  <TR_DeleteConfirm>Delete {0}?</TR_DeleteConfirm>
+  <TR_Edit>Edit</TR_Edit>
+  <TR_Grant>Grant</TR_Grant>
+  <TR_Delete>Delete</TR_Delete>
+  <TR_Name>Title</TR_Name>
+  <TR_Female>Female title</TR_Female>
+  <TR_Description>Description</TR_Description>
+  <TR_Icon>Default tier icon</TR_Icon>
+  <TR_Features>Edit features</TR_Features>
+  <TR_Budget>Downsides {0} (minimum {1})    •    Perk points remaining {2}</TR_Budget>
+  <TR_Search>Search</TR_Search>
+  <TR_Selected>Selected features</TR_Selected>
+</LanguageData>

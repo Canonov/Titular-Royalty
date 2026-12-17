@@ -1,14 +1,11 @@
-﻿using TitularRoyalty2.Titles;
-
 namespace TitularRoyalty.ThoughtWorkers;
 
+/// <summary>Calculates the mood effect of having titled close relatives.</summary>
 public class ThoughtWorker_FamilyHasTitle : ThoughtWorker
 {
+    /// <summary>Uses the highest tier held by an eligible relative.</summary>
     protected override ThoughtState CurrentStateInternal(Pawn p)
     {
-        if (!TRSettings.familyTitleMoodBonus)
-            return ThoughtState.Inactive;
-
         if (p?.Faction != Faction.OfPlayer)
             return ThoughtState.Inactive;
 
@@ -16,8 +13,8 @@ public class ThoughtWorker_FamilyHasTitle : ThoughtWorker
 
         foreach (Pawn otherPawn in TitleThoughtUtility.TitledPlayerPawnsForReading)
         {
-            if (!TitleThoughtUtility.PawnIsCloseFamily(p, otherPawn) ||
-                !TitleThoughtUtility.TryGetPlayerTitle(otherPawn, out PlayerTitleDef titleDef))
+            if (otherPawn.Faction != Faction.OfPlayer || !TitleThoughtUtility.PawnIsCloseFamily(p, otherPawn) ||
+                otherPawn.PlayerTitle is not { } titleDef)
             {
                 continue;
             }

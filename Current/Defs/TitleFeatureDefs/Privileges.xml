@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <TitularRoyalty.Titles.Defs.TitleFeatureCategoryDef>
+    <defName>TR_FeatureCategory_Privileges</defName>
+    <label>Privileges</label>
+    <order>2</order>
+  </TitularRoyalty.Titles.Defs.TitleFeatureCategoryDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_Privileges_DignifiedMeditation</defName>
+    <label>Dignified meditation</label>
+    <category>TR_FeatureCategory_Privileges</category>
+    <points>-1</points>
+    <description>Allows dignified meditation.</description>
+    <iconPath>TRIcons/RankIcon2</iconPath>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_Meditation" />
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+</Defs>

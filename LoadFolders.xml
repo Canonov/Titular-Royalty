@@ -9,5 +9,6 @@
 	<v1.7>
 		<li>/</li>
 		<li>Current</li>
+		<li IfModActive="oskarpotocki.vfe.empire">Current/Mods/VFE_Empire</li>
 	</v1.7>
 </loadFolders>
