@@ -1,7 +1,6 @@
+using TitularRoyalty.UI.Controls;
 using TitularRoyalty.UI.Styling;
 using UnityEngine;
-using T = TitularRoyalty.UI.Styling.TitleTheme;
-using static TitularRoyalty.UI.Controls.TitleWidgets;
 
 namespace TitularRoyalty.UI.Windows;
 
@@ -24,7 +23,7 @@ internal abstract class TitleWindow : Window
     }
 
     protected RectDivider Layout(Rect rect) =>
-        new(rect, ID, Vector2.one * (Compact ? T.CompactGap : T.Gap));
+        new(rect, ID, Vector2.one * (Compact ? TitleTheme.CompactGap : TitleTheme.Gap));
 
     /// <summary>Reserves the header and returns the available area between the crest and close button.</summary>
     protected Rect HeaderArea(ref RectDivider layout, bool crest = false)
@@ -35,7 +34,7 @@ internal abstract class TitleWindow : Window
         if (crest)
         {
             Widgets.DrawTextureFitted(new Rect(row.x, row.center.y - 23, 46, 46), TitleArt.Crest, 1);
-            Widgets.DrawBoxSolid(new Rect(row.x + 57, row.y + 4, 1, row.height - 8), T.Line);
+            Widgets.DrawBoxSolid(new Rect(row.x + 57, row.y + 4, 1, row.height - 8), TitleTheme.Line);
             row.xMin += 69;
         }
         return row;
@@ -50,9 +49,9 @@ internal abstract class TitleWindow : Window
 
     protected static void Caption(Rect rect, string title, string subtitle = null)
     {
-        Label(new Rect(rect.x, rect.center.y - 24, rect.width, 29), title, font: GameFont.Medium);
-        Label(new Rect(rect.x, rect.center.y + 5, rect.width, 19),
-            $"PREVIEW  ·  {subtitle ?? "Simulated changes"}", T.Gold, GameFont.Tiny);
+        TitleWidgets.Label(new Rect(rect.x, rect.center.y - 24, rect.width, 29), title, font: GameFont.Medium);
+        TitleWidgets.Label(new Rect(rect.x, rect.center.y + 5, rect.width, 19),
+            $"PREVIEW  ·  {subtitle ?? "Simulated changes"}", TitleTheme.Gold, GameFont.Tiny);
     }
 
     protected void Header(ref RectDivider layout, string title, string subtitle = null, bool crest = false) =>

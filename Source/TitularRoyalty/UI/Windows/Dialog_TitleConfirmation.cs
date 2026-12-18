@@ -1,7 +1,6 @@
 using TitularRoyalty.UI.Controls;
 using TitularRoyalty.UI.Preview;
 using UnityEngine;
-using static TitularRoyalty.UI.Controls.TitleWidgets;
 
 namespace TitularRoyalty.UI.Windows;
 
@@ -14,23 +13,25 @@ internal sealed class Dialog_TitleConfirmation(string title, string message, str
 
     public override void DoWindowContents(Rect inRect)
     {
-        var layout = Layout(inRect);
+        RectDivider layout = Layout(inRect);
         Header(ref layout, title);
-        var buttons = Layout(layout.NewRow(36, VerticalJustification.Bottom));
-        if (Button(buttons.NewCol(104), "Cancel".Translate())) Close();
-        if (Button(buttons.NewCol(180, HorizontalJustification.Right), confirm,
-            destructive ? ButtonKind.Danger : ButtonKind.Primary, tip: Simulation))
+        RectDivider buttons = Layout(layout.NewRow(36, VerticalJustification.Bottom));
+        if (TitleWidgets.Button(buttons.NewCol(104), "Cancel".Translate()))
+            Close();
+        if (TitleWidgets.Button(buttons.NewCol(180, HorizontalJustification.Right), confirm,
+            destructive ? ButtonKind.Danger : ButtonKind.Primary, tip: TitleWidgets.Simulation))
         {
             Close();
             accepted();
         }
-        Label(layout.NewRow(84), message, wrap: true);
-        if (holders != null) HolderWidgets.List(layout, holders, ref scroll);
+        TitleWidgets.Label(layout.NewRow(84), message, wrap: true);
+        if (holders != null)
+            HolderWidgets.List(layout, holders, ref scroll);
     }
 
     public static void Delete(TitlePreviewSession session, TitleDesign design)
     {
-        var holders = session.Holders(design).ToArray();
+        PreviewPawn[] holders = session.Holders(design).ToArray();
         if (holders.Length != 0)
             Open(new Dialog_TitleConfirmation("TR_UI_Blocked".Translate(),
                 $"To delete {design.label}, revoke or reassign every holder, including those away from Greyhaven.",

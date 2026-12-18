@@ -1,6 +1,5 @@
 using TitularRoyalty.UI.Controls;
 using UnityEngine;
-using T = TitularRoyalty.UI.Styling.TitleTheme;
 
 namespace TitularRoyalty.UI.Styling;
 
@@ -22,16 +21,17 @@ internal static class TitleSurfaces
     {
         if (kind == ButtonKind.Bare)
         {
-            if (hover) Widgets.DrawHighlight(rect);
+            if (hover)
+                Widgets.DrawHighlight(rect);
             return;
         }
         if (!enabled)
         {
-            Widgets.DrawBoxSolidWithOutline(rect, T.Panel, T.Line);
+            Widgets.DrawBoxSolidWithOutline(rect, TitleTheme.Panel, TitleTheme.Line);
             return;
         }
 
-        var tint = kind switch
+        Color tint = kind switch
         {
             ButtonKind.Primary => new Color(.78f, .91f, 1f),
             ButtonKind.Danger => new Color(1f, .52f, .57f),
@@ -39,8 +39,10 @@ internal static class TitleSurfaces
         };
         using (new TextBlock(tint))
         {
-            if (hover) Widgets.DrawButtonGraphic(rect);
-            else Widgets.DrawAtlas(rect, Widgets.ButtonBGAtlas);
+            if (hover)
+                Widgets.DrawButtonGraphic(rect);
+            else
+                Widgets.DrawAtlas(rect, Widgets.ButtonBGAtlas);
         }
     }
 
@@ -48,27 +50,28 @@ internal static class TitleSurfaces
     public static void StaffRow(Rect rect, bool current)
     {
         bool hover = !current && Mouse.IsOver(rect);
-        Widgets.DrawBoxSolidWithOutline(rect, hover ? T.Button : T.Tile, current ? T.Accent : T.Border);
+        Widgets.DrawBoxSolidWithOutline(rect, hover ? TitleTheme.Button : TitleTheme.Tile, current ? TitleTheme.Accent : TitleTheme.Border);
     }
 
     public static void IconTile(Rect rect, bool selected, bool hover, bool feature = false)
     {
         if (feature)
         {
-            Widgets.DrawBoxSolidWithOutline(rect, selected ? T.Selected : T.Tile, T.FeatureBorder, 2);
+            Widgets.DrawBoxSolidWithOutline(rect, selected ? TitleTheme.Selected : TitleTheme.Tile,
+                TitleTheme.FeatureBorder, 2);
             GUI.DrawTexture(rect.ContractedBy(2), fade);
         }
         else
         {
-            Widgets.DrawBoxSolidWithOutline(rect, selected ? T.Selected : T.Tile, T.Line);
+            Widgets.DrawBoxSolidWithOutline(rect, selected ? TitleTheme.Selected : TitleTheme.Tile, TitleTheme.Line);
         }
         if (hover || selected)
-            Widgets.DrawBoxSolidWithOutline(rect, Color.clear, hover ? Color.white : T.Accent, 2);
+            Widgets.DrawBoxSolidWithOutline(rect, Color.clear, hover ? Color.white : TitleTheme.Accent, 2);
     }
 
     public static void BudgetPanel(Rect rect)
     {
-        Widgets.DrawBoxSolid(rect, T.Panel);
-        Widgets.DrawLineHorizontal(rect.x, rect.y, rect.width, T.Accent);
+        Widgets.DrawBoxSolid(rect, TitleTheme.Panel);
+        Widgets.DrawLineHorizontal(rect.x, rect.y, rect.width, TitleTheme.Accent);
     }
 }

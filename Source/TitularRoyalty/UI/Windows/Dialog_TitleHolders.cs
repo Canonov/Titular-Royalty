@@ -1,7 +1,6 @@
 using TitularRoyalty.UI.Controls;
 using TitularRoyalty.UI.Preview;
 using UnityEngine;
-using static TitularRoyalty.UI.Controls.TitleWidgets;
 
 namespace TitularRoyalty.UI.Windows;
 
@@ -14,20 +13,21 @@ internal sealed class Dialog_TitleHolders(TitlePreviewSession session, TitleDesi
 
     public override void DoWindowContents(Rect inRect)
     {
-        var layout = Layout(inRect);
-        var holders = session.Holders(title).ToArray();
+        RectDivider layout = Layout(inRect);
+        PreviewPawn[] holders = session.Holders(title).ToArray();
         string count = holders.Length == 1 ? "1 holder" : $"{holders.Length} holders";
         Header(ref layout, $"{title.label}  ·  {count}");
-        Note(layout.NewRow(40, VerticalJustification.Bottom), note);
+        TitleWidgets.Note(layout.NewRow(40, VerticalJustification.Bottom), note);
         HolderWidgets.List(layout, holders, ref scroll, DrawActions);
     }
 
     private void DrawActions(Rect row, PreviewPawn person)
     {
-        var actions = Layout(row);
-        if (Button(actions.NewCol(66), "TR_UI_Jump".Translate(), enabled: !person.Away, tip: Simulation))
+        RectDivider actions = Layout(row);
+        if (TitleWidgets.Button(actions.NewCol(66), "TR_UI_Jump".Translate(),
+            enabled: !person.Away, tip: TitleWidgets.Simulation))
             note = $"Simulated jump to {person.Name} in Greyhaven.";
-        if (Button(actions, "TR_UI_Revoke".Translate(), ButtonKind.Danger, tip: Simulation))
+        if (TitleWidgets.Button(actions, "TR_UI_Revoke".Translate(), ButtonKind.Danger, tip: TitleWidgets.Simulation))
             Open(new Dialog_TitleConfirmation($"Revoke {title.label} from {person.Name}?",
                 "Only this assignment will be removed. The title and its other holders stay in place.",
                 "TR_UI_Revoke".Translate(), () => session.Assign(person, null)));

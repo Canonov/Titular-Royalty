@@ -15,7 +15,8 @@ internal sealed class TitleWindowDrawing : IWindowDrawing
     public void DoGrayOut(Rect rect)
     {
         // Verse calls this for any other dialog, including the parent of the active window.
-        if (!Find.WindowStack.CurrentWindowGetsInput) standard.DoGrayOut(rect);
+        if (!Find.WindowStack.CurrentWindowGetsInput)
+            standard.DoGrayOut(rect);
     }
     public bool DoCloseButton(Rect rect, string text) => standard.DoCloseButton(rect, text);
     public bool DoClostButtonSmall(Rect rect) => standard.DoClostButtonSmall(rect);

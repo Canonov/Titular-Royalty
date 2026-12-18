@@ -46,7 +46,7 @@ internal sealed class TitlePreviewSession
             preset.titles.Count > TitlePool.Capacity || preset.titles.Any(t => t?.Valid != true))
             return false;
 
-        var incoming = preset.titles.OrderBy(t => t.tier).Reverse().Select(t => t.Copy()).ToList();
+        List<TitleDesign> incoming = preset.titles.OrderBy(t => t.tier).Reverse().Select(t => t.Copy()).ToList();
         Roster.Clear();
         Roster.AddRange(incoming);
         Reveal = Roster.FirstOrDefault();
@@ -57,18 +57,20 @@ internal sealed class TitlePreviewSession
     /// <summary>Preserves holders on edit and puts new or retiered designs first in their tier.</summary>
     public bool Save(TitleDesign original, TitleDesign draft)
     {
-        if (!draft.Valid || (original == null ? Full : !Roster.Contains(original))) return false;
+        if (!draft.Valid || (original == null ? Full : !Roster.Contains(original)))
+            return false;
         if (original != null && original.tier == draft.tier)
             Roster[Roster.IndexOf(original)] = draft;
         else
         {
-            if (original != null) Roster.Remove(original);
+            if (original != null)
+                Roster.Remove(original);
             int index = Roster.FindIndex(t => t.tier <= draft.tier);
             Roster.Insert(index < 0 ? Roster.Count : index, draft);
         }
 
         if (original != null)
-            foreach (var person in Holders(original)) person.Held = draft;
+            foreach (PreviewPawn person in Holders(original)) person.Held = draft;
         Reveal = draft;
         Message = $"Saved {draft.label} in the preview.";
         return true;
@@ -78,7 +80,7 @@ internal sealed class TitlePreviewSession
     {
         if (from == to || from < 0 || from >= Roster.Count || to < 0 || to >= Roster.Count ||
             Roster[from].tier != Roster[to].tier) return;
-        var title = Roster[from];
+        TitleDesign title = Roster[from];
         Roster.RemoveAt(from);
         Roster.Insert(to, title);
         Reveal = title;
@@ -101,7 +103,8 @@ internal sealed class TitlePreviewSession
 
     public void Assign(PreviewPawn person, TitleDesign title)
     {
-        if (title != null && (person.Away || !Roster.Contains(title))) return;
+        if (title != null && (person.Away || !Roster.Contains(title)))
+            return;
         person.Held = title;
         Message = title == null ? $"Revoked {person.Name}’s title." : $"{person.Name} received {person.DisplayName(title)}.";
     }

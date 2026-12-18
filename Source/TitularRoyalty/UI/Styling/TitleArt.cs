@@ -11,7 +11,8 @@ internal static class TitleArt
 
     public static Texture2D Feature(TitleFeatureDef feature)
     {
-        if (string.IsNullOrEmpty(feature.iconPath)) return Resources.CrownIcon;
+        if (string.IsNullOrEmpty(feature.iconPath))
+            return Resources.CrownIcon;
         if (!icons.TryGetValue(feature.iconPath, out var icon))
             icons[feature.iconPath] = icon = ContentFinder<Texture2D>.Get(feature.iconPath, false) ?? Resources.CrownIcon;
         return icon;

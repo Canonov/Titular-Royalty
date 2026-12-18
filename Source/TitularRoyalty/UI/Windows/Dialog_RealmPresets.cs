@@ -1,9 +1,8 @@
 using TitularRoyalty.UI.Controls;
 using TitularRoyalty.UI.Panels;
 using TitularRoyalty.UI.Preview;
+using TitularRoyalty.UI.Styling;
 using UnityEngine;
-using T = TitularRoyalty.UI.Styling.TitleTheme;
-using static TitularRoyalty.UI.Controls.TitleWidgets;
 
 namespace TitularRoyalty.UI.Windows;
 
@@ -39,20 +38,15 @@ internal sealed class Dialog_RealmPresets : TitleWindow
 
     public override void DoWindowContents(Rect inRect)
     {
-        var layout = Layout(inRect);
+        RectDivider layout = Layout(inRect);
         Header(ref layout, "TR_Presets".Translate(), $"Greyhaven  ·  {session.Roster.Count} of {TitlePool.Capacity} titles", true);
         Rect chooser = layout.NewRow(56);
-        Widgets.DrawBoxSolid(chooser, T.Panel);
-        var controls = Layout(chooser.ContractedBy(10));
-        Label(controls.NewCol(90, HorizontalJustification.Right), $"{tiers} tiers", T.Muted, align: TextAnchor.MiddleRight);
-        if (Button(controls, $"{Preset.LabelCap}  ·  {titles.Length} titles    ▾"))
-            Open(new FloatMenu(DefDatabase<RealmTypeDef>.AllDefs.Select(p =>
-                new FloatMenuOption($"{p.LabelCap}  ·  {p.titles?.Count ?? 0}", () => Select(p))).ToList()));
+        DrawChooser(chooser);
 
         DrawReplacement(layout.NewRow(80, VerticalJustification.Bottom));
         if (selected == null)
         {
-            Label(layout, "TR_UI_NoTitles".Translate(), T.Muted);
+            TitleWidgets.Label(layout, "TR_UI_NoTitles".Translate(), TitleTheme.Muted);
             return;
         }
         DrawList(layout.NewCol(layout.Rect.width * .48f, marginOverride: 16));
@@ -67,20 +61,14 @@ internal sealed class Dialog_RealmPresets : TitleWindow
         float y = 0;
         for (int i = 0; i < titles.Length; i++)
         {
-            var title = titles[i];
+            TitleDesign title = titles[i];
             if (i == 0 || titles[i - 1].tier != title.tier)
             {
-                Heading(new Rect(0, y, width, 29), title.Tier.LabelCap);
+                TitleWidgets.Heading(new Rect(0, y, width, 29), title.Tier.LabelCap);
                 y += 32;
             }
-            var row = new Rect(0, y, width, 47);
-            if (selected == title) Widgets.DrawBoxSolidWithOutline(row, T.Selected, T.Accent);
-            else Widgets.DrawHighlightIfMouseover(row);
-            TitleRowWidgets.Identity(new Rect(6, y, width - 42, 47), title);
-            var count = new Rect(width - 34, y, 32, 47);
-            Label(count, title.features.Count.ToString(), T.Muted, GameFont.Tiny, TextAnchor.MiddleCenter);
-            TooltipHandler.TipRegion(count, "TR_UI_Starting".Translate());
-            if (Widgets.ButtonInvisible(row)) selected = title;
+            DrawTitleRow(title, width, y);
+
             y += 49;
         }
         Widgets.EndScrollView();
@@ -88,28 +76,67 @@ internal sealed class Dialog_RealmPresets : TitleWindow
 
     private void DrawReplacement(Rect area)
     {
-        var held = session.People.Where(p => p.Held != null).ToArray();
-        Widgets.DrawBoxSolid(area, T.Panel);
-        var footer = Layout(area.ContractedBy(10));
+        PreviewPawn[] held = session.People.Where(p => p.Held != null).ToArray();
+        Widgets.DrawBoxSolid(area, TitleTheme.Panel);
+        RectDivider footer = Layout(area.ContractedBy(10));
         Rect button = footer.NewCol(170, HorizontalJustification.Right);
-        Label(new Rect(footer.Rect.x, footer.Rect.y, footer.Rect.width, 24), $"Entire preset  ·  {titles.Length} titles");
-        Note(new Rect(footer.Rect.x, footer.Rect.y + 24, footer.Rect.width, 36), error ?? (held.Length > 0
+        TitleWidgets.Label(new Rect(footer.Rect.x, footer.Rect.y, footer.Rect.width, 24), $"Entire preset  ·  {titles.Length} titles");
+        TitleWidgets.Note(new Rect(footer.Rect.x, footer.Rect.y + 24, footer.Rect.width, 36), error ?? (held.Length > 0
             ? $"{held.Length} assignments must be cleared first."
-            : $"Replaces all {session.Roster.Count} current designs. Confirmation required."), error == null ? T.Muted : T.Warning);
-        if (!Button(button.ContractedBy(0, 10), held.Length > 0 ? "TR_UI_Review".Translate() : "TR_UI_Replace".Translate(),
-            ButtonKind.Danger, error == null, Simulation)) return;
+            : $"Replaces all {session.Roster.Count} current designs. Confirmation required."),
+                error == null ? TitleTheme.Muted : TitleTheme.Warning);
+        if (!TitleWidgets.Button(button.ContractedBy(0, 10), held.Length > 0 ? "TR_UI_Review".Translate() : "TR_UI_Replace".Translate(),
+            ButtonKind.Danger, error == null, TitleWidgets.Simulation)) return;
 
+        ConfirmReplacement(held);
+    }
+
+    private void ConfirmReplacement(PreviewPawn[] held)
+    {
         if (held.Length > 0)
-            Open(new Dialog_TitleConfirmation("TR_UI_ReviewHolders".Translate(), "Every title must be unassigned, including caravan members’ titles. " +
+            Open(new Dialog_TitleConfirmation("TR_UI_ReviewHolders".Translate(),
+                "Every title must be unassigned, including caravan members’ titles. " +
                 "Revoking all takes effect immediately, even if you cancel replacement.", $"Revoke all ({held.Length})",
-                () => { foreach (var person in held) session.Assign(person, null); }, held));
+                () =>
+                {
+                    foreach (PreviewPawn person in held)
+                        session.Assign(person, null);
+                }, held));
         else
             Open(new Dialog_TitleConfirmation($"Replace all {session.Roster.Count} titles?",
                 $"{Preset.LabelCap} will load {titles.Length} unassigned titles. All current preview designs and edits will be lost.",
                 "Replace roster", () =>
                 {
-                    if (session.Replace(Preset)) Close();
-                    else error = "Cannot replace this roster. Check holders and preset validity.";
+                    if (session.Replace(Preset))
+                        Close();
+                    else
+                        error = "Cannot replace this roster. Check holders and preset validity.";
                 }));
+    }
+
+    private void DrawChooser(Rect chooser)
+    {
+        Widgets.DrawBoxSolid(chooser, TitleTheme.Panel);
+        RectDivider controls = Layout(chooser.ContractedBy(10));
+        TitleWidgets.Label(controls.NewCol(90, HorizontalJustification.Right), $"{tiers} tiers", TitleTheme.Muted,
+            align: TextAnchor.MiddleRight);
+        if (TitleWidgets.Button(controls, $"{Preset.LabelCap}  ·  {titles.Length} titles    ▾"))
+            Open(new FloatMenu(DefDatabase<RealmTypeDef>.AllDefs.Select(p =>
+                new FloatMenuOption($"{p.LabelCap}  ·  {p.titles?.Count ?? 0}", () => Select(p))).ToList()));
+    }
+
+    private void DrawTitleRow(TitleDesign title, float width, float y)
+    {
+        var row = new Rect(0, y, width, 47);
+        if (selected == title)
+            Widgets.DrawBoxSolidWithOutline(row, TitleTheme.Selected, TitleTheme.Accent);
+        else
+            Widgets.DrawHighlightIfMouseover(row);
+        TitleRowWidgets.Identity(new Rect(6, y, width - 42, 47), title);
+        var count = new Rect(width - 34, y, 32, 47);
+        TitleWidgets.Label(count, title.features.Count.ToString(), TitleTheme.Muted, GameFont.Tiny, TextAnchor.MiddleCenter);
+        TooltipHandler.TipRegion(count, "TR_UI_Starting".Translate());
+        if (Widgets.ButtonInvisible(row))
+            selected = title;
     }
 }

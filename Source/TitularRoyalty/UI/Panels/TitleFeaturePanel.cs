@@ -1,7 +1,6 @@
 using TitularRoyalty.UI.Controls;
+using TitularRoyalty.UI.Styling;
 using UnityEngine;
-using T = TitularRoyalty.UI.Styling.TitleTheme;
-using static TitularRoyalty.UI.Controls.TitleWidgets;
 
 namespace TitularRoyalty.UI.Panels;
 
@@ -20,34 +19,16 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
     {
         clicked = null;
         hint = "TR_UI_PointsHint".Translate();
-        Label(new Rect(area.x, area.y, area.width, 22), "TR_UI_Selected".Translate());
-        area.yMin += 26;
-        float height = Mathf.Clamp(FeatureWidgets.Height(draft.features.Count, area.width - 18, compact),
-            23, compact ? 64 : 114);
-        var chosen = new Rect(area.x, area.y, area.width, height);
-        if (draft.features.Count == 0) Note(chosen, "TR_UI_Choose".Translate());
-        else
-        {
-            var view = new Rect(0, 0, chosen.width - 18, FeatureWidgets.Height(draft.features.Count, chosen.width - 18, compact));
-            Widgets.BeginScrollView(chosen, ref selectedScroll, view);
-            DrawGrid(draft.features, view.width, 0, compact);
-            Widgets.EndScrollView();
-        }
+        DrawSelection(ref area, compact);
+        DrawSearch(ref area);
 
-        area.yMin = chosen.yMax + 6;
-        var search = new Rect(area.xMax - 318, area.y, 243, 31);
-        Label(new Rect(area.x, area.y, area.width - 323, 31), "TR_UI_Available".Translate());
-        string next = Widgets.TextField(search, query ?? "");
-        if (next.Length == 0) Label(search.ContractedBy(5), "TR_UI_Search".Translate(), T.Muted, GameFont.Tiny);
-        if (Button(new Rect(search.xMax + 6, area.y, 69, 31), "TR_UI_Clear".Translate())) next = "";
-        if (query != next) Filter(next);
-        area.yMin += 38;
         var hintRect = new Rect(area.x, area.yMax - 22, area.width, 22);
         area.yMax -= 25;
         DrawLibrary(area);
-        Label(hintRect, hint, T.Muted, GameFont.Tiny);
+        TitleWidgets.Label(hintRect, hint, TitleTheme.Muted, GameFont.Tiny);
         // Delay toggles until both grids have finished iterating over this frame's selection.
-        if (clicked != null) draft.ToggleFeature(clicked);
+        if (clicked != null)
+            draft.ToggleFeature(clicked);
     }
 
     private void Filter(string next)
@@ -56,33 +37,33 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
         libraryScroll = Vector2.zero;
         groups = DefDatabase<TitleFeatureDef>.AllDefs
             .Where(f => f.category != null && f.label.Contains(query, StringComparison.OrdinalIgnoreCase))
-            .GroupBy(f => f.category).OrderBy(g => g.Key.order).Select(g => (g.Key, g.ToArray())).ToArray();
+            .GroupBy(f => f.category)
+            .OrderBy(group => group.Key.order)
+            .Select(group => (group.Key, group.ToArray()))
+            .ToArray();
     }
 
     private void DrawLibrary(Rect area)
     {
         if (groups.Length == 0)
         {
-            Note(area, "TR_UI_NoMatches".Translate());
+            TitleWidgets.Note(area, "TR_UI_NoMatches".Translate());
             return;
         }
         float width = area.width - 18;
-        float height = groups.Sum(g => HeaderHeight + HeaderGap + (folded.Contains(g.Category) ? 0 : FeatureWidgets.Height(g.Choices.Length, width)));
+        float height = groups.Sum(group => HeaderHeight + HeaderGap +
+            (folded.Contains(group.Category) ? 0 : FeatureWidgets.Height(group.Choices.Length, width)));
         libraryScroll.y = Mathf.Clamp(libraryScroll.y, 0, Math.Max(0, height - area.height));
         Widgets.BeginScrollView(area, ref libraryScroll, new Rect(0, 0, width, height));
         float y = 0;
         foreach (var (category, choices) in groups)
         {
             bool closed = folded.Contains(category);
-            var header = new Rect(0, y, width, HeaderHeight);
-            Widgets.DrawHighlightIfMouseover(header);
-            GUI.DrawTexture(new Rect(0, y + 3, 18, 18), closed ? TexButton.Reveal : TexButton.Collapse);
-            var caption = header;
-            caption.xMin += 20;
-            Label(caption, category.LabelCap);
-            if (Widgets.ButtonInvisible(header) && !folded.Add(category)) folded.Remove(category);
+            DrawCategoryHeader(category, closed, width, y);
+
             y += HeaderHeight + HeaderGap;
-            if (closed) continue;
+            if (closed)
+                continue;
             DrawGrid(choices, width, y, false);
             y += FeatureWidgets.Height(choices.Length, width);
         }
@@ -93,16 +74,73 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
     {
         for (int i = 0; i < choices.Count; i++)
         {
-            var tile = FeatureWidgets.Cell(i, width, y, compact);
-            var feature = choices[i];
+            Rect tile = FeatureWidgets.Cell(i, width, y, compact);
+            TitleFeatureDef feature = choices[i];
             bool selected = draft.features.Contains(feature);
-            if (FeatureWidgets.FeatureTile(tile, feature, selected)) clicked = feature;
-            if (!Mouse.IsOver(tile)) continue;
-            var replaced = draft.features.Where(feature.ConflictsWith).ToArray();
-            int delta = (selected ? 0 : feature.points) - replaced.Sum(f => f.points);
-            string action = selected ? $"Remove {feature.LabelCap}" : replaced.Length == 0 ? $"Add {feature.LabelCap}" :
-                "Replaces " + string.Join(", ", replaced.Select(f => f.LabelCap));
-            hint = $"{action}  ·  {delta:+0;-0;0} points  ·  {feature.description}";
+            if (FeatureWidgets.FeatureTile(tile, feature, selected))
+                clicked = feature;
+            if (!Mouse.IsOver(tile))
+                continue;
+            UpdateHint(feature, selected);
         }
+    }
+
+    private void DrawSelection(ref Rect area, bool compact)
+    {
+        TitleWidgets.Label(new Rect(area.x, area.y, area.width, 22), "TR_UI_Selected".Translate());
+        area.yMin += 26;
+        float height = Mathf.Clamp(FeatureWidgets.Height(draft.features.Count, area.width - 18, compact),
+            23, compact ? 64 : 114);
+        var chosen = new Rect(area.x, area.y, area.width, height);
+        if (draft.features.Count == 0)
+            TitleWidgets.Note(chosen, "TR_UI_Choose".Translate());
+        else
+        {
+            var view = new Rect(0, 0, chosen.width - 18, FeatureWidgets.Height(draft.features.Count, chosen.width - 18, compact));
+            Widgets.BeginScrollView(chosen, ref selectedScroll, view);
+            DrawGrid(draft.features, view.width, 0, compact);
+            Widgets.EndScrollView();
+        }
+
+        area.yMin = chosen.yMax + 6;
+    }
+
+    private void DrawSearch(ref Rect area)
+    {
+        var search = new Rect(area.xMax - 318, area.y, 243, 31);
+        TitleWidgets.Label(new Rect(area.x, area.y, area.width - 323, 31), "TR_UI_Available".Translate());
+        string next = Widgets.TextField(search, query ?? "");
+        if (next.Length == 0)
+            TitleWidgets.Label(search.ContractedBy(5), "TR_UI_Search".Translate(), TitleTheme.Muted, GameFont.Tiny);
+        if (TitleWidgets.Button(new Rect(search.xMax + 6, area.y, 69, 31), "TR_UI_Clear".Translate()))
+            next = "";
+        if (query != next)
+            Filter(next);
+        area.yMin += 38;
+    }
+
+    private void DrawCategoryHeader(TitleFeatureCategoryDef category, bool closed, float width, float y)
+    {
+        var header = new Rect(0, y, width, HeaderHeight);
+        Widgets.DrawHighlightIfMouseover(header);
+        GUI.DrawTexture(new Rect(0, y + 3, 18, 18), closed ? TexButton.Reveal : TexButton.Collapse);
+        Rect caption = header;
+        caption.xMin += 20;
+        TitleWidgets.Label(caption, category.LabelCap);
+        if (Widgets.ButtonInvisible(header) && !folded.Add(category))
+            folded.Remove(category);
+    }
+
+    private void UpdateHint(TitleFeatureDef feature, bool selected)
+    {
+        TitleFeatureDef[] replaced = draft.features.Where(feature.ConflictsWith).ToArray();
+        int delta = (selected ? 0 : feature.points) - replaced.Sum(choice => choice.points);
+        string action = selected
+            ? $"Remove {feature.LabelCap}"
+            : replaced.Length == 0
+                ? $"Add {feature.LabelCap}"
+                : "Replaces " + string.Join(", ", replaced.Select(choice => choice.LabelCap));
+
+        hint = $"{action}  ·  {delta:+0;-0;0} points  ·  {feature.description}";
     }
 }

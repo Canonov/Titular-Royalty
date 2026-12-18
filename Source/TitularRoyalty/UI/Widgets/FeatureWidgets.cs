@@ -1,7 +1,5 @@
 using TitularRoyalty.UI.Styling;
 using UnityEngine;
-using T = TitularRoyalty.UI.Styling.TitleTheme;
-using static TitularRoyalty.UI.Controls.TitleWidgets;
 
 namespace TitularRoyalty.UI.Controls;
 
@@ -27,24 +25,10 @@ internal static class FeatureWidgets
         bool hover = Mouse.IsOver(rect);
         TitleSurfaces.IconTile(rect, selected, hover, feature: true);
         var art = new Rect(rect.x + 2, rect.y + 2, rect.width - 4, rect.height - 26);
-        Widgets.DrawTextureFitted(art, TitleArt.Feature(feature), 1);
-        if (selected)
-            Label(new Rect(rect.xMax - 18, rect.y, 18, 20), "✓", T.Accent);
+        DrawArtwork(rect, art, feature, selected);
 
-        using (new TextBlock(GameFont.Small, TextAnchor.LowerCenter, true, Color.white))
-        {
-            float height = Mathf.Min(art.height, Text.LineHeight * 2);
-            var name = new Rect(art.x + 1, art.yMax - height, art.width - 2, height);
-            DrawFeatureName(name, feature.LabelCap.ToString().TruncateHeight(name.width, name.height));
-        }
+        DrawPoints(rect, art.yMax + 10, feature);
 
-        using var style = new TextBlock(GameFont.Tiny);
-        string points = feature.points.ToString("+0;-0;0");
-        float textWidth = Mathf.Ceil(Text.CalcSize(points).x) + 2;
-        float left = rect.center.x - (16 + 3 + textWidth) / 2;
-        float centerY = art.yMax + 10;
-        DrawPointIcon(left, centerY);
-        Label(new Rect(left + 19, centerY - 10, textWidth, 20), points, T.Muted, GameFont.Tiny, TextAnchor.MiddleCenter);
         TooltipHandler.TipRegion(rect, $"{feature.LabelCap}\n{feature.description}");
         return Widgets.ButtonInvisible(rect);
     }
@@ -57,5 +41,30 @@ internal static class FeatureWidgets
         using (new TextBlock(Color.black))
             Widgets.Label(new Rect(rect.x, rect.y + 2, rect.width, rect.height), name);
         Widgets.Label(rect, name);
+    }
+
+    private static void DrawArtwork(Rect rect, Rect art, TitleFeatureDef feature, bool selected)
+    {
+        Widgets.DrawTextureFitted(art, TitleArt.Feature(feature), 1);
+        if (selected)
+            TitleWidgets.Label(new Rect(rect.xMax - 18, rect.y, 18, 20), "✓", TitleTheme.Accent);
+
+        using (new TextBlock(GameFont.Small, TextAnchor.LowerCenter, true, Color.white))
+        {
+            float height = Mathf.Min(art.height, Text.LineHeight * 2);
+            var name = new Rect(art.x + 1, art.yMax - height, art.width - 2, height);
+            DrawFeatureName(name, feature.LabelCap.ToString().TruncateHeight(name.width, name.height));
+        }
+    }
+
+    private static void DrawPoints(Rect rect, float centerY, TitleFeatureDef feature)
+    {
+        using var style = new TextBlock(GameFont.Tiny);
+        string points = feature.points.ToString("+0;-0;0");
+        float textWidth = Mathf.Ceil(Text.CalcSize(points).x) + 2;
+        float left = rect.center.x - (16 + 3 + textWidth) / 2;
+        DrawPointIcon(left, centerY);
+        TitleWidgets.Label(new Rect(left + 19, centerY - 10, textWidth, 20), points,
+            TitleTheme.Muted, GameFont.Tiny, TextAnchor.MiddleCenter);
     }
 }
