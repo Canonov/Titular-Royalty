@@ -1,0 +1,44 @@
+<LanguageData>
+  <TR_UI_ChangeIcon>Change icon</TR_UI_ChangeIcon>
+  <TR_UI_Primary>Primary title</TR_UI_Primary>
+  <TR_UI_Required>Required</TR_UI_Required>
+  <TR_UI_Fallback>Use primary title</TR_UI_Fallback>
+  <TR_UI_Tier>Tier</TR_UI_Tier>
+  <TR_UI_Optional>Optional</TR_UI_Optional>
+  <TR_UI_Auto>Automatic</TR_UI_Auto>
+  <TR_UI_RankIcons>Rank insignia</TR_UI_RankIcons>
+  <TR_UI_Icon>Title icon</TR_UI_Icon>
+  <TR_UI_Available>Available features</TR_UI_Available>
+  <TR_UI_Selected>Selected features    ·    Click to remove</TR_UI_Selected>
+  <TR_UI_Choose>Choose features below.</TR_UI_Choose>
+  <TR_UI_Clear>Clear</TR_UI_Clear>
+  <TR_UI_Search>Search features</TR_UI_Search>
+  <TR_UI_NoMatches>No matching features. Clear search to see all choices.</TR_UI_NoMatches>
+  <TR_UI_PointsHint>Demands earn perk points. Meeting the tier minimum costs nothing.</TR_UI_PointsHint>
+  <TR_UI_Funded>✓ Tier minimum met and perks covered.</TR_UI_Funded>
+  <TR_UI_Save>Save title</TR_UI_Save>
+  <TR_UI_NameRequired>Enter a title name.</TR_UI_NameRequired>
+  <TR_UI_Draft>Unsaved draft</TR_UI_Draft>
+  <TR_UI_Holders>Holders</TR_UI_Holders>
+  <TR_UI_Empty>No titles yet. Create one or load a realm preset.</TR_UI_Empty>
+  <TR_UI_Full>Roster full</TR_UI_Full>
+  <TR_UI_Capacity>Roster full. Delete an unheld title to make room.</TR_UI_Capacity>
+  <TR_UI_Unheld>No holders</TR_UI_Unheld>
+  <TR_UI_Jump>Jump</TR_UI_Jump>
+  <TR_UI_Revoke>Revoke</TR_UI_Revoke>
+  <TR_UI_Blocked>Title in use</TR_UI_Blocked>
+  <TR_UI_ViewHolders>View holders</TR_UI_ViewHolders>
+  <TR_UI_ReviewHolders>Review holders</TR_UI_ReviewHolders>
+  <TR_UI_Review>Review holders…</TR_UI_Review>
+  <TR_UI_Replace>Replace roster…</TR_UI_Replace>
+  <TR_UI_Import>Import title…</TR_UI_Import>
+  <TR_UI_NoTitles>No titles in this preset.</TR_UI_NoTitles>
+  <TR_UI_Starting>Starting features</TR_UI_Starting>
+  <TR_UI_NoFeatures>No features selected.</TR_UI_NoFeatures>
+  <TR_UI_AutomaticIcon>Automatic icon</TR_UI_AutomaticIcon>
+  <TR_UI_CustomIcon>Custom icon</TR_UI_CustomIcon>
+  <TR_UI_Delete>Delete title</TR_UI_Delete>
+  <TR_UI_Assignment>Choosing a title replaces the current one immediately.</TR_UI_Assignment>
+  <TR_UI_Simulation>Simulated action. No changes to your save.</TR_UI_Simulation>
+  <TR_UI_Staff>Royal staff · Grant a title to {0}</TR_UI_Staff>
+</LanguageData>

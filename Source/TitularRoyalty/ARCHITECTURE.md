@@ -199,3 +199,14 @@ Use `pawn.PlayerTitle`, `pawn.GrantTitle(title)` and `pawn.RevokeTitle()` for pl
 | `Patch_ThingDef_IsRangedWeapon` | Excludes the royal staff from ranged weapon classification. |
 
 When updating RimWorld, verify the compiler-generated callback under `Pawn_RoyaltyTracker.Notify_PawnKilled` still captures `titleLocal` and `outcome`. In a live session, test lower and higher ranked heirs, another faction's inheritance, off-map holders, and switching between two saves with different designs in the same slot.
+
+## v9 developer preview
+
+Load a map with Royalty active and choose **Debug actions → Titular Royalty → Preview title UI (v9)**. Drag a window by its header. The manager's staff shortcut opens the title list directly for Mira. Assignments share the manager's preview roster. Grant temporarily closes the manager for native colonist targeting. Selection and cancellation reopen it. Only the preview records the assignment, keyed by pawn ID. Dismissing the manager normally discards the session. The normal map widget, throne and staff still open the production dialogs under `Dialogs/`.
+
+- `UI/Preview/` owns the debug entry point, detached highest-first roster and fictional assignments. Copy preset designs before use. Never resolve a preview design through `TitleDesign.Title`, which would look up a live slot. A preview saves only into its own session.
+- `UI/Windows/` coordinates navigation and actions. `TitleWindow` applies the scaled frame, preview label and dismissal rules. Close and Escape abandon the top draft or confirmation. A successful preset import closes both the editor and preset browser.
+- `UI/Panels/` groups sections that need their own layout or view state. The feature browser owns its search, folds and scroll positions. It queues a toggle until both feature grids finish drawing. The draft uses the same exclusion and point rules as the live editor.
+- `UI/Widgets/` contains the `TitularRoyalty.UI.Controls` namespace to keep `Verse.Widgets` unambiguous. Controls take rectangles and data and report clicks or selections. `UI/Styling/` owns the palette, artwork and window drawing. Use Verse's `RectDivider` and scoped `TextBlock` for layout and temporary text styles. Keep drawing separate from title operations.
+
+To review the visual pass, edit Baron, replace High with Moderate, add Normal and cancel. Reopen to verify the original choices. Try moving Baron into High Noble with Normal clothing, then drag within that tier. Inspect the three holders including Sol in a caravan. Use the staff shortcut to check the two Queen entries. In Realm presets, compare importing one editable copy with reviewing all holders before replacement. Simulated bulk revocation is independent of confirming replacement. Check these flows at normal and increased UI scaling and on a short screen.
