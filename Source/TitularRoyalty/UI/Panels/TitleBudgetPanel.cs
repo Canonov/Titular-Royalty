@@ -21,11 +21,18 @@ internal static class TitleBudgetPanel
     private static void DrawStatus(Rect area, TitleDesign draft, int earned, int minimum, int left)
     {
         int missing = Math.Max(minimum - earned, -left);
-        string status = missing <= 0 ? "TR_UI_Funded".Translate() :
-            (earned < minimum ? $"{draft.Tier.LabelCap} needs {minimum - earned} more. " : "") +
-            (left < 0 ? $"Over budget by {-left}. " : "") +
-            $"Earn {missing} more" + (earned < minimum ? " to qualify." : " or remove perks.");
-        TitleWidgets.Note(area, status, missing > 0 ? TitleTheme.Warning : TitleTheme.Good);
+        if (missing <= 0)
+        {
+            TitleWidgets.Note(area, "TR_UI_Funded".Translate(), TitleTheme.Good);
+            return;
+        }
+
+        string status = earned < minimum ? "TR_UI_Needs".Translate(draft.Tier.LabelCap, minimum - earned) + " " : "";
+        if (left < 0)
+            status += "TR_UI_Over".Translate(-left) + " ";
+
+        status += earned < minimum ? "TR_UI_Qualify".Translate(missing) : "TR_UI_Repair".Translate(missing);
+        TitleWidgets.Note(area, status, TitleTheme.Warning);
     }
 
     private static void DrawTotals(Rect area, int earned, int minimum, int left)
@@ -34,9 +41,9 @@ internal static class TitleBudgetPanel
         FeatureWidgets.DrawPointIcon(totals.x, totals.center.y);
         Rect demands = totals;
         demands.xMin += 20;
-        TitleWidgets.Label(demands, $"Demands   {earned} earned  ·  {minimum} required");
+        TitleWidgets.Label(demands, "TR_UI_Demands".Translate(earned, minimum));
         totals.x += totals.width;
-        string perks = $"Perks   {earned - left} spent  ·  {left} left";
+        string perks = "TR_UI_Perks".Translate(earned - left, left);
         using (new TextBlock(GameFont.Small))
             FeatureWidgets.DrawPointIcon(Mathf.Max(totals.x, totals.xMax - Text.CalcSize(perks).x - 20), totals.center.y);
         totals.xMin += 20;

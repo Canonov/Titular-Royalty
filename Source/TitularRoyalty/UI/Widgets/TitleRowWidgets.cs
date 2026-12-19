@@ -49,9 +49,6 @@ internal static class TitleRowWidgets
         if (hover)
             Widgets.DrawBoxSolidWithOutline(rect, TitleTheme.Danger, TitleTheme.DangerEdge);
         Vector2 origin = rect.center - Vector2.one * 8.5f;
-        void Stroke(float x1, float y1, float x2, float y2) =>
-            Widgets.DrawLine(origin + new Vector2(x1, y1), origin + new Vector2(x2, y2),
-                hover ? TitleTheme.Warning : TitleTheme.Muted, 1.5f);
         Stroke(1, 4, 16, 4);
         Stroke(6, 4, 6, 1);
         Stroke(6, 1, 11, 1);
@@ -62,7 +59,11 @@ internal static class TitleRowWidgets
         Stroke(7, 7, 7, 13);
         Stroke(10, 7, 10, 13);
         if (hover)
-            TooltipHandler.TipRegion(rect, $"Delete {name}…\n{TitleWidgets.Simulation}");
+            TooltipHandler.TipRegion(rect, "TR_UI_DeleteName".Translate(name));
         return Widgets.ButtonInvisible(rect);
+
+        void Stroke(float x1, float y1, float x2, float y2) =>
+            Widgets.DrawLine(origin + new Vector2(x1, y1), origin + new Vector2(x2, y2),
+                hover ? TitleTheme.Warning : TitleTheme.Muted, 1.5f);
     }
 }

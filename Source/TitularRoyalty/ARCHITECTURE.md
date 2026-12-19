@@ -27,7 +27,7 @@ flowchart LR
 | `Titles/Defs/` | `PlayerTitleDef` carries live Royalty fields. `RealmTypeDef` supplies a preset. `TitleTierDef` sets the minimum cost. `TitleFeatureCategoryDef` controls display order. `TitleFeatureDef` groups one or more effects under a single name, point value and set of exclusions. |
 | `Titles/Effects/` | `TitleFeatureEffect` defines how to apply and validate one effect. The concrete effects set apparel quality, minimum expectations, inheritance and dignified meditation. |
 | `Titles/Generation/` | `PlayerTitleDefGenerator` registers the implied defs and requests synchronization after hot reload. |
-| `Dialogs/` | `Dialog_ManageTitles` shows the roster, `Dialog_TitleEditor` owns a draft, `Dialog_TitleFeatures` edits its features and `Dialog_ChooseTitles` grants a title to the staff's target. |
+| `UI/Windows/` | `Dialog_ManageTitles` shows the roster, `Dialog_TitleEditor` owns a draft, `TitleFeaturePanel` edits its features and `Dialog_ChooseTitles` grants a title to the staff's target. |
 | `Commands/` and `Components/` | `Verb_TitleGranter` opens the staff picker. `CompProperties_ManageTitles` configures the throne icon and attaches `Comp_ManageTitles`, which provides roster and heir actions. |
 | `Miscellaneous/` | `TitularRoyaltyMod` registers Harmony patches. `Resources` loads icons. `TitleThoughtUtility` caches titled colonists and maps tiers to thought stages. |
 | `ThoughtWorkers/` | `ThoughtWorker_HasTitle` uses the holder's tier. `ThoughtWorker_FamilyHasTitle` uses the highest eligible close relative's tier. `ThoughtWorker_TitledPawnOpinion` uses the other pawn's tier. |
@@ -200,13 +200,12 @@ Use `pawn.PlayerTitle`, `pawn.GrantTitle(title)` and `pawn.RevokeTitle()` for pl
 
 When updating RimWorld, verify the compiler-generated callback under `Pawn_RoyaltyTracker.Notify_PawnKilled` still captures `titleLocal` and `outcome`. In a live session, test lower and higher ranked heirs, another faction's inheritance, off-map holders, and switching between two saves with different designs in the same slot.
 
-## v9 developer preview
+## Live title management
 
-Load a map with Royalty active and choose **Debug actions → Titular Royalty → Preview title UI (v9)**. Drag a window by its header. The manager's staff shortcut opens the title list directly for Mira. Assignments share the manager's preview roster. Grant temporarily closes the manager for native colonist targeting. Selection and cancellation reopen it. Only the preview records the assignment, keyed by pawn ID. Dismissing the manager normally discards the session. The normal map widget, throne and staff still open the production dialogs under `Dialogs/`.
+The map widget, throne and **Debug actions → Titular Royalty → Manage titles (live)** open the same manager. All changes affect the loaded game. The staff opens the title picker directly for its target.
 
-- `UI/Preview/` owns the debug entry point, detached highest-first roster and fictional assignments. Copy preset designs before use. Never resolve a preview design through `TitleDesign.Title`, which would look up a live slot. A preview saves only into its own session.
-- `UI/Windows/` coordinates navigation and actions. `TitleWindow` applies the scaled frame, preview label and dismissal rules. Close and Escape abandon the top draft or confirmation. A successful preset import closes both the editor and preset browser.
-- `UI/Panels/` groups sections that need their own layout or view state. The feature browser owns its search, folds and scroll positions. It queues a toggle until both feature grids finish drawing. The draft uses the same exclusion and point rules as the live editor.
-- `UI/Widgets/` contains the `TitularRoyalty.UI.Controls` namespace to keep `Verse.Widgets` unambiguous. Controls take rectangles and data and report clicks or selections. `UI/Styling/` owns the palette, artwork and window drawing. Use Verse's `RectDivider` and scoped `TextBlock` for layout and temporary text styles. Keep drawing separate from title operations.
-
-To review the visual pass, edit Baron, replace High with Moderate, add Normal and cancel. Reopen to verify the original choices. Try moving Baron into High Noble with Normal clothing, then drag within that tier. Inspect the three holders including Sol in a caravan. Use the staff shortcut to check the two Queen entries. In Realm presets, compare importing one editable copy with reviewing all holders before replacement. Simulated bulk revocation is independent of confirming replacement. Check these flows at normal and increased UI scaling and on a short screen.
+- The manager displays a reversed snapshot of the ascending saved roster. Dragging and keyboard moves convert the final display index to a storage index for `TitleManager.MoveTo`. Only same-tier moves are valid. Slots stay attached to designs.
+- The paused manager groups holders by runtime title on opening and refreshes after changes. Map targeting closes the manager temporarily. Completion and cancellation reopen it. Revocation checks the current assignment before changing it.
+- The editor owns a detached draft. Saving commits through `TitleManager.Save` and reveals the changed row. Closing without saving discards the draft. Feature filtering, folding and scroll state live in the panels.
+- Controls in `UI/Widgets/` use the `TitularRoyalty.UI.Controls` namespace to avoid conflicts with Verse.Widgets. Styling owns artwork and surfaces.
+- Realm presets still use the native menu and confirmation with `TitleManager.Replace`. The disabled browser source preserves the design for a later integration pass. Its former simulation dependencies have been removed.

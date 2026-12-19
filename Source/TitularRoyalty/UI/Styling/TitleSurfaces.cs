@@ -3,20 +3,9 @@ using UnityEngine;
 
 namespace TitularRoyalty.UI.Styling;
 
-/// <summary>Draws preview backgrounds only. Widgets own input and layout.</summary>
+/// <summary>Draws backgrounds only. Widgets own input and layout.</summary>
 internal static class TitleSurfaces
 {
-    private static readonly Texture2D fade = CreateFade();
-
-    private static Texture2D CreateFade()
-    {
-        var texture = new Texture2D(1, 32) { wrapMode = TextureWrapMode.Clamp };
-        for (int y = 0; y < 32; y++)
-            texture.SetPixel(0, y, new Color(0, 0, 0, .34f * (1 - y / 31f)));
-        texture.Apply();
-        return texture;
-    }
-
     public static void Button(Rect rect, ButtonKind kind, bool enabled, bool hover)
     {
         if (kind == ButtonKind.Bare)
@@ -59,7 +48,7 @@ internal static class TitleSurfaces
         {
             Widgets.DrawBoxSolidWithOutline(rect, selected ? TitleTheme.Selected : TitleTheme.Tile,
                 TitleTheme.FeatureBorder, 2);
-            GUI.DrawTexture(rect.ContractedBy(2), fade);
+            GUI.DrawTexture(rect.ContractedBy(2), Resources.FeatureFade);
         }
         else
         {

@@ -1,27 +1,34 @@
-using TitularRoyalty.UI.Preview;
+using RimWorld.Planet;
 using TitularRoyalty.UI.Styling;
 using UnityEngine;
 
 namespace TitularRoyalty.UI.Controls;
 
-/// <summary>Shared portrait placeholder and two-line caption for simulated colonists.</summary>
+/// <summary>Pawn portraits and locations shared by holder lists and confirmations.</summary>
 internal static class HolderWidgets
 {
-    public static void Person(Rect area, PreviewPawn person, string detail)
+    public static string Location(Pawn pawn)
+    {
+        if (pawn.Dead)
+            return "TR_UI_Dead".Translate();
+        return pawn.MapHeld?.Parent?.LabelCap ?? pawn.GetCaravan()?.LabelCap ?? "TR_UI_Away".Translate();
+    }
+
+    private static void Person(Rect area, Pawn person, string detail)
     {
         var icon = new Rect(area.x, area.center.y - 17, 34, 34);
         Widgets.DrawBoxSolidWithOutline(icon, TitleTheme.Inset, TitleTheme.Line);
-        TitleWidgets.Label(icon, person.Name[..1], TitleTheme.Accent, align: TextAnchor.MiddleCenter);
+        Widgets.ThingIcon(icon, person);
         area.xMin += 43;
-        TitleWidgets.Label(new Rect(area.x, area.center.y - 21, area.width, 22), person.Name);
+        TitleWidgets.Label(new Rect(area.x, area.center.y - 21, area.width, 22), person.LabelShortCap);
         TitleWidgets.Label(new Rect(area.x, area.center.y + 1, area.width, 20), detail, TitleTheme.Muted, GameFont.Tiny);
     }
 
-    public static void List(Rect area, PreviewPawn[] people, ref Vector2 scroll, Action<Rect, PreviewPawn> actions = null)
+    public static void List(Rect area, Pawn[] people, ref Vector2 scroll, Action<Rect, Pawn> actions = null)
     {
         if (people.Length == 0)
         {
-            TitleWidgets.Label(area, "No holders.", TitleTheme.Muted, align: TextAnchor.UpperLeft);
+            TitleWidgets.Label(area, "TR_UI_Unheld".Translate(), TitleTheme.Muted, align: TextAnchor.UpperLeft);
             return;
         }
         float width = area.width - 18;
@@ -29,7 +36,7 @@ internal static class HolderWidgets
         Widgets.BeginScrollView(area, ref scroll, new Rect(0, 0, width, people.Length * 54));
         for (int i = 0; i < people.Length; i++)
         {
-            PreviewPawn person = people[i];
+            Pawn person = people[i];
             var row = new Rect(0, i * 54, width, 53);
             Widgets.DrawHighlightIfMouseover(row);
             Rect caption = row;
@@ -38,7 +45,7 @@ internal static class HolderWidgets
                 caption.xMax -= 162;
                 actions(new Rect(row.xMax - 158, row.y + 10, 158, 33), person);
             }
-            Person(caption, person, actions == null ? $"{person.Location}  ·  {person.Held?.label}" : person.Location);
+            Person(caption, person, Location(person));
         }
         Widgets.EndScrollView();
     }

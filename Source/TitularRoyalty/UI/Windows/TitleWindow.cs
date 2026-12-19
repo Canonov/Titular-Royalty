@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace TitularRoyalty.UI.Windows;
 
-/// <summary>Common modal frame with scaled margins, a single close control and an explicit preview marker.</summary>
+/// <summary>Common modal frame with scaled margins and a single close control.</summary>
 internal abstract class TitleWindow : Window
 {
     private readonly Vector2 size;
@@ -33,7 +33,7 @@ internal abstract class TitleWindow : Window
         row.xMax -= 8;
         if (crest)
         {
-            Widgets.DrawTextureFitted(new Rect(row.x, row.center.y - 23, 46, 46), TitleArt.Crest, 1);
+            Widgets.DrawTextureFitted(new Rect(row.x, row.center.y - 23, 46, 46), Resources.Crest, 1);
             Widgets.DrawBoxSolid(new Rect(row.x + 57, row.y + 4, 1, row.height - 8), TitleTheme.Line);
             row.xMin += 69;
         }
@@ -49,9 +49,9 @@ internal abstract class TitleWindow : Window
 
     protected static void Caption(Rect rect, string title, string subtitle = null)
     {
-        TitleWidgets.Label(new Rect(rect.x, rect.center.y - 24, rect.width, 29), title, font: GameFont.Medium);
+        TitleWidgets.Label(new Rect(rect.x, rect.center.y - (subtitle == null ? 14 : 24), rect.width, 29), title, font: GameFont.Medium);
         TitleWidgets.Label(new Rect(rect.x, rect.center.y + 5, rect.width, 19),
-            $"PREVIEW  ·  {subtitle ?? "Simulated changes"}", TitleTheme.Gold, GameFont.Tiny);
+            subtitle ?? string.Empty, TitleTheme.Gold, GameFont.Tiny);
     }
 
     protected void Header(ref RectDivider layout, string title, string subtitle = null, bool crest = false) =>

@@ -98,10 +98,22 @@ public sealed class TitleManager : GameComponent
     /// <summary>Swaps adjacent ranks within a tier without changing either slot.</summary>
     public void Move(TitleDesign design, int delta)
     {
-        if (!CanMove(design, delta)) return;
-        int i = designs.IndexOf(design);
-        (designs[i], designs[i + delta]) = (designs[i + delta], designs[i]);
+        if (CanMove(design, delta))
+            MoveTo(design, designs.IndexOf(design) + delta);
+    }
+
+    /// <summary>Moves a title to a final index in ascending storage order, rebuilding the pool once.</summary>
+    public bool MoveTo(TitleDesign design, int destinationIndex)
+    {
+        int from = designs.IndexOf(design);
+        if (from < 0 || from == destinationIndex || destinationIndex < 0 || destinationIndex >= designs.Count ||
+            designs[destinationIndex].tier != design.tier)
+            return false;
+
+        designs.RemoveAt(from);
+        designs.Insert(destinationIndex, design);
         Apply();
+        return true;
     }
 
     /// <summary>Preserves manual order within each tier and synchronizes defs, holders and thoughts.</summary>

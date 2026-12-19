@@ -25,6 +25,7 @@ public sealed class TitleFeatureDef : Def
     /// <summary>Validates the same feature configuration for XML, presets and editor drafts.</summary>
     internal IEnumerable<string> FeatureErrors()
     {
+        // ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
         if (category == null) yield return "Missing title feature category.";
         if (effects.NullOrEmpty())
         {

@@ -1,12 +1,11 @@
 using TitularRoyalty.UI.Controls;
-using TitularRoyalty.UI.Preview;
 using TitularRoyalty.UI.Styling;
 using UnityEngine;
 
 namespace TitularRoyalty.UI.Windows;
 
 /// <summary>Highest-first roster. Each tier owns its own reorder group and keyboard grip.</summary>
-internal sealed class Dialog_ManageTitles(TitlePreviewSession session) : TitleWindow(644, 790)
+internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
 {
     private const float RowHeight = 46, HeadingHeight = 31;
     private const float ScrollBar = 18, RowPadding = 5, GripWidth = 25, GripGap = 6;
@@ -15,7 +14,51 @@ internal sealed class Dialog_ManageTitles(TitlePreviewSession session) : TitleWi
     private Vector2 scroll;
     private TitleDesign focused;
     private TitleDesign dragged;
-    private readonly PreviewPawn staffTarget = session.People.First(p => p.Name == "Mira");
+    private readonly TitleManager manager = Find.PlayerTitles;
+    private readonly List<TitleDesign> rows = [];
+    private Dictionary<PlayerTitleDef, Pawn[]> holders;
+    private TitleDesign reveal;
+
+    internal bool Full => manager.Designs.Count >= TitlePool.Capacity;
+
+    public override void PostOpen()
+    {
+        base.PostOpen();
+        Refresh();
+    }
+
+    /// <summary>Snapshot the paused roster after a change, grouping all holders in one world scan.</summary>
+    internal void Refresh(TitleDesign changed = null)
+    {
+        rows.Clear();
+        rows.AddRange(manager.Designs.Reverse());
+        reveal = changed;
+        focused = null;
+        groups.Clear();
+        RefreshHolders();
+    }
+
+    internal void RefreshHolders()
+    {
+        holders = TitleUtility.GetHolders().GroupBy(pawn => pawn.PlayerTitle)
+            .ToDictionary(group => group.Key, group => group.ToArray());
+    }
+
+    internal Pawn[] Holders(TitleDesign title) => holders.GetValueOrDefault(title.Title, Array.Empty<Pawn>());
+
+    private void Move(int from, int to)
+    {
+        if (from < 0 || from >= rows.Count || to < 0 || to >= rows.Count)
+            return;
+
+        TitleDesign title = rows[from];
+        if (!manager.MoveTo(title, rows.Count - 1 - to))
+            return;
+
+        rows.RemoveAt(from);
+        rows.Insert(to, title);
+        reveal = title;
+    }
 
     public override void ExtraOnGUI()
     {
@@ -28,9 +71,9 @@ internal sealed class Dialog_ManageTitles(TitlePreviewSession session) : TitleWi
         RectDivider layout = Layout(inRect);
         DrawHeader(ref layout);
 
-        TitleWidgets.Note(layout.NewRow(25, VerticalJustification.Bottom), session.Full
+        TitleWidgets.Note(layout.NewRow(25, VerticalJustification.Bottom), Full
             ? "TR_UI_Capacity".Translate()
-            : session.Message ?? "Highest first. Drag within a tier or use the arrow keys on a grip. All changes are simulated.");
+            : "TR_UI_Order".Translate());
         Rect heading = layout.NewRow(20);
         heading.width -= ScrollBar;
         var columns = Columns(heading.ContractedBy(RowPadding, 0));
@@ -55,16 +98,15 @@ internal sealed class Dialog_ManageTitles(TitlePreviewSession session) : TitleWi
     {
         if (Event.current.type == EventType.Repaint)
             dragged = null;
-        List<TitleDesign> rows = session.Roster;
         if (rows.Count == 0)
         {
             TitleWidgets.Label(area, "TR_UI_Empty".Translate(), TitleTheme.Muted, align: TextAnchor.UpperCenter);
             return;
         }
 
-        HandleKeyboardMove(rows);
+        HandleKeyboardMove();
 
-        int tiers = CountTiersAndReveal(rows, area.height);
+        int tiers = CountTiersAndReveal(area.height);
 
         var view = new Rect(0, 0, area.width - ScrollBar, rows.Count * RowHeight + tiers * HeadingHeight);
         scroll.y = Mathf.Clamp(scroll.y, 0, Math.Max(0, view.height - area.height));
@@ -86,11 +128,11 @@ internal sealed class Dialog_ManageTitles(TitlePreviewSession session) : TitleWi
 
     private void DrawTier(int start, int end, float y, float width)
     {
-        TitleTiers tier = session.Roster[start].tier;
+        TitleTiers tier = rows[start].tier;
         // Verse allocates IDs on repaint. Mouse events must use the last registered ID.
         if (end - start > 1 && Event.current.type == EventType.Repaint)
             groups[tier] = ReorderableWidget.NewGroup((from, insert) =>
-                session.Move(start + from, start + (insert > from ? insert - 1 : insert)),
+                Move(start + from, start + (insert > from ? insert - 1 : insert)),
                 ReorderableDirection.Vertical, new Rect(0, y, width, RowHeight * (end - start)), 2);
 
         for (int i = start; i < end; i++)
@@ -100,7 +142,7 @@ internal sealed class Dialog_ManageTitles(TitlePreviewSession session) : TitleWi
                 Widgets.DrawBoxSolid(row, new Color(1, 1, 1, .03f));
             if (!ReorderableWidget.Dragging)
                 Widgets.DrawHighlightIfMouseover(row);
-            DrawRow(row.ContractedBy(RowPadding, 2), session.Roster[i], end - start > 1);
+            DrawRow(row.ContractedBy(RowPadding, 2), rows[i], end - start > 1);
         }
     }
 
@@ -112,18 +154,18 @@ internal sealed class Dialog_ManageTitles(TitlePreviewSession session) : TitleWi
 
         var cols = Columns(row.ContractedBy(0, 5));
         if (TitleRowWidgets.DeleteButton(cols.Delete, title.label))
-            Dialog_TitleConfirmation.Delete(session, title);
-        if (TitleWidgets.Button(cols.Grant, "TR_Grant".Translate(), tip: TitleWidgets.Simulation))
+            Dialog_TitleConfirmation.Delete(this, title);
+        if (TitleWidgets.Button(cols.Grant, "TR_Grant".Translate()))
             BeginGrant(title);
         if (TitleWidgets.Button(cols.Edit, "TR_Edit".Translate()))
-            Open(new Dialog_TitleEditor(session, title));
+            Open(new Dialog_TitleEditor(this, title));
         Rect count = cols.Count;
-        int total = session.People.Count(p => p.Held == title);
+        int total = Holders(title).Length;
         if (!ReorderableWidget.Dragging && Mouse.IsOver(count))
             TooltipHandler.TipRegion(count, total == 0 ? "TR_UI_Unheld".Translate() :
-                string.Join("\n", session.Holders(title).Select(p => $"{p.Name} · {p.Location}")));
+                string.Join("\n", Holders(title).Select(p => $"{p.LabelShortCap} · {HolderWidgets.Location(p)}")));
         if (TitleWidgets.Button(count, (total == 0 ? "–" : total.ToString()) + "  ›", ButtonKind.Bare))
-            Open(new Dialog_TitleHolders(session, title));
+            Open(new Dialog_TitleHolders(this, title));
         TitleRowWidgets.Identity(cols.Identity.ExpandedBy(0, 5), title);
     }
 
@@ -132,42 +174,56 @@ internal sealed class Dialog_ManageTitles(TitlePreviewSession session) : TitleWi
         RectDivider header = Layout(HeaderArea(ref layout, true));
         Rect create = header.NewCol(106, HorizontalJustification.Right);
         Rect presets = header.NewCol(123, HorizontalJustification.Right);
-        Rect staff = header.NewCol(36, HorizontalJustification.Right);
-        if (TitleWidgets.IconButton(staff.ContractedBy(0, 10), TitleArt.Staff,
-            "TR_UI_Staff".Translate(staffTarget.Name) + "\n" + TitleWidgets.Simulation))
-            Open(new Dialog_ChooseTitles(session, staffTarget));
-        Caption(header, "Greyhaven", $"{session.Roster.Count} / {TitlePool.Capacity} titles");
+        Caption(header, Faction.OfPlayer.Name, "TR_UI_Count".Translate(rows.Count, TitlePool.Capacity));
         if (TitleWidgets.Button(create.ContractedBy(0, 10),
-            session.Full ? "TR_UI_Full".Translate() : "TR_New".Translate(), enabled: !session.Full))
-            Open(new Dialog_TitleEditor(session));
+            Full ? "TR_UI_Full".Translate() : "TR_New".Translate(), enabled: !Full))
+            Open(new Dialog_TitleEditor(this));
         if (TitleWidgets.Button(presets.ContractedBy(0, 10), "TR_Presets".Translate()))
-            Open(new Dialog_RealmPresets(session));
+            OpenPresetMenu();
     }
 
-    private void HandleKeyboardMove(List<TitleDesign> rows)
+    private void OpenPresetMenu()
+    {
+        var options = new List<FloatMenuOption>();
+        foreach (RealmTypeDef preset in DefDatabase<RealmTypeDef>.AllDefs)
+            options.Add(new FloatMenuOption(preset.LabelCap, () => ConfirmPreset(preset)));
+
+        Open(new FloatMenu(options));
+    }
+
+    private void ConfirmPreset(RealmTypeDef preset)
+    {
+        Open(Dialog_MessageBox.CreateConfirmation("TR_Replace".Translate(preset.LabelCap), () =>
+        {
+            if (manager.Replace(preset))
+                Refresh();
+        }, destructive: true));
+    }
+
+    private void HandleKeyboardMove()
     {
         if (Event.current.type == EventType.KeyDown && focused != null &&
             !ReorderableWidget.Dragging && Find.WindowStack.CurrentWindowGetsInput &&
             Event.current.keyCode is KeyCode.UpArrow or KeyCode.DownArrow)
         {
             int from = rows.IndexOf(focused);
-            session.Move(from, from + (Event.current.keyCode == KeyCode.UpArrow ? -1 : 1));
+            Move(from, from + (Event.current.keyCode == KeyCode.UpArrow ? -1 : 1));
             Event.current.Use();
         }
     }
 
-    private int CountTiersAndReveal(List<TitleDesign> rows, float viewportHeight)
+    private int CountTiersAndReveal(float viewportHeight)
     {
         int tiers = 0;
         for (int i = 0; i < rows.Count; i++)
         {
             if (i == 0 || rows[i - 1].tier != rows[i].tier)
                 tiers++;
-            if (rows[i] != session.Reveal)
+            if (rows[i] != reveal)
                 continue;
             float y = tiers * HeadingHeight + i * RowHeight;
             scroll.y = i == 0 ? 0 : Mathf.Clamp(scroll.y, y + RowHeight - viewportHeight, y);
-            session.Reveal = null;
+            reveal = null;
         }
 
         return tiers;
@@ -187,7 +243,7 @@ internal sealed class Dialog_ManageTitles(TitlePreviewSession session) : TitleWi
                 ReorderableWidget.Reorderable(group, row, highlightDragged: false))
                 dragged = title;
             if (!ReorderableWidget.Dragging)
-                TooltipHandler.TipRegion(grip, "Drag within tier or focus and use ↑ / ↓.\n" + TitleWidgets.Simulation);
+                TooltipHandler.TipRegion(grip, "TR_UI_Order".Translate());
         }
         using (new TextBlock(movable ? TitleTheme.Muted : TitleTheme.Line))
             Widgets.DrawTextureFitted(grip.ContractedBy(4), TexButton.DragHash, 1);
@@ -198,10 +254,10 @@ internal sealed class Dialog_ManageTitles(TitlePreviewSession session) : TitleWi
         Close();
         Find.Targeter.BeginTargeting(TargetingParameters.ForColonist(), target =>
         {
-            if (target.Pawn is { } pawn)
-                session.AssignColonist(pawn.thingIDNumber, pawn.LabelShortCap, pawn.gender == Gender.Female, title);
+            if (target.Pawn is { } pawn && manager.Designs.Contains(title))
+                pawn.GrantTitle(title.Title);
         }, highlightAction: null, targetValidator: null, actionWhenFinished: () => Open(this), onGuiAction: _ =>
-            Widgets.MouseAttachedLabel($"PREVIEW · {title.label}"));
+            Widgets.MouseAttachedLabel(title.label));
     }
 
     private void HandleRowInput(Rect row, TitleDesign title)
@@ -213,10 +269,10 @@ internal sealed class Dialog_ManageTitles(TitlePreviewSession session) : TitleWi
             {
                 Event.current.Use();
                 Open(new FloatMenu([
-                    new("TR_Edit".Translate(), () => Open(new Dialog_TitleEditor(session, title))),
+                    new("TR_Edit".Translate(), () => Open(new Dialog_TitleEditor(this, title))),
                     new("TR_Grant".Translate(), () => BeginGrant(title)),
-                    new("TR_UI_Holders".Translate(), () => Open(new Dialog_TitleHolders(session, title))),
-                    new("Delete…", () => Dialog_TitleConfirmation.Delete(session, title))
+                    new("TR_UI_Holders".Translate(), () => Open(new Dialog_TitleHolders(this, title))),
+                    new("TR_Delete".Translate(), () => Dialog_TitleConfirmation.Delete(this, title))
                 ]));
             }
         }

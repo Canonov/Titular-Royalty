@@ -39,6 +39,34 @@
   <TR_UI_CustomIcon>Custom icon</TR_UI_CustomIcon>
   <TR_UI_Delete>Delete title</TR_UI_Delete>
   <TR_UI_Assignment>Choosing a title replaces the current one immediately.</TR_UI_Assignment>
-  <TR_UI_Simulation>Simulated action. No changes to your save.</TR_UI_Simulation>
-  <TR_UI_Staff>Royal staff · Grant a title to {0}</TR_UI_Staff>
+  <TR_UI_Count>{0} / {1} titles</TR_UI_Count>
+  <TR_UI_Order>Highest first. Drag within a tier or focus a grip and use ↑ / ↓.</TR_UI_Order>
+  <TR_UI_SaveFailed>Unable to save this draft. Check the roster and try again.</TR_UI_SaveFailed>
+  <TR_UI_Invalid>Check the title requirements.</TR_UI_Invalid>
+  <TR_UI_Top>Moves to the top of {0}.</TR_UI_Top>
+  <TR_UI_EditTitle>Edit {0}</TR_UI_EditTitle>
+  <TR_UI_Affected>Unsaved draft  ·  Holders affected: {0}</TR_UI_Affected>
+  <TR_UI_Untitled>Untitled</TR_UI_Untitled>
+  <TR_UI_GrantTo>Grant to {0}</TR_UI_GrantTo>
+  <TR_UI_Current>Current · {0}</TR_UI_Current>
+  <TR_UI_Held>To delete {0}, revoke or reassign every holder, including those away from the colony.</TR_UI_Held>
+  <TR_UI_DeleteName>Delete {0}?</TR_UI_DeleteName>
+  <TR_UI_DeleteHint>This permanently removes the title and its settings from your roster.</TR_UI_DeleteHint>
+  <TR_UI_HolderCount>Holders: {0}</TR_UI_HolderCount>
+  <TR_UI_JumpHint>Jump is available when the pawn can be located.</TR_UI_JumpHint>
+  <TR_UI_RevokeName>Revoke {0} from {1}?</TR_UI_RevokeName>
+  <TR_UI_RevokeHint>Only this assignment will be removed. The title and its other holders stay in place.</TR_UI_RevokeHint>
+  <TR_UI_Dead>Dead</TR_UI_Dead>
+  <TR_UI_Away>Off map</TR_UI_Away>
+  <TR_UI_Follow>Follow tier  ·  {0}</TR_UI_Follow>
+  <TR_UI_Demands>Demands   {0} earned  ·  {1} required</TR_UI_Demands>
+  <TR_UI_Perks>Perks   {0} spent  ·  {1} left</TR_UI_Perks>
+  <TR_UI_Needs>{0} needs {1} more.</TR_UI_Needs>
+  <TR_UI_Over>Over budget by {0}.</TR_UI_Over>
+  <TR_UI_Qualify>Earn {0} more to qualify.</TR_UI_Qualify>
+  <TR_UI_Repair>Earn {0} more or remove perks.</TR_UI_Repair>
+  <TR_UI_Add>Add {0}</TR_UI_Add>
+  <TR_UI_Remove>Remove {0}</TR_UI_Remove>
+  <TR_UI_Replaces>Replaces {0}</TR_UI_Replaces>
+  <TR_UI_Hint>{0}  ·  {1} points  ·  {2}</TR_UI_Hint>
 </LanguageData>

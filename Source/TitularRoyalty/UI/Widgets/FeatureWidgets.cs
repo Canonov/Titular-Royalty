@@ -45,7 +45,7 @@ internal static class FeatureWidgets
 
     private static void DrawArtwork(Rect rect, Rect art, TitleFeatureDef feature, bool selected)
     {
-        Widgets.DrawTextureFitted(art, TitleArt.Feature(feature), 1);
+        Widgets.DrawTextureFitted(art, Resources.GetFeatureIcon(feature), 1);
         if (selected)
             TitleWidgets.Label(new Rect(rect.xMax - 18, rect.y, 18, 20), "✓", TitleTheme.Accent);
 

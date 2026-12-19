@@ -1,6 +1,5 @@
 using TitularRoyalty.UI.Controls;
 using TitularRoyalty.UI.Panels;
-using TitularRoyalty.UI.Preview;
 using TitularRoyalty.UI.Styling;
 using UnityEngine;
 
@@ -9,19 +8,16 @@ namespace TitularRoyalty.UI.Windows;
 /// <summary>Combines identity and feature editing in a detached draft with a pinned budget and footer.</summary>
 internal sealed class Dialog_TitleEditor : TitleWindow
 {
-    private readonly TitlePreviewSession session;
+    private readonly Dialog_ManageTitles owner;
     private readonly TitleDesign original, draft;
     private readonly TitleFeaturePanel features;
-    private readonly Dialog_RealmPresets source;
     private Vector2 scroll;
 
-    public Dialog_TitleEditor(TitlePreviewSession session, TitleDesign original = null,
-        Dialog_RealmPresets source = null, TitleDesign template = null) : base(830, 840)
+    public Dialog_TitleEditor(Dialog_ManageTitles owner, TitleDesign original = null) : base(830, 840)
     {
-        this.session = session;
+        this.owner = owner;
         this.original = original;
-        this.source = source;
-        draft = (original ?? template)?.Copy() ?? new();
+        draft = original?.Copy() ?? new();
         features = new(draft);
     }
 
@@ -44,30 +40,30 @@ internal sealed class Dialog_TitleEditor : TitleWindow
         RectDivider actions = Layout(footer);
         if (TitleWidgets.Button(actions.NewCol(96), "Cancel".Translate()))
             Close();
-        bool valid = draft.Valid && (original != null || !session.Full);
+        bool valid = draft.Valid && (original != null || !owner.Full);
         if (TitleWidgets.Button(actions.NewCol(126, HorizontalJustification.Right),
-            "TR_UI_Save".Translate(), enabled: valid, tip: TitleWidgets.Simulation)
-            && session.Save(original, draft))
+            "TR_UI_Save".Translate(), enabled: valid))
         {
-            Close();
-            source?.Close();
+            if ((original == null || Find.PlayerTitles.Designs.Contains(original)) && Find.PlayerTitles.Save(draft))
+            {
+                owner.Refresh(draft);
+                Close();
+            }
+            else
+                Messages.Message("TR_UI_SaveFailed".Translate(), MessageTypeDefOf.RejectInput);
         }
+
         string reason = string.IsNullOrWhiteSpace(draft.label) ? "TR_UI_NameRequired".Translate() :
-            original == null || draft.tier != original.tier ? $"Moves to the top of {draft.Tier.LabelCap}." : "";
+            !valid ? "TR_UI_Invalid".Translate() :
+            original == null || draft.tier != original.tier ? "TR_UI_Top".Translate(draft.Tier.LabelCap) : "";
         TitleWidgets.Note(actions, reason, valid ? TitleTheme.Muted : TitleTheme.Warning);
     }
 
     private void DrawHeader(ref RectDivider layout)
     {
-        string title = original != null ? $"Edit {original.label}"
-            : source == null ? "TR_New".Translate() : $"Import from {source.Preset.LabelCap}";
-        int holders = original == null ? 0 : session.Holders(original).Count();
-        string subtitle = holders switch
-        {
-            0 => "TR_UI_Draft".Translate(),
-            1 => "Saving affects 1 holder  ·  Unsaved draft",
-            _ => $"Saving affects {holders} holders  ·  Unsaved draft"
-        };
+        string title = original == null ? "TR_New".Translate() : "TR_UI_EditTitle".Translate(original.label);
+        int holders = original == null ? 0 : owner.Holders(original).Length;
+        string subtitle = holders == 0 ? "TR_UI_Draft".Translate() : "TR_UI_Affected".Translate(holders);
         Header(ref layout, title, subtitle);
     }
 

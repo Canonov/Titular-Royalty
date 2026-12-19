@@ -50,7 +50,7 @@ internal sealed class PresetDetailsPanel
 
         foreach (TitleFeatureDef feature in design.features)
         {
-            Widgets.DrawTextureFitted(new Rect(0, y + 7, 38, 38), TitleArt.Feature(feature), 1);
+            Widgets.DrawTextureFitted(new Rect(0, y + 7, 38, 38), Resources.GetFeatureIcon(feature), 1);
             TitleWidgets.Label(new Rect(45, y + 4, width - 88, 18), feature.category.LabelCap, TitleTheme.Muted, GameFont.Tiny);
             TitleWidgets.Label(new Rect(45, y + 22, width - 88, 24), feature.LabelCap);
             TitleWidgets.Label(new Rect(width - 40, y, 40, 50), $"{feature.points:+0;-0;0}", align: TextAnchor.MiddleRight);
@@ -60,7 +60,6 @@ internal sealed class PresetDetailsPanel
         }
 
         Widgets.EndScrollView();
-        return TitleWidgets.Button(import, "TR_UI_Import".Translate(), ButtonKind.Primary, !full,
-            TitleWidgets.Simulation);
+        return TitleWidgets.Button(import, "TR_UI_Import".Translate(), ButtonKind.Primary, !full);
     }
 }

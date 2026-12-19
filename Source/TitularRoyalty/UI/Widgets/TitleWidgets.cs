@@ -8,7 +8,6 @@ internal enum ButtonKind { Normal, Primary, Danger, Bare }
 /// <summary>Stateless controls. Callers own actions, scroll positions and draft state.</summary>
 internal static class TitleWidgets
 {
-    public static string Simulation => "TR_UI_Simulation".Translate();
 
     public static void Label(Rect rect, string text, Color? color = null, GameFont font = GameFont.Small,
         TextAnchor align = TextAnchor.MiddleLeft, bool wrap = false)
@@ -37,16 +36,6 @@ internal static class TitleWidgets
         if (tip != null && !ReorderableWidget.Dragging)
             TooltipHandler.TipRegion(rect, tip);
         return enabled && Widgets.ButtonInvisible(rect);
-    }
-
-    public static bool IconButton(Rect rect, Texture2D texture, string tip)
-    {
-        bool hover = !ReorderableWidget.Dragging && Mouse.IsOver(rect);
-        TitleSurfaces.Button(rect, ButtonKind.Normal, true, hover);
-        Widgets.DrawTextureFitted(rect.ContractedBy(3), texture, 1);
-        if (!ReorderableWidget.Dragging)
-            TooltipHandler.TipRegion(rect, tip);
-        return Widgets.ButtonInvisible(rect);
     }
 
     public static void Heading(Rect rect, string title)

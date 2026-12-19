@@ -1,3 +1,4 @@
+using TitularRoyalty.UI.Windows;
 using HarmonyLib;
 
 namespace TitularRoyalty.Patches;

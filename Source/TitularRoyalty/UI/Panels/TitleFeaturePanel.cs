@@ -11,7 +11,7 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
     private readonly HashSet<TitleFeatureCategoryDef> folded = [];
     private Vector2 selectedScroll, libraryScroll;
     private string query;
-    private (TitleFeatureCategoryDef Category, TitleFeatureDef[] Choices)[] groups;
+    private (TitleFeatureCategoryDef Category, TitleFeatureDef[] Choices)[] categoriesWithChoices;
     private string hint;
     private TitleFeatureDef clicked;
 
@@ -35,28 +35,28 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
     {
         query = next;
         libraryScroll = Vector2.zero;
-        groups = DefDatabase<TitleFeatureDef>.AllDefs
-            .Where(f => f.category != null && f.label.Contains(query, StringComparison.OrdinalIgnoreCase))
-            .GroupBy(f => f.category)
-            .OrderBy(group => group.Key.order)
-            .Select(group => (group.Key, group.ToArray()))
+        categoriesWithChoices = DefDatabase<TitleFeatureDef>.AllDefs
+            .Where(feature => feature.label.Contains(query, StringComparison.OrdinalIgnoreCase))
+            .GroupBy(feature => feature.category)
+            .OrderBy(category => category.Key.order)
+            .Select(category => (category.Key, category.ToArray()))
             .ToArray();
     }
 
     private void DrawLibrary(Rect area)
     {
-        if (groups.Length == 0)
+        if (categoriesWithChoices.Length == 0)
         {
             TitleWidgets.Note(area, "TR_UI_NoMatches".Translate());
             return;
         }
         float width = area.width - 18;
-        float height = groups.Sum(group => HeaderHeight + HeaderGap +
+        float height = categoriesWithChoices.Sum(group => HeaderHeight + HeaderGap +
             (folded.Contains(group.Category) ? 0 : FeatureWidgets.Height(group.Choices.Length, width)));
         libraryScroll.y = Mathf.Clamp(libraryScroll.y, 0, Math.Max(0, height - area.height));
         Widgets.BeginScrollView(area, ref libraryScroll, new Rect(0, 0, width, height));
         float y = 0;
-        foreach (var (category, choices) in groups)
+        foreach (var (category, choices) in categoriesWithChoices)
         {
             bool closed = folded.Contains(category);
             DrawCategoryHeader(category, closed, width, y);
@@ -89,8 +89,10 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
     {
         TitleWidgets.Label(new Rect(area.x, area.y, area.width, 22), "TR_UI_Selected".Translate());
         area.yMin += 26;
-        float height = Mathf.Clamp(FeatureWidgets.Height(draft.features.Count, area.width - 18, compact),
-            23, compact ? 64 : 114);
+        
+        float height = Mathf.Clamp(FeatureWidgets.Height(draft.features.Count, area.width - 18, compact), 
+            min: 23, max: compact ? 64 : 114);
+        
         var chosen = new Rect(area.x, area.y, area.width, height);
         if (draft.features.Count == 0)
             TitleWidgets.Note(chosen, "TR_UI_Choose".Translate());
@@ -110,12 +112,16 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
         var search = new Rect(area.xMax - 318, area.y, 243, 31);
         TitleWidgets.Label(new Rect(area.x, area.y, area.width - 323, 31), "TR_UI_Available".Translate());
         string next = Widgets.TextField(search, query ?? "");
+        
         if (next.Length == 0)
             TitleWidgets.Label(search.ContractedBy(5), "TR_UI_Search".Translate(), TitleTheme.Muted, GameFont.Tiny);
+        
         if (TitleWidgets.Button(new Rect(search.xMax + 6, area.y, 69, 31), "TR_UI_Clear".Translate()))
             next = "";
+        
         if (query != next)
             Filter(next);
+        
         area.yMin += 38;
     }
 
@@ -136,11 +142,11 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
         TitleFeatureDef[] replaced = draft.features.Where(feature.ConflictsWith).ToArray();
         int delta = (selected ? 0 : feature.points) - replaced.Sum(choice => choice.points);
         string action = selected
-            ? $"Remove {feature.LabelCap}"
+            ? "TR_UI_Remove".Translate(feature.LabelCap)
             : replaced.Length == 0
-                ? $"Add {feature.LabelCap}"
-                : "Replaces " + string.Join(", ", replaced.Select(choice => choice.LabelCap));
+                ? "TR_UI_Add".Translate(feature.LabelCap)
+                : "TR_UI_Replaces".Translate(string.Join(", ", replaced.Select(choice => choice.LabelCap)));
 
-        hint = $"{action}  ·  {delta:+0;-0;0} points  ·  {feature.description}";
+        hint = "TR_UI_Hint".Translate(action, delta.ToString("+0;-0;0"), feature.description ?? "");
     }
 }

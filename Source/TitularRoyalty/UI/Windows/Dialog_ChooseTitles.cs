@@ -1,19 +1,27 @@
 using TitularRoyalty.UI.Controls;
-using TitularRoyalty.UI.Preview;
 using TitularRoyalty.UI.Styling;
 using UnityEngine;
 
 namespace TitularRoyalty.UI.Windows;
 
-/// <summary>Staff flow for a known preview target. Duplicate names retain a visible rank identifier.</summary>
-internal sealed class Dialog_ChooseTitles(TitlePreviewSession session, PreviewPawn person) : TitleWindow(345, 610)
+/// <summary>Staff flow for a targeted pawn. Duplicate names retain a visible rank identifier.</summary>
+internal sealed class Dialog_ChooseTitles : TitleWindow
 {
-    private readonly string[] labels = Labels(session.Roster, person);
+    private readonly Pawn person;
+    private readonly TitleDesign[] roster;
+    private readonly string[] labels;
     private Vector2 scroll;
 
-    internal static string[] Labels(List<TitleDesign> roster, PreviewPawn target)
+    public Dialog_ChooseTitles(Pawn person) : base(345, 610)
     {
-        string[] forms = roster.Select(target.DisplayName).ToArray();
+        this.person = person;
+        roster = Find.PlayerTitles.Designs.Reverse().ToArray();
+        labels = Labels();
+    }
+
+    private string[] Labels()
+    {
+        string[] forms = roster.Select(design => design.Title.GetLabelFor(person)).ToArray();
         string[] names = forms.Select((form, i) => form != roster[i].label && forms.Count(x => x == form) > 1
             ? $"{form} ({roster[i].label})" : form).ToArray();
         return names.Select((name, i) => names.Count(x => x == name) > 1
@@ -23,13 +31,15 @@ internal sealed class Dialog_ChooseTitles(TitlePreviewSession session, PreviewPa
     public override void DoWindowContents(Rect inRect)
     {
         RectDivider layout = Layout(inRect);
-        Header(ref layout, $"Grant to {person.Name}", "Current · " + (person.Held == null ? "Untitled" : person.DisplayName(person.Held)));
+        int currentIndex = person.PlayerTitle is { } held ? Array.FindIndex(roster, design => design.Title == held) : -1;
+        string currentTitle = currentIndex >= 0 ? labels[currentIndex] : "TR_UI_Untitled".Translate();
+        Header(ref layout, "TR_UI_GrantTo".Translate(person.LabelShortCap), "TR_UI_Current".Translate(currentTitle));
         TitleWidgets.Note(layout.NewRow(44), "TR_UI_Assignment".Translate());
         if (TitleWidgets.Button(layout.NewRow(34, VerticalJustification.Bottom), "Close".Translate()))
             Close();
         if (labels.Length == 0)
         {
-            TitleWidgets.Note(layout, "No titles yet. Open Manage titles to create one.");
+            TitleWidgets.Note(layout, "TR_UI_Empty".Translate());
             return;
         }
         Rect area = layout;
@@ -37,18 +47,19 @@ internal sealed class Dialog_ChooseTitles(TitlePreviewSession session, PreviewPa
         Widgets.BeginScrollView(area, ref scroll, new Rect(0, 0, width, labels.Length * 46));
         for (int i = 0; i < labels.Length; i++)
         {
-            TitleDesign title = session.Roster[i];
-            bool current = person.Held == title;
+            TitleDesign title = roster[i];
+            bool current = i == currentIndex;
             var row = new Rect(0, i * 46, width, 43);
             TitleSurfaces.StaffRow(row, current);
-            TooltipHandler.TipRegion(row, labels[i] + "\n" + TitleWidgets.Simulation);
+            TooltipHandler.TipRegion(row, labels[i]);
             TitleRowWidgets.Insignia(new Rect(6, row.y + 5, 32, 32), title);
             TitleWidgets.Label(new Rect(46, row.y, width - 74, row.height), labels[i], current ? TitleTheme.Muted : Color.white);
             if (current)
                 TitleWidgets.Label(new Rect(width - 24, row.y, 24, row.height), "✓", TitleTheme.Good);
             if (current || !Widgets.ButtonInvisible(row))
                 continue;
-            session.Assign(person, title);
+            if (Find.PlayerTitles.Designs.Contains(title))
+                person.GrantTitle(title.Title);
             Close();
             break;
         }

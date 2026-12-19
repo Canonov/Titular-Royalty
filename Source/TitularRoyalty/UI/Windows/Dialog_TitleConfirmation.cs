@@ -1,12 +1,11 @@
 using TitularRoyalty.UI.Controls;
-using TitularRoyalty.UI.Preview;
 using UnityEngine;
 
 namespace TitularRoyalty.UI.Windows;
 
 /// <summary>Only the explicit action invokes a callback. Escape and the header close button cancel.</summary>
 internal sealed class Dialog_TitleConfirmation(string title, string message, string confirm, Action accepted,
-    PreviewPawn[] holders = null, bool destructive = true)
+    Pawn[] holders = null, bool destructive = true)
     : TitleWindow(490, 240 + Math.Min(holders?.Length ?? 0, 5) * 54)
 {
     private Vector2 scroll;
@@ -19,7 +18,7 @@ internal sealed class Dialog_TitleConfirmation(string title, string message, str
         if (TitleWidgets.Button(buttons.NewCol(104), "Cancel".Translate()))
             Close();
         if (TitleWidgets.Button(buttons.NewCol(180, HorizontalJustification.Right), confirm,
-            destructive ? ButtonKind.Danger : ButtonKind.Primary, tip: TitleWidgets.Simulation))
+            destructive ? ButtonKind.Danger : ButtonKind.Primary))
         {
             Close();
             accepted();
@@ -29,16 +28,21 @@ internal sealed class Dialog_TitleConfirmation(string title, string message, str
             HolderWidgets.List(layout, holders, ref scroll);
     }
 
-    public static void Delete(TitlePreviewSession session, TitleDesign design)
+    public static void Delete(Dialog_ManageTitles owner, TitleDesign design)
     {
-        PreviewPawn[] holders = session.Holders(design).ToArray();
+        owner.RefreshHolders();
+        Pawn[] holders = owner.Holders(design);
         if (holders.Length != 0)
             Open(new Dialog_TitleConfirmation("TR_UI_Blocked".Translate(),
-                $"To delete {design.label}, revoke or reassign every holder, including those away from Greyhaven.",
-                "TR_UI_ViewHolders".Translate(), () => Open(new Dialog_TitleHolders(session, design)), holders, false));
+                "TR_UI_Held".Translate(design.label),
+                "TR_UI_ViewHolders".Translate(), () => Open(new Dialog_TitleHolders(owner, design)), holders, false));
         else
-            Open(new Dialog_TitleConfirmation($"Delete {design.label}?",
-                $"{design.Tier.LabelCap}  ·  No holders\nThis removes the title and its settings from Greyhaven.",
-                "TR_UI_Delete".Translate(), () => session.Delete(design)));
+            Open(new Dialog_TitleConfirmation("TR_UI_DeleteName".Translate(design.label),
+                "TR_UI_DeleteHint".Translate(),
+                "TR_UI_Delete".Translate(), () =>
+                {
+                    if (Find.PlayerTitles.Delete(design))
+                        owner.Refresh();
+                }));
     }
 }

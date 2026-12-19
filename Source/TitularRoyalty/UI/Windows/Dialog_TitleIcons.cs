@@ -15,7 +15,7 @@ internal sealed class Dialog_TitleIcons(TitleDesign draft) : TitleWindow(375, 47
         RectDivider layout = Layout(inRect);
         Header(ref layout, "TR_UI_Icon".Translate());
         TitleWidgets.Heading(layout.NewRow(28), "TR_UI_Auto".Translate());
-        if (TitleWidgets.Button(layout.NewRow(38), $"Follow tier  ·  {draft.Tier.LabelCap}"))
+        if (TitleWidgets.Button(layout.NewRow(38), "TR_UI_Follow".Translate(draft.Tier.LabelCap)))
         {
             draft.iconName = null;
             Close();
