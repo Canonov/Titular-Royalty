@@ -12,13 +12,26 @@ internal sealed class Dialog_TitleEditor : TitleWindow
     private readonly Dialog_ManageTitles owner;
     private readonly TitleDesign original, draft;
     private readonly TitleFeaturePanel features;
+    private readonly bool importing;
     private Vector2 scroll;
 
-    public Dialog_TitleEditor(Dialog_ManageTitles owner, TitleDesign original = null) : base(830, 840)
+    public Dialog_TitleEditor(Dialog_ManageTitles owner, TitleDesign original = null)
+        : this(owner, original, original?.Copy() ?? new TitleDesign()) { }
+
+    /// <summary>Imports a detached template as a new design, even if a mod supplied a slot.</summary>
+    internal static Dialog_TitleEditor FromPreset(Dialog_ManageTitles owner, TitleDesign template)
+    {
+        TitleDesign copy = template.Copy();
+        copy.slot = 0;
+        return new Dialog_TitleEditor(owner, null, copy, importing: true);
+    }
+
+    private Dialog_TitleEditor(Dialog_ManageTitles owner, TitleDesign original, TitleDesign draft, bool importing = false) : base(830, 840)
     {
         this.owner = owner;
         this.original = original;
-        draft = original?.Copy() ?? new();
+        this.draft = draft;
+        this.importing = importing;
         features = new(draft);
     }
 
@@ -62,7 +75,8 @@ internal sealed class Dialog_TitleEditor : TitleWindow
 
     private void DrawHeader(ref RectDivider layout)
     {
-        string title = original == null ? ManagerKeys.NewTitle.Translate() : EditorKeys.EditTitle.Translate(original.label);
+        string title = original != null ? EditorKeys.EditTitle.Translate(original.label)
+            : importing ? PresetKeys.ImportDraft.Translate() : ManagerKeys.NewTitle.Translate();
         int holders = original == null ? 0 : owner.Holders(original).Length;
         string subtitle = holders == 0 ? EditorKeys.UnsavedDraft.Translate() : EditorKeys.AffectedHolders.Translate(holders);
         Header(ref layout, title, subtitle);

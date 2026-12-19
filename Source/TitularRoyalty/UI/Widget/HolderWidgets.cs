@@ -46,7 +46,10 @@ internal static class HolderWidgets
                 caption.xMax -= 162;
                 actions(new Rect(row.xMax - 158, row.y + 10, 158, 33), person);
             }
-            Person(caption, person, Location(person));
+            string detail = Location(person);
+            if (actions == null && person.PlayerTitle is { } title)
+                detail = $"{title.GetLabelFor(person)}  ·  {detail}";
+            Person(caption, person, detail);
         }
         Widgets.EndScrollView();
     }

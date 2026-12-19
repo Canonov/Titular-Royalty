@@ -20,6 +20,6 @@ internal static class PlayerTitleDefGenerator
             title.Reset();
             DefGenerator.AddImpliedDef<RoyalTitleDef>(title, hotReload);
         }
-        if (hotReload) LongEventHandler.ExecuteWhenFinished(() => Find.PlayerTitles?.Apply());
+        if (hotReload) LongEventHandler.ExecuteWhenFinished(() => Find.PlayerTitles?.ApplyChanges());
     }
 }

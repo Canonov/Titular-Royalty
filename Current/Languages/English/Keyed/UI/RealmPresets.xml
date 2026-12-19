@@ -1,7 +1,7 @@
 <LanguageData>
   <TR_UI.RealmPresets.RealmPresets>Realm presets</TR_UI.RealmPresets.RealmPresets>
   <TR_UI.RealmPresets.ConfirmReplace>Replace all titles with the {0} preset?</TR_UI.RealmPresets.ConfirmReplace>
-  <TR_UI.RealmPresets.InvalidPreset>This preset seems to be invalid: it exceeds capacity or has invalid titles.</TR_UI.RealmPresets.InvalidPreset>
+  <TR_UI.RealmPresets.InvalidPreset>Replacement unavailable. This preset is empty, exceeds capacity or contains invalid titles.</TR_UI.RealmPresets.InvalidPreset>
   <TR_UI.RealmPresets.ReviewHolders>Review holders</TR_UI.RealmPresets.ReviewHolders>
   <TR_UI.RealmPresets.ReviewAssignments>Review holders..</TR_UI.RealmPresets.ReviewAssignments>
   <TR_UI.RealmPresets.ReplaceRoster>Replace all titles..</TR_UI.RealmPresets.ReplaceRoster>
@@ -12,6 +12,18 @@
   <TR_UI.RealmPresets.AutomaticIcon>Automatic icon</TR_UI.RealmPresets.AutomaticIcon>
   <TR_UI.RealmPresets.CustomIcon>Custom icon</TR_UI.RealmPresets.CustomIcon>
   <TR_UI.RealmPresets.ImportFull>Titles are full</TR_UI.RealmPresets.ImportFull>
-  <TR_UI.RealmPresets.DuplicateName>This name already exists. This will add a new title.</TR_UI.RealmPresets.DuplicateName>
+  <TR_UI.RealmPresets.DuplicateName>This name already exists, this will add a new title.</TR_UI.RealmPresets.DuplicateName>
   <TR_UI.RealmPresets.ImportHint>Edit a copy before saving.</TR_UI.RealmPresets.ImportHint>
+  <TR_UI.RealmPresets.ImportDraft>Import title</TR_UI.RealmPresets.ImportDraft>
+  <TR_UI.RealmPresets.RosterSummary>{0}  ·  {1} of {2} titles</TR_UI.RealmPresets.RosterSummary>
+  <TR_UI.RealmPresets.NoPresets>No realm presets are installed.</TR_UI.RealmPresets.NoPresets>
+  <TR_UI.RealmPresets.EntirePreset>Entire preset  ·  {0} titles</TR_UI.RealmPresets.EntirePreset>
+  <TR_UI.RealmPresets.AffectedHolders>Check the {0} affected holders before replacing titles.</TR_UI.RealmPresets.AffectedHolders>
+  <TR_UI.RealmPresets.ReplaceHint>Replaces all {0} current titles.</TR_UI.RealmPresets.ReplaceHint>
+  <TR_UI.RealmPresets.ReplaceWarning>All {0} current titles and their settings will be replaced by {1} ({2} unassigned titles).</TR_UI.RealmPresets.ReplaceWarning>
+  <TR_UI.RealmPresets.RevokeWarning>All {0} title holders listed below will be revoked.</TR_UI.RealmPresets.RevokeWarning>
+  <TR_UI.RealmPresets.RevokeAndReplace>Revoke and replace</TR_UI.RealmPresets.RevokeAndReplace>
+  <TR_UI.RealmPresets.ConfirmAction>Replace titles</TR_UI.RealmPresets.ConfirmAction>
+  <TR_UI.RealmPresets.TierCount>{0} tiers</TR_UI.RealmPresets.TierCount>
+  <TR_UI.RealmPresets.PresetSummary>{0}  ·  {1} titles</TR_UI.RealmPresets.PresetSummary>
 </LanguageData>

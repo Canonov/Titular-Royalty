@@ -208,7 +208,8 @@ The map widget, throne and **Debug actions → Titular Royalty → Manage titles
 - The paused manager groups holders by runtime title on opening and refreshes after changes. Map targeting closes the manager temporarily. Completion and cancellation reopen it. Revocation checks the current assignment before changing it.
 - The editor owns a detached draft. Saving commits through `TitleManager.Save` and reveals the changed row. Closing without saving discards the draft. Feature filtering, folding and scroll state live in the panels.
 - Controls in `UI/Widgets/` use the `TitularRoyalty.UI.Controls` namespace to avoid conflicts with Verse.Widgets. Styling owns artwork and surfaces.
-- Realm presets still use the native menu and confirmation with `TitleManager.Replace`. The disabled browser source preserves the design for a later integration pass. Its former simulation dependencies have been removed.
+- Realm presets open a highest-first browser. Importing copies a template into a slot-zero editor draft. Saving returns to the browser and reveals the new title in the manager. Duplicate names are allowed.
+- Full replacement validates and copies the entire preset before changing assignments. Ordinary `Replace` refuses held rosters. Only the explicit revoke-and-replace confirmation calls `ReplaceAndRevoke`, which verifies the reviewed pawn/title pairs and checks for remaining holders before reusing slots. Cancelling has no side effects.
 
 ## Localization
 

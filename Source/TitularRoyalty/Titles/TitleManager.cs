@@ -24,11 +24,12 @@ public sealed class TitleManager : GameComponent
     {
         if (!ModsConfig.RoyaltyActive) return;
         Faction.OfPlayer.allowGoodwillRewards = Faction.OfPlayer.allowRoyalFavorRewards = false;
-        designs ??= [];
+        designs ??= new List<TitleDesign>();
+        
         if (newGame)
             Replace(DefDatabase<RealmTypeDef>.GetNamed("RealmType_Kingdom"));
         else
-            Apply();
+            ApplyChanges();
     }
 
     private static bool RejectIfHeld(PlayerTitleDef title = null)
@@ -43,14 +44,46 @@ public sealed class TitleManager : GameComponent
     public bool Replace(RealmTypeDef preset)
     {
         if (designs.Count > 0 && RejectIfHeld()) return false;
-        if (preset?.titles == null || preset.titles.Count > TitlePool.Capacity || preset.titles.Any(d => d?.Valid != true))
+        if (!TryPreparePreset(preset, out List<TitleDesign> incomingDesigns)) return false;
+        designs = incomingDesigns;
+        ApplyChanges();
+        return true;
+    }
+
+    internal static bool CanReplace(RealmTypeDef preset) =>
+        preset?.titles is { Count: > 0 and <= TitlePool.Capacity } titles && titles.All(d => d?.Valid == true);
+
+    private static bool TryPreparePreset(RealmTypeDef preset, out List<TitleDesign> incoming)
+    {
+        incoming = null;
+        if (!CanReplace(preset))
         {
             Messages.Message(PresetKeys.InvalidPreset.Translate(), MessageTypeDefOf.RejectInput);
             return false;
         }
-        designs = preset.titles.Select(d => d.Copy()).ToList();
-        for (int i = 0; i < designs.Count; i++) designs[i].slot = i + 1;
-        Apply();
+
+        incoming = preset.titles.Select(d => d.Copy()).ToList();
+        for (int i = 0; i < incoming.Count; i++)
+            incoming[i].slot = i + 1;
+        return true;
+    }
+
+    /// <summary>Recheck the exact pawn and title pairs approved by the player before releasing any slot.</summary>
+    internal bool ReplaceAndRevoke(RealmTypeDef preset, IReadOnlyDictionary<Pawn, PlayerTitleDef> reviewed)
+    {
+        if (!TryPreparePreset(preset, out List<TitleDesign> incomingDesigns)) return false;
+
+        IEnumerable<Pawn> currentHolders = TitleUtility.GetHolders().Distinct();
+
+        foreach (Pawn pawn in currentHolders)
+        {
+            if (pawn.PlayerTitle == reviewed[pawn])
+                pawn.RevokeTitle();
+        }
+
+        if (RejectIfHeld()) return false;
+        designs = incomingDesigns;
+        ApplyChanges();
         return true;
     }
 
@@ -59,7 +92,7 @@ public sealed class TitleManager : GameComponent
     {
         if (!designs.Contains(design) || RejectIfHeld(design.Title)) return false;
         designs.Remove(design);
-        Apply();
+        ApplyChanges();
         return true;
     }
 
@@ -86,7 +119,7 @@ public sealed class TitleManager : GameComponent
                 designs.Add(draft);
             }
         }
-        Apply();
+        ApplyChanges();
         return true;
     }
 
@@ -114,15 +147,16 @@ public sealed class TitleManager : GameComponent
 
         designs.RemoveAt(from);
         designs.Insert(destinationIndex, design);
-        Apply();
+        ApplyChanges();
         return true;
     }
 
     /// <summary>Preserves manual order within each tier and synchronizes defs, holders and thoughts.</summary>
-    public void Apply()
+    public void ApplyChanges()
     {
         if (!ModsConfig.RoyaltyActive) return;
-        var ordered = designs.OrderBy(d => d.tier).ToArray();
+        
+        TitleDesign[] ordered = designs.OrderBy(d => d.tier).ToArray();
         designs.Clear();
         designs.AddRange(ordered);
         TitlePool.Rebuild(designs);

@@ -20,6 +20,7 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
     private Dictionary<PlayerTitleDef, Pawn[]> holders;
     private TitleDesign reveal;
 
+    internal int HolderCount => holders.Values.Sum(group => group.Length);
     internal bool Full => manager.Designs.Count >= TitlePool.Capacity;
 
     public override void PostOpen()
@@ -180,25 +181,7 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
             Full ? ManagerKeys.RosterFull.Translate() : ManagerKeys.NewTitle.Translate(), enabled: !Full))
             Open(new Dialog_TitleEditor(this));
         if (TitleWidgets.Button(presets.ContractedBy(0, 10), PresetKeys.RealmPresets.Translate()))
-            OpenPresetMenu();
-    }
-
-    private void OpenPresetMenu()
-    {
-        var options = new List<FloatMenuOption>();
-        foreach (RealmTypeDef preset in DefDatabase<RealmTypeDef>.AllDefs)
-            options.Add(new FloatMenuOption(preset.LabelCap, () => ConfirmPreset(preset)));
-
-        Open(new FloatMenu(options));
-    }
-
-    private void ConfirmPreset(RealmTypeDef preset)
-    {
-        Open(Dialog_MessageBox.CreateConfirmation(PresetKeys.ConfirmReplace.Translate(preset.LabelCap), () =>
-        {
-            if (manager.Replace(preset))
-                Refresh();
-        }, destructive: true));
+            Open(new Dialog_RealmPresets(this));
     }
 
     private void HandleKeyboardMove()
