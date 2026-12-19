@@ -216,3 +216,7 @@ The map widget, throne and **Debug actions → Titular Royalty → Manage titles
 Declare each mod-owned keyed string as a `public const string` in an internal static class under `Localization/`. Import `TitularRoyalty.UI.Localization` for UI keys and `TitularRoyalty.Localization` for command keys. Translate at the point of use so the active language and formatting arguments apply.
 
 Under `Current/Languages/English/Keyed/`, keep `TR_Commands.<Purpose>` in `Commands.xml` and `TR_UI.<Area>.<Purpose>` in `UI/<Area>.xml`. For example, `ManagerKeys.NewTitle` maps to `TR_UI.TitleManager.NewTitle` in `TitleManager.xml`. Use `CommonKeys` for shared wording and keep vanilla keys such as `Cancel` and `Close` in RimWorld's own catalog. Preserve numbered placeholders when translating. Def labels and descriptions continue to use RimWorld's def translation system.
+
+### Feature incompatibilities
+
+Use shared `exclusionTags` for groups where every pair conflicts. For a specific pair, put `<incompatibleWith><li>OtherFeatureDefName</li></incompatibleWith>` on either feature. References must resolve, be unique within the list and exclude the declaring feature. Conflicts are symmetric and do not propagate through other features. The picker previews and replaces all conflicting choices. Design validation rejects conflicts in presets and drafts.

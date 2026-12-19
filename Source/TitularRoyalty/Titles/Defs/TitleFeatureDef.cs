@@ -9,6 +9,7 @@ public sealed class TitleFeatureDef : Def
     public TitleFeatureCategoryDef category = null!;
     public string? iconPath;
     public int points;
+    public List<TitleFeatureDef> incompatibleWith = [];
     public List<string> exclusionTags = [];
     public List<TitleFeatureEffect> effects = [];
 
@@ -18,15 +19,24 @@ public sealed class TitleFeatureDef : Def
         foreach (var effect in effects) effect.Apply(title);
     }
 
-    /// <summary>Returns true for a duplicate selection or any shared exclusion tag.</summary>
+    /// <summary>Returns true for duplicates, shared exclusion tags or an explicit conflict in either direction.</summary>
     public bool ConflictsWith(TitleFeatureDef other) =>
-        this == other || exclusionTags.Any(other.exclusionTags.Contains);
+        this == other || incompatibleWith.Contains(other) || other.incompatibleWith.Contains(this) ||
+        exclusionTags.Any(other.exclusionTags.Contains);
 
     /// <summary>Validates the same feature configuration for XML, presets and editor drafts.</summary>
     internal IEnumerable<string> FeatureErrors()
     {
         // ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
         if (category == null) yield return "Missing title feature category.";
+        var seen = new HashSet<TitleFeatureDef>();
+        foreach (TitleFeatureDef feature in incompatibleWith)
+        {
+            if (feature == null) yield return "Missing incompatible feature.";
+            else if (feature == this) yield return "A feature cannot be incompatible with itself.";
+            else if (!seen.Add(feature)) yield return $"Duplicate incompatible feature {feature.defName}.";
+        }
+
         if (effects.NullOrEmpty())
         {
             yield return "A title feature requires at least one effect.";
