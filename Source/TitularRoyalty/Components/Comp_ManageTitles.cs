@@ -1,3 +1,4 @@
+using TitularRoyalty.Localisation;
 using TitularRoyalty.UI.Windows;
 using UnityEngine;
 
@@ -11,16 +12,14 @@ public class Comp_ManageTitles : ThingComp
     /// <summary>Adds the manage titles command alongside existing gizmos.</summary>
     public override IEnumerable<Gizmo> CompGetGizmosExtra()
     {
-        foreach (var gizmo in base.CompGetGizmosExtra())
-        {
+        foreach (Gizmo gizmo in base.CompGetGizmosExtra())
             yield return gizmo;
-        }
 
         var manageTitlesGizmo = new Command_Action
         {
             icon = ContentFinder<Texture2D>.Get(Props.managetitlesIconPath),
-            defaultLabel = "TR_Command_managetitles_label".Translate(),
-            defaultDesc = "TR_Command_managetitles_desc".Translate(),
+            defaultLabel = CommandKeys.ManageTitles.Translate(),
+            defaultDesc = CommandKeys.ManageTitlesDescription.Translate(Faction.OfPlayerSilentFail.NameColored),
             action = delegate
             {
                 var window = new Dialog_ManageTitles();
@@ -34,7 +33,7 @@ public class Comp_ManageTitles : ThingComp
     /// <summary>Offers management and allows eligible holders to nominate a lower-ranked heir.</summary>
     public override IEnumerable<FloatMenuOption> CompFloatMenuOptions(Pawn selPawn)
     {
-        yield return new FloatMenuOption("TR_Command_managetitles_label".Translate(), delegate
+        yield return new FloatMenuOption(CommandKeys.ManageTitles.Translate(), delegate
         {
             var window = new Dialog_ManageTitles();
             Find.WindowStack.Add(window);
@@ -42,26 +41,26 @@ public class Comp_ManageTitles : ThingComp
 
         if (selPawn.PlayerTitle is not { canBeInherited: true } selPawnTitle) yield break;
 
-        var setHeirOption = new FloatMenuOption("TR_Command_setheir_label".Translate(selPawn.Name.ToStringShort),
+        var setHeirOption = new FloatMenuOption(CommandKeys.SetHeir.Translate(selPawn.Name.ToStringShort),
             delegate { Find.Targeter.BeginTargeting(TargetingParameters.ForColonist(), SetHeirAction); });
 
         yield return setHeirOption;
 
         void SetHeirAction(LocalTargetInfo targetinfo)
         {
-            var targetPawnTitle = targetinfo.Pawn.PlayerTitle;
+            PlayerTitleDef targetPawnTitle = targetinfo.Pawn.PlayerTitle;
 
             if (targetPawnTitle == null || targetPawnTitle.seniority < selPawnTitle.seniority)
             {
                 selPawn.royalty.SetHeir(targetinfo.Pawn, Faction.OfPlayer);
                 Messages.Message(
-                    "TR_setheir_success".Translate(selPawn.Name.ToStringShort, targetinfo.Pawn.Name.ToStringShort),
+                    CommandKeys.HeirAssigned.Translate(selPawn.Name.ToStringShort, targetinfo.Pawn.Name.ToStringShort),
                     MessageTypeDefOf.NeutralEvent);
 
             }
             else
             {
-                Messages.Message("TR_setheir_failed_sameorhighertitle".Translate(targetinfo.Pawn.Name.ToStringShort), MessageTypeDefOf.RejectInput);
+                Messages.Message(CommandKeys.HeirRankTooHigh.Translate(targetinfo.Pawn.Name.ToStringShort), MessageTypeDefOf.RejectInput);
             }
         }
     }

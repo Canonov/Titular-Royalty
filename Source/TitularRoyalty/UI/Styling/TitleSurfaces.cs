@@ -1,4 +1,4 @@
-using TitularRoyalty.UI.Controls;
+using TitularRoyalty.UI.Widget;
 using UnityEngine;
 
 namespace TitularRoyalty.UI.Styling;

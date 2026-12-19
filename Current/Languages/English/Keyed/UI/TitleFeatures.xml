@@ -1,0 +1,13 @@
+<LanguageData>
+  <TR_UI.TitleFeatures.SelectedFeatures>Selected features    ·    Click to remove</TR_UI.TitleFeatures.SelectedFeatures>
+  <TR_UI.TitleFeatures.ChooseFeatures>Choose features below.</TR_UI.TitleFeatures.ChooseFeatures>
+  <TR_UI.TitleFeatures.AvailableFeatures>Available features</TR_UI.TitleFeatures.AvailableFeatures>
+  <TR_UI.TitleFeatures.SearchFeatures>Search features</TR_UI.TitleFeatures.SearchFeatures>
+  <TR_UI.TitleFeatures.ClearSearch>Clear</TR_UI.TitleFeatures.ClearSearch>
+  <TR_UI.TitleFeatures.NoMatches>No matching features.</TR_UI.TitleFeatures.NoMatches>
+  <TR_UI.TitleFeatures.PointsHint>Demands earn perk points, meeting the tier minimum is free.</TR_UI.TitleFeatures.PointsHint>
+  <TR_UI.TitleFeatures.AddFeature>Add {0}</TR_UI.TitleFeatures.AddFeature>
+  <TR_UI.TitleFeatures.RemoveFeature>Remove {0}</TR_UI.TitleFeatures.RemoveFeature>
+  <TR_UI.TitleFeatures.ReplaceFeatures>Replaces {0}</TR_UI.TitleFeatures.ReplaceFeatures>
+  <TR_UI.TitleFeatures.FeatureHint>{0}  ·  {1} points  ·  {2}</TR_UI.TitleFeatures.FeatureHint>
+</LanguageData>

@@ -39,14 +39,14 @@ internal sealed class Dialog_RealmPresets : TitleWindow
     public override void DoWindowContents(Rect inRect)
     {
         RectDivider layout = Layout(inRect);
-        Header(ref layout, "TR_Presets".Translate(), $"Greyhaven  ·  {session.Roster.Count} of {TitlePool.Capacity} titles", true);
+        Header(ref layout, PresetKeys.RealmPresets.Translate(), $"Greyhaven  ·  {session.Roster.Count} of {TitlePool.Capacity} titles", true);
         Rect chooser = layout.NewRow(56);
         DrawChooser(chooser);
 
         DrawReplacement(layout.NewRow(80, VerticalJustification.Bottom));
         if (selected == null)
         {
-            TitleWidgets.Label(layout, "TR_UI_NoTitles".Translate(), TitleTheme.Muted);
+            TitleWidgets.Label(layout, PresetKeys.NoTitles.Translate(), TitleTheme.Muted);
             return;
         }
         DrawList(layout.NewCol(layout.Rect.width * .48f, marginOverride: 16));
@@ -85,7 +85,7 @@ internal sealed class Dialog_RealmPresets : TitleWindow
             ? $"{held.Length} assignments must be cleared first."
             : $"Replaces all {session.Roster.Count} current designs. Confirmation required."),
                 error == null ? TitleTheme.Muted : TitleTheme.Warning);
-        if (!TitleWidgets.Button(button.ContractedBy(0, 10), held.Length > 0 ? "TR_UI_Review".Translate() : "TR_UI_Replace".Translate(),
+        if (!TitleWidgets.Button(button.ContractedBy(0, 10), held.Length > 0 ? PresetKeys.ReviewAssignments.Translate() : PresetKeys.ReplaceRoster.Translate(),
             ButtonKind.Danger, error == null, TitleWidgets.Simulation)) return;
 
         ConfirmReplacement(held);
@@ -94,7 +94,7 @@ internal sealed class Dialog_RealmPresets : TitleWindow
     private void ConfirmReplacement(PreviewPawn[] held)
     {
         if (held.Length > 0)
-            Open(new Dialog_TitleConfirmation("TR_UI_ReviewHolders".Translate(),
+            Open(new Dialog_TitleConfirmation(PresetKeys.ReviewHolders.Translate(),
                 "Every title must be unassigned, including caravan members’ titles. " +
                 "Revoking all takes effect immediately, even if you cancel replacement.", $"Revoke all ({held.Length})",
                 () =>
@@ -135,7 +135,7 @@ internal sealed class Dialog_RealmPresets : TitleWindow
         TitleRowWidgets.Identity(new Rect(6, y, width - 42, 47), title);
         var count = new Rect(width - 34, y, 32, 47);
         TitleWidgets.Label(count, title.features.Count.ToString(), TitleTheme.Muted, GameFont.Tiny, TextAnchor.MiddleCenter);
-        TooltipHandler.TipRegion(count, "TR_UI_Starting".Translate());
+        TooltipHandler.TipRegion(count, PresetKeys.StartingFeatures.Translate());
         if (Widgets.ButtonInvisible(row))
             selected = title;
     }

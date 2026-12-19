@@ -1,0 +1,9 @@
+<LanguageData>
+  <TR_UI.TitleHolders.HolderCount>Holders: {0}</TR_UI.TitleHolders.HolderCount>
+  <TR_UI.TitleHolders.Jump>Jump</TR_UI.TitleHolders.Jump>
+  <TR_UI.TitleHolders.Revoke>Revoke</TR_UI.TitleHolders.Revoke>
+  <TR_UI.TitleHolders.ConfirmRevoke>Revoke {0} from {1}?</TR_UI.TitleHolders.ConfirmRevoke>
+  <TR_UI.TitleHolders.RevokeHint>Only this title will be removed from the pawn. Other holders are unaffected.</TR_UI.TitleHolders.RevokeHint>
+  <TR_UI.TitleHolders.Dead>Dead</TR_UI.TitleHolders.Dead>
+  <TR_UI.TitleHolders.OffMap>Off map</TR_UI.TitleHolders.OffMap>
+</LanguageData>

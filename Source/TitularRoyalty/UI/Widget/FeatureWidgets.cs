@@ -1,7 +1,7 @@
 using TitularRoyalty.UI.Styling;
 using UnityEngine;
 
-namespace TitularRoyalty.UI.Controls;
+namespace TitularRoyalty.UI.Widget;
 
 /// <summary>Uses the same measurements for scroll bounds and feature tile placement.</summary>
 internal static class FeatureWidgets

@@ -1,7 +1,8 @@
+using TitularRoyalty.Localisation.UI;
 using TitularRoyalty.UI.Styling;
 using UnityEngine;
 
-namespace TitularRoyalty.UI.Controls;
+namespace TitularRoyalty.UI.Widget;
 
 /// <summary>Common visual identity used by roster rows, preset details and editor drafts.</summary>
 internal static class TitleRowWidgets
@@ -59,7 +60,7 @@ internal static class TitleRowWidgets
         Stroke(7, 7, 7, 13);
         Stroke(10, 7, 10, 13);
         if (hover)
-            TooltipHandler.TipRegion(rect, "TR_UI_DeleteName".Translate(name));
+            TooltipHandler.TipRegion(rect, ManagerKeys.ConfirmDelete.Translate(name));
         return Widgets.ButtonInvisible(rect);
 
         void Stroke(float x1, float y1, float x2, float y2) =>

@@ -1,5 +1,6 @@
-using TitularRoyalty.UI.Controls;
+using TitularRoyalty.Localisation.UI;
 using TitularRoyalty.UI.Styling;
+using TitularRoyalty.UI.Widget;
 using UnityEngine;
 
 namespace TitularRoyalty.UI.Windows;
@@ -13,14 +14,14 @@ internal sealed class Dialog_TitleIcons(TitleDesign draft) : TitleWindow(375, 47
     public override void DoWindowContents(Rect inRect)
     {
         RectDivider layout = Layout(inRect);
-        Header(ref layout, "TR_UI_Icon".Translate());
-        TitleWidgets.Heading(layout.NewRow(28), "TR_UI_Auto".Translate());
-        if (TitleWidgets.Button(layout.NewRow(38), "TR_UI_Follow".Translate(draft.Tier.LabelCap)))
+        Header(ref layout, EditorKeys.SelectIcon.Translate());
+        TitleWidgets.Heading(layout.NewRow(28), EditorKeys.AutomaticIcon.Translate());
+        if (TitleWidgets.Button(layout.NewRow(38), EditorKeys.FollowTier.Translate(draft.Tier.LabelCap)))
         {
             draft.iconName = null;
             Close();
         }
-        TitleWidgets.Heading(layout.NewRow(28), "TR_UI_RankIcons".Translate());
+        TitleWidgets.Heading(layout.NewRow(28), EditorKeys.RankIcons.Translate());
         Rect area = layout;
         float width = area.width - 18;
         Widgets.BeginScrollView(area, ref scroll, new Rect(0, 0, width, FeatureWidgets.Height(names.Length, width, gap: 5)));

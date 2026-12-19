@@ -1,5 +1,6 @@
-using TitularRoyalty.UI.Controls;
+using TitularRoyalty.Localisation.UI;
 using TitularRoyalty.UI.Styling;
+using TitularRoyalty.UI.Widget;
 using UnityEngine;
 
 namespace TitularRoyalty.UI.Panels;
@@ -18,7 +19,7 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
     public void Draw(Rect area, bool compact)
     {
         clicked = null;
-        hint = "TR_UI_PointsHint".Translate();
+        hint = FeatureKeys.PointsHint.Translate();
         DrawSelection(ref area, compact);
         DrawSearch(ref area);
 
@@ -47,7 +48,7 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
     {
         if (categoriesWithChoices.Length == 0)
         {
-            TitleWidgets.Note(area, "TR_UI_NoMatches".Translate());
+            TitleWidgets.Note(area, FeatureKeys.NoMatches.Translate());
             return;
         }
         float width = area.width - 18;
@@ -87,7 +88,7 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
 
     private void DrawSelection(ref Rect area, bool compact)
     {
-        TitleWidgets.Label(new Rect(area.x, area.y, area.width, 22), "TR_UI_Selected".Translate());
+        TitleWidgets.Label(new Rect(area.x, area.y, area.width, 22), FeatureKeys.SelectedFeatures.Translate());
         area.yMin += 26;
         
         float height = Mathf.Clamp(FeatureWidgets.Height(draft.features.Count, area.width - 18, compact), 
@@ -95,7 +96,7 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
         
         var chosen = new Rect(area.x, area.y, area.width, height);
         if (draft.features.Count == 0)
-            TitleWidgets.Note(chosen, "TR_UI_Choose".Translate());
+            TitleWidgets.Note(chosen, FeatureKeys.ChooseFeatures.Translate());
         else
         {
             var view = new Rect(0, 0, chosen.width - 18, FeatureWidgets.Height(draft.features.Count, chosen.width - 18, compact));
@@ -110,13 +111,13 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
     private void DrawSearch(ref Rect area)
     {
         var search = new Rect(area.xMax - 318, area.y, 243, 31);
-        TitleWidgets.Label(new Rect(area.x, area.y, area.width - 323, 31), "TR_UI_Available".Translate());
+        TitleWidgets.Label(new Rect(area.x, area.y, area.width - 323, 31), FeatureKeys.AvailableFeatures.Translate());
         string next = Widgets.TextField(search, query ?? "");
         
         if (next.Length == 0)
-            TitleWidgets.Label(search.ContractedBy(5), "TR_UI_Search".Translate(), TitleTheme.Muted, GameFont.Tiny);
+            TitleWidgets.Label(search.ContractedBy(5), FeatureKeys.SearchFeatures.Translate(), TitleTheme.Muted, GameFont.Tiny);
         
-        if (TitleWidgets.Button(new Rect(search.xMax + 6, area.y, 69, 31), "TR_UI_Clear".Translate()))
+        if (TitleWidgets.Button(new Rect(search.xMax + 6, area.y, 69, 31), FeatureKeys.ClearSearch.Translate()))
             next = "";
         
         if (query != next)
@@ -142,11 +143,11 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
         TitleFeatureDef[] replaced = draft.features.Where(feature.ConflictsWith).ToArray();
         int delta = (selected ? 0 : feature.points) - replaced.Sum(choice => choice.points);
         string action = selected
-            ? "TR_UI_Remove".Translate(feature.LabelCap)
+            ? FeatureKeys.RemoveFeature.Translate(feature.LabelCap)
             : replaced.Length == 0
-                ? "TR_UI_Add".Translate(feature.LabelCap)
-                : "TR_UI_Replaces".Translate(string.Join(", ", replaced.Select(choice => choice.LabelCap)));
+                ? FeatureKeys.AddFeature.Translate(feature.LabelCap)
+                : FeatureKeys.ReplaceFeatures.Translate(string.Join(", ", replaced.Select(choice => choice.LabelCap)));
 
-        hint = "TR_UI_Hint".Translate(action, delta.ToString("+0;-0;0"), feature.description ?? "");
+        hint = FeatureKeys.FeatureHint.Translate(action, delta.ToString("+0;-0;0"), feature.description ?? "");
     }
 }

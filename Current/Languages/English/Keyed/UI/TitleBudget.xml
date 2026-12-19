@@ -1,0 +1,9 @@
+<LanguageData>
+  <TR_UI.TitleBudget.Demands>Demands   {0} earned  ·  {1} required</TR_UI.TitleBudget.Demands>
+  <TR_UI.TitleBudget.Perks>Perks   {0} spent  ·  {1} left</TR_UI.TitleBudget.Perks>
+  <TR_UI.TitleBudget.Funded>✓ Tier minimum met and perks covered.</TR_UI.TitleBudget.Funded>
+  <TR_UI.TitleBudget.TierShortfall>{0} needs {1} more.</TR_UI.TitleBudget.TierShortfall>
+  <TR_UI.TitleBudget.OverBudget>Over budget by {0}.</TR_UI.TitleBudget.OverBudget>
+  <TR_UI.TitleBudget.EarnToQualify>Earn {0} more to qualify.</TR_UI.TitleBudget.EarnToQualify>
+  <TR_UI.TitleBudget.RepairBudget>Earn {0} more or remove perks.</TR_UI.TitleBudget.RepairBudget>
+</LanguageData>

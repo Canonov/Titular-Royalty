@@ -1,5 +1,6 @@
 using TitularRoyalty.UI.Windows;
 using HarmonyLib;
+using TitularRoyalty.Localisation;
 
 namespace TitularRoyalty.Patches;
 
@@ -12,7 +13,7 @@ public class Patch_AddManageTitlesWidget
     [HarmonyPostfix]
     private static void PlaySettings_DoPlaySettingsGlobalControls_Postfix(WidgetRow row, bool worldView)
     {
-        if (!worldView && row.ButtonIcon(Resources.TRWidget, "Open Titular Royalty Manager"))
+        if (!worldView && row.ButtonIcon(Resources.TRWidget, CommandKeys.MapTooltip.Translate()))
         {
             Find.WindowStack.Add(new Dialog_ManageTitles());
         }

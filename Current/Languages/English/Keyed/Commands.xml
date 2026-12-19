@@ -1,0 +1,8 @@
+<LanguageData>
+  <TR_Commands.ManageTitles>Manage Titles</TR_Commands.ManageTitles>
+  <TR_Commands.ManageTitlesDescription>Create, edit and grant titles for {0}</TR_Commands.ManageTitlesDescription>
+  <TR_Commands.MapTooltip>Open the Titular Royalty title manager</TR_Commands.MapTooltip>
+  <TR_Commands.SetHeir>Set the heir for {0}</TR_Commands.SetHeir>
+  <TR_Commands.HeirRankTooHigh>{0} already holds a title of equal or higher rank.</TR_Commands.HeirRankTooHigh>
+  <TR_Commands.HeirAssigned>{1} is now the heir of {0}.</TR_Commands.HeirAssigned>
+</LanguageData>

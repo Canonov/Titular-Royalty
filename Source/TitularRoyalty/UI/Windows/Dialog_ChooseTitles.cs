@@ -1,5 +1,6 @@
-using TitularRoyalty.UI.Controls;
+using TitularRoyalty.Localisation.UI;
 using TitularRoyalty.UI.Styling;
+using TitularRoyalty.UI.Widget;
 using UnityEngine;
 
 namespace TitularRoyalty.UI.Windows;
@@ -32,14 +33,14 @@ internal sealed class Dialog_ChooseTitles : TitleWindow
     {
         RectDivider layout = Layout(inRect);
         int currentIndex = person.PlayerTitle is { } held ? Array.FindIndex(roster, design => design.Title == held) : -1;
-        string currentTitle = currentIndex >= 0 ? labels[currentIndex] : "TR_UI_Untitled".Translate();
-        Header(ref layout, "TR_UI_GrantTo".Translate(person.LabelShortCap), "TR_UI_Current".Translate(currentTitle));
-        TitleWidgets.Note(layout.NewRow(44), "TR_UI_Assignment".Translate());
+        string currentTitle = currentIndex >= 0 ? labels[currentIndex] : StaffKeys.Untitled.Translate();
+        Header(ref layout, StaffKeys.GrantTo.Translate(person.LabelShortCap), StaffKeys.CurrentTitle.Translate(currentTitle));
+        TitleWidgets.Note(layout.NewRow(44), StaffKeys.AssignmentHint.Translate());
         if (TitleWidgets.Button(layout.NewRow(34, VerticalJustification.Bottom), "Close".Translate()))
             Close();
         if (labels.Length == 0)
         {
-            TitleWidgets.Note(layout, "TR_UI_Empty".Translate());
+            TitleWidgets.Note(layout, CommonKeys.EmptyRoster.Translate());
             return;
         }
         Rect area = layout;

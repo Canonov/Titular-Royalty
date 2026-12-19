@@ -1,7 +1,7 @@
 using TitularRoyalty.UI.Styling;
 using UnityEngine;
 
-namespace TitularRoyalty.UI.Controls;
+namespace TitularRoyalty.UI.Widget;
 
 internal enum ButtonKind { Normal, Primary, Danger, Bare }
 

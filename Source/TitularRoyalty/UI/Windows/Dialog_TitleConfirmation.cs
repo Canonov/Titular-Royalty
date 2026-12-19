@@ -1,4 +1,5 @@
-using TitularRoyalty.UI.Controls;
+using TitularRoyalty.Localisation.UI;
+using TitularRoyalty.UI.Widget;
 using UnityEngine;
 
 namespace TitularRoyalty.UI.Windows;
@@ -33,13 +34,13 @@ internal sealed class Dialog_TitleConfirmation(string title, string message, str
         owner.RefreshHolders();
         Pawn[] holders = owner.Holders(design);
         if (holders.Length != 0)
-            Open(new Dialog_TitleConfirmation("TR_UI_Blocked".Translate(),
-                "TR_UI_Held".Translate(design.label),
-                "TR_UI_ViewHolders".Translate(), () => Open(new Dialog_TitleHolders(owner, design)), holders, false));
+            Open(new Dialog_TitleConfirmation(ManagerKeys.TitleInUse.Translate(),
+                ManagerKeys.ReassignFirst.Translate(design.label),
+                ManagerKeys.ViewHolders.Translate(), () => Open(new Dialog_TitleHolders(owner, design)), holders, false));
         else
-            Open(new Dialog_TitleConfirmation("TR_UI_DeleteName".Translate(design.label),
-                "TR_UI_DeleteHint".Translate(),
-                "TR_UI_Delete".Translate(), () =>
+            Open(new Dialog_TitleConfirmation(ManagerKeys.ConfirmDelete.Translate(design.label),
+                ManagerKeys.DeleteWarning.Translate(),
+                ManagerKeys.DeleteTitle.Translate(), () =>
                 {
                     if (Find.PlayerTitles.Delete(design))
                         owner.Refresh();

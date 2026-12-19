@@ -1,5 +1,6 @@
-using TitularRoyalty.UI.Controls;
+using TitularRoyalty.Localisation.UI;
 using TitularRoyalty.UI.Styling;
+using TitularRoyalty.UI.Widget;
 using UnityEngine;
 
 namespace TitularRoyalty.UI.Windows;
@@ -72,13 +73,13 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
         DrawHeader(ref layout);
 
         TitleWidgets.Note(layout.NewRow(25, VerticalJustification.Bottom), Full
-            ? "TR_UI_Capacity".Translate()
-            : "TR_UI_Order".Translate());
+            ? ManagerKeys.CapacityHint.Translate()
+            : ManagerKeys.ReorderHint.Translate());
         Rect heading = layout.NewRow(20);
         heading.width -= ScrollBar;
         var columns = Columns(heading.ContractedBy(RowPadding, 0));
-        TitleWidgets.Label(columns.Identity, "TR_Name".Translate(), TitleTheme.Muted, GameFont.Tiny);
-        TitleWidgets.Label(columns.Count, "TR_UI_Holders".Translate(),
+        TitleWidgets.Label(columns.Identity, ManagerKeys.TitleColumn.Translate(), TitleTheme.Muted, GameFont.Tiny);
+        TitleWidgets.Label(columns.Count, CommonKeys.Holders.Translate(),
             TitleTheme.Muted, GameFont.Tiny, TextAnchor.MiddleCenter);
         DrawRoster(layout);
     }
@@ -100,7 +101,7 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
             dragged = null;
         if (rows.Count == 0)
         {
-            TitleWidgets.Label(area, "TR_UI_Empty".Translate(), TitleTheme.Muted, align: TextAnchor.UpperCenter);
+            TitleWidgets.Label(area, CommonKeys.EmptyRoster.Translate(), TitleTheme.Muted, align: TextAnchor.UpperCenter);
             return;
         }
 
@@ -155,14 +156,14 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
         var cols = Columns(row.ContractedBy(0, 5));
         if (TitleRowWidgets.DeleteButton(cols.Delete, title.label))
             Dialog_TitleConfirmation.Delete(this, title);
-        if (TitleWidgets.Button(cols.Grant, "TR_Grant".Translate()))
+        if (TitleWidgets.Button(cols.Grant, CommonKeys.Grant.Translate()))
             BeginGrant(title);
-        if (TitleWidgets.Button(cols.Edit, "TR_Edit".Translate()))
+        if (TitleWidgets.Button(cols.Edit, CommonKeys.Edit.Translate()))
             Open(new Dialog_TitleEditor(this, title));
         Rect count = cols.Count;
         int total = Holders(title).Length;
         if (!ReorderableWidget.Dragging && Mouse.IsOver(count))
-            TooltipHandler.TipRegion(count, total == 0 ? "TR_UI_Unheld".Translate() :
+            TooltipHandler.TipRegion(count, total == 0 ? CommonKeys.NoHolders.Translate() :
                 string.Join("\n", Holders(title).Select(p => $"{p.LabelShortCap} · {HolderWidgets.Location(p)}")));
         if (TitleWidgets.Button(count, (total == 0 ? "–" : total.ToString()) + "  ›", ButtonKind.Bare))
             Open(new Dialog_TitleHolders(this, title));
@@ -174,11 +175,11 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
         RectDivider header = Layout(HeaderArea(ref layout, true));
         Rect create = header.NewCol(106, HorizontalJustification.Right);
         Rect presets = header.NewCol(123, HorizontalJustification.Right);
-        Caption(header, Faction.OfPlayer.Name, "TR_UI_Count".Translate(rows.Count, TitlePool.Capacity));
+        Caption(header, Faction.OfPlayer.Name, ManagerKeys.TitleCount.Translate(rows.Count, TitlePool.Capacity));
         if (TitleWidgets.Button(create.ContractedBy(0, 10),
-            Full ? "TR_UI_Full".Translate() : "TR_New".Translate(), enabled: !Full))
+            Full ? ManagerKeys.RosterFull.Translate() : ManagerKeys.NewTitle.Translate(), enabled: !Full))
             Open(new Dialog_TitleEditor(this));
-        if (TitleWidgets.Button(presets.ContractedBy(0, 10), "TR_Presets".Translate()))
+        if (TitleWidgets.Button(presets.ContractedBy(0, 10), PresetKeys.RealmPresets.Translate()))
             OpenPresetMenu();
     }
 
@@ -193,7 +194,7 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
 
     private void ConfirmPreset(RealmTypeDef preset)
     {
-        Open(Dialog_MessageBox.CreateConfirmation("TR_Replace".Translate(preset.LabelCap), () =>
+        Open(Dialog_MessageBox.CreateConfirmation(PresetKeys.ConfirmReplace.Translate(preset.LabelCap), () =>
         {
             if (manager.Replace(preset))
                 Refresh();
@@ -243,7 +244,7 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
                 ReorderableWidget.Reorderable(group, row, highlightDragged: false))
                 dragged = title;
             if (!ReorderableWidget.Dragging)
-                TooltipHandler.TipRegion(grip, "TR_UI_Order".Translate());
+                TooltipHandler.TipRegion(grip, ManagerKeys.ReorderHint.Translate());
         }
         using (new TextBlock(movable ? TitleTheme.Muted : TitleTheme.Line))
             Widgets.DrawTextureFitted(grip.ContractedBy(4), TexButton.DragHash, 1);
@@ -269,10 +270,10 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
             {
                 Event.current.Use();
                 Open(new FloatMenu([
-                    new("TR_Edit".Translate(), () => Open(new Dialog_TitleEditor(this, title))),
-                    new("TR_Grant".Translate(), () => BeginGrant(title)),
-                    new("TR_UI_Holders".Translate(), () => Open(new Dialog_TitleHolders(this, title))),
-                    new("TR_Delete".Translate(), () => Dialog_TitleConfirmation.Delete(this, title))
+                    new(CommonKeys.Edit.Translate(), () => Open(new Dialog_TitleEditor(this, title))),
+                    new(CommonKeys.Grant.Translate(), () => BeginGrant(title)),
+                    new(CommonKeys.Holders.Translate(), () => Open(new Dialog_TitleHolders(this, title))),
+                    new(CommonKeys.Delete.Translate(), () => Dialog_TitleConfirmation.Delete(this, title))
                 ]));
             }
         }

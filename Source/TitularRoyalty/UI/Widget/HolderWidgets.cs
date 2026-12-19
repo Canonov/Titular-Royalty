@@ -1,8 +1,9 @@
 using RimWorld.Planet;
+using TitularRoyalty.Localisation.UI;
 using TitularRoyalty.UI.Styling;
 using UnityEngine;
 
-namespace TitularRoyalty.UI.Controls;
+namespace TitularRoyalty.UI.Widget;
 
 /// <summary>Pawn portraits and locations shared by holder lists and confirmations.</summary>
 internal static class HolderWidgets
@@ -10,8 +11,8 @@ internal static class HolderWidgets
     public static string Location(Pawn pawn)
     {
         if (pawn.Dead)
-            return "TR_UI_Dead".Translate();
-        return pawn.MapHeld?.Parent?.LabelCap ?? pawn.GetCaravan()?.LabelCap ?? "TR_UI_Away".Translate();
+            return HolderKeys.Dead.Translate();
+        return pawn.MapHeld?.Parent?.LabelCap ?? pawn.GetCaravan()?.LabelCap ?? HolderKeys.OffMap.Translate();
     }
 
     private static void Person(Rect area, Pawn person, string detail)
@@ -28,7 +29,7 @@ internal static class HolderWidgets
     {
         if (people.Length == 0)
         {
-            TitleWidgets.Label(area, "TR_UI_Unheld".Translate(), TitleTheme.Muted, align: TextAnchor.UpperLeft);
+            TitleWidgets.Label(area, CommonKeys.NoHolders.Translate(), TitleTheme.Muted, align: TextAnchor.UpperLeft);
             return;
         }
         float width = area.width - 18;

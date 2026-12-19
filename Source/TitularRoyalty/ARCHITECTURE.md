@@ -209,3 +209,9 @@ The map widget, throne and **Debug actions → Titular Royalty → Manage titles
 - The editor owns a detached draft. Saving commits through `TitleManager.Save` and reveals the changed row. Closing without saving discards the draft. Feature filtering, folding and scroll state live in the panels.
 - Controls in `UI/Widgets/` use the `TitularRoyalty.UI.Controls` namespace to avoid conflicts with Verse.Widgets. Styling owns artwork and surfaces.
 - Realm presets still use the native menu and confirmation with `TitleManager.Replace`. The disabled browser source preserves the design for a later integration pass. Its former simulation dependencies have been removed.
+
+## Localization
+
+Declare each mod-owned keyed string as a `public const string` in an internal static class under `Localization/`. Import `TitularRoyalty.UI.Localization` for UI keys and `TitularRoyalty.Localization` for command keys. Translate at the point of use so the active language and formatting arguments apply.
+
+Under `Current/Languages/English/Keyed/`, keep `TR_Commands.<Purpose>` in `Commands.xml` and `TR_UI.<Area>.<Purpose>` in `UI/<Area>.xml`. For example, `ManagerKeys.NewTitle` maps to `TR_UI.TitleManager.NewTitle` in `TitleManager.xml`. Use `CommonKeys` for shared wording and keep vanilla keys such as `Cancel` and `Close` in RimWorld's own catalog. Preserve numbered placeholders when translating. Def labels and descriptions continue to use RimWorld's def translation system.

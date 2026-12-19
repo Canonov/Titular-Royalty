@@ -1,5 +1,6 @@
-using TitularRoyalty.UI.Controls;
+using TitularRoyalty.Localisation.UI;
 using TitularRoyalty.UI.Styling;
+using TitularRoyalty.UI.Widget;
 using UnityEngine;
 
 namespace TitularRoyalty.UI.Panels;
@@ -21,8 +22,8 @@ internal sealed class PresetDetailsPanel
         var layout = new RectDivider(area.ContractedBy(12), 721, Vector2.one * 6);
         Rect import = layout.NewRow(42, VerticalJustification.Bottom);
         TitleWidgets.Note(layout.NewRow(44, VerticalJustification.Bottom), text: full
-            ? "Roster full. You need one free slot."
-            : duplicate ? "This name already exists. Save adds a separate title." : "Edit a copy before saving. Existing titles stay in place.");
+            ? PresetKeys.ImportFull.Translate()
+            : duplicate ? PresetKeys.DuplicateName.Translate() : PresetKeys.ImportHint.Translate());
 
         Rect list = layout;
         float width = list.width - 18;
@@ -37,16 +38,16 @@ internal sealed class PresetDetailsPanel
         TitleRowWidgets.Identity(new Rect(0, 0, width, 45), design);
 
         string icon = design.iconName == null
-            ? "TR_UI_AutomaticIcon".Translate()
-            : "TR_UI_CustomIcon".Translate();
+            ? PresetKeys.AutomaticIcon.Translate()
+            : PresetKeys.CustomIcon.Translate();
 
         TitleWidgets.Note(new Rect(0, 46, width, 22), $"{design.Tier.LabelCap}  ·  {icon}");
         if (descHeight > 0)
             Widgets.Label(new Rect(0, 70, width, descHeight), design.description);
-        TitleWidgets.Heading(new Rect(0, 72 + descHeight, width, 30), "TR_UI_Starting".Translate());
+        TitleWidgets.Heading(new Rect(0, 72 + descHeight, width, 30), PresetKeys.StartingFeatures.Translate());
         float y = 110 + descHeight;
         if (design.features.Count == 0)
-            TitleWidgets.Note(new Rect(0, y, width, 26), "TR_UI_NoFeatures".Translate());
+            TitleWidgets.Note(new Rect(0, y, width, 26), PresetKeys.NoFeatures.Translate());
 
         foreach (TitleFeatureDef feature in design.features)
         {
@@ -60,6 +61,6 @@ internal sealed class PresetDetailsPanel
         }
 
         Widgets.EndScrollView();
-        return TitleWidgets.Button(import, "TR_UI_Import".Translate(), ButtonKind.Primary, !full);
+        return TitleWidgets.Button(import, PresetKeys.ImportTitle.Translate(), ButtonKind.Primary, !full);
     }
 }

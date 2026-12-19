@@ -1,0 +1,17 @@
+<LanguageData>
+  <TR_UI.RealmPresets.RealmPresets>Realm presets</TR_UI.RealmPresets.RealmPresets>
+  <TR_UI.RealmPresets.ConfirmReplace>Replace all titles with the {0} preset?</TR_UI.RealmPresets.ConfirmReplace>
+  <TR_UI.RealmPresets.InvalidPreset>This preset seems to be invalid: it exceeds capacity or has invalid titles.</TR_UI.RealmPresets.InvalidPreset>
+  <TR_UI.RealmPresets.ReviewHolders>Review holders</TR_UI.RealmPresets.ReviewHolders>
+  <TR_UI.RealmPresets.ReviewAssignments>Review holders..</TR_UI.RealmPresets.ReviewAssignments>
+  <TR_UI.RealmPresets.ReplaceRoster>Replace all titles..</TR_UI.RealmPresets.ReplaceRoster>
+  <TR_UI.RealmPresets.ImportTitle>Import title..</TR_UI.RealmPresets.ImportTitle>
+  <TR_UI.RealmPresets.NoTitles>No titles in this preset.</TR_UI.RealmPresets.NoTitles>
+  <TR_UI.RealmPresets.StartingFeatures>Starting features</TR_UI.RealmPresets.StartingFeatures>
+  <TR_UI.RealmPresets.NoFeatures>No features selected.</TR_UI.RealmPresets.NoFeatures>
+  <TR_UI.RealmPresets.AutomaticIcon>Automatic icon</TR_UI.RealmPresets.AutomaticIcon>
+  <TR_UI.RealmPresets.CustomIcon>Custom icon</TR_UI.RealmPresets.CustomIcon>
+  <TR_UI.RealmPresets.ImportFull>Titles are full</TR_UI.RealmPresets.ImportFull>
+  <TR_UI.RealmPresets.DuplicateName>This name already exists. This will add a new title.</TR_UI.RealmPresets.DuplicateName>
+  <TR_UI.RealmPresets.ImportHint>Edit a copy before saving.</TR_UI.RealmPresets.ImportHint>
+</LanguageData>

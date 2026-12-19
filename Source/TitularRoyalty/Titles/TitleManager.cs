@@ -1,3 +1,5 @@
+using TitularRoyalty.Localisation.UI;
+
 namespace TitularRoyalty;
 
 /// <summary>Owns the ordered designs for one game and coordinates changes to runtime titles.</summary>
@@ -33,7 +35,7 @@ public sealed class TitleManager : GameComponent
     {
         var names = TitleUtility.GetHolders(title).Select(p => p.LabelShort).ToArray();
         if (names.Length == 0) return false;
-        Messages.Message("TR_Held".Translate(string.Join(", ", names)), MessageTypeDefOf.RejectInput);
+        Messages.Message(ManagerKeys.HeldTitles.Translate(string.Join(", ", names)), MessageTypeDefOf.RejectInput);
         return true;
     }
 
@@ -43,7 +45,7 @@ public sealed class TitleManager : GameComponent
         if (designs.Count > 0 && RejectIfHeld()) return false;
         if (preset?.titles == null || preset.titles.Count > TitlePool.Capacity || preset.titles.Any(d => d?.Valid != true))
         {
-            Messages.Message("TR_InvalidPreset".Translate(), MessageTypeDefOf.RejectInput);
+            Messages.Message(PresetKeys.InvalidPreset.Translate(), MessageTypeDefOf.RejectInput);
             return false;
         }
         designs = preset.titles.Select(d => d.Copy()).ToList();

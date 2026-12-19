@@ -1,6 +1,7 @@
-using TitularRoyalty.UI.Controls;
+using TitularRoyalty.Localisation.UI;
 using TitularRoyalty.UI.Panels;
 using TitularRoyalty.UI.Styling;
+using TitularRoyalty.UI.Widget;
 using UnityEngine;
 
 namespace TitularRoyalty.UI.Windows;
@@ -42,7 +43,7 @@ internal sealed class Dialog_TitleEditor : TitleWindow
             Close();
         bool valid = draft.Valid && (original != null || !owner.Full);
         if (TitleWidgets.Button(actions.NewCol(126, HorizontalJustification.Right),
-            "TR_UI_Save".Translate(), enabled: valid))
+            EditorKeys.SaveTitle.Translate(), enabled: valid))
         {
             if ((original == null || Find.PlayerTitles.Designs.Contains(original)) && Find.PlayerTitles.Save(draft))
             {
@@ -50,20 +51,20 @@ internal sealed class Dialog_TitleEditor : TitleWindow
                 Close();
             }
             else
-                Messages.Message("TR_UI_SaveFailed".Translate(), MessageTypeDefOf.RejectInput);
+                Messages.Message(EditorKeys.SaveFailed.Translate(), MessageTypeDefOf.RejectInput);
         }
 
-        string reason = string.IsNullOrWhiteSpace(draft.label) ? "TR_UI_NameRequired".Translate() :
-            !valid ? "TR_UI_Invalid".Translate() :
-            original == null || draft.tier != original.tier ? "TR_UI_Top".Translate(draft.Tier.LabelCap) : "";
+        string reason = string.IsNullOrWhiteSpace(draft.label) ? EditorKeys.NameRequired.Translate() :
+            !valid ? EditorKeys.InvalidDraft.Translate() :
+            original == null || draft.tier != original.tier ? EditorKeys.TopOfTier.Translate(draft.Tier.LabelCap) : "";
         TitleWidgets.Note(actions, reason, valid ? TitleTheme.Muted : TitleTheme.Warning);
     }
 
     private void DrawHeader(ref RectDivider layout)
     {
-        string title = original == null ? "TR_New".Translate() : "TR_UI_EditTitle".Translate(original.label);
+        string title = original == null ? ManagerKeys.NewTitle.Translate() : EditorKeys.EditTitle.Translate(original.label);
         int holders = original == null ? 0 : owner.Holders(original).Length;
-        string subtitle = holders == 0 ? "TR_UI_Draft".Translate() : "TR_UI_Affected".Translate(holders);
+        string subtitle = holders == 0 ? EditorKeys.UnsavedDraft.Translate() : EditorKeys.AffectedHolders.Translate(holders);
         Header(ref layout, title, subtitle);
     }
 

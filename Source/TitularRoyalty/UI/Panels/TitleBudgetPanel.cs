@@ -1,5 +1,6 @@
-using TitularRoyalty.UI.Controls;
+using TitularRoyalty.Localisation.UI;
 using TitularRoyalty.UI.Styling;
+using TitularRoyalty.UI.Widget;
 using UnityEngine;
 
 namespace TitularRoyalty.UI.Panels;
@@ -23,15 +24,15 @@ internal static class TitleBudgetPanel
         int missing = Math.Max(minimum - earned, -left);
         if (missing <= 0)
         {
-            TitleWidgets.Note(area, "TR_UI_Funded".Translate(), TitleTheme.Good);
+            TitleWidgets.Note(area, BudgetKeys.Funded.Translate(), TitleTheme.Good);
             return;
         }
 
-        string status = earned < minimum ? "TR_UI_Needs".Translate(draft.Tier.LabelCap, minimum - earned) + " " : "";
+        string status = earned < minimum ? BudgetKeys.TierShortfall.Translate(draft.Tier.LabelCap, minimum - earned) + " " : "";
         if (left < 0)
-            status += "TR_UI_Over".Translate(-left) + " ";
+            status += BudgetKeys.OverBudget.Translate(-left) + " ";
 
-        status += earned < minimum ? "TR_UI_Qualify".Translate(missing) : "TR_UI_Repair".Translate(missing);
+        status += earned < minimum ? BudgetKeys.EarnToQualify.Translate(missing) : BudgetKeys.RepairBudget.Translate(missing);
         TitleWidgets.Note(area, status, TitleTheme.Warning);
     }
 
@@ -41,9 +42,9 @@ internal static class TitleBudgetPanel
         FeatureWidgets.DrawPointIcon(totals.x, totals.center.y);
         Rect demands = totals;
         demands.xMin += 20;
-        TitleWidgets.Label(demands, "TR_UI_Demands".Translate(earned, minimum));
+        TitleWidgets.Label(demands, BudgetKeys.Demands.Translate(earned, minimum));
         totals.x += totals.width;
-        string perks = "TR_UI_Perks".Translate(earned - left, left);
+        string perks = BudgetKeys.Perks.Translate(earned - left, left);
         using (new TextBlock(GameFont.Small))
             FeatureWidgets.DrawPointIcon(Mathf.Max(totals.x, totals.xMax - Text.CalcSize(perks).x - 20), totals.center.y);
         totals.xMin += 20;

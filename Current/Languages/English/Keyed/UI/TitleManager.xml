@@ -1,0 +1,15 @@
+<LanguageData>
+  <TR_UI.TitleManager.NewTitle>Add title</TR_UI.TitleManager.NewTitle>
+  <TR_UI.TitleManager.TitleColumn>Title</TR_UI.TitleManager.TitleColumn>
+  <TR_UI.TitleManager.TitleCount>{0} / {1} titles</TR_UI.TitleManager.TitleCount>
+  <TR_UI.TitleManager.ReorderHint>Highest first, drag within a tier to reorder.</TR_UI.TitleManager.ReorderHint>
+  <TR_UI.TitleManager.RosterFull>Title list full</TR_UI.TitleManager.RosterFull>
+  <TR_UI.TitleManager.CapacityHint>Title list full, you can delete a title to make room.</TR_UI.TitleManager.CapacityHint>
+  <TR_UI.TitleManager.DeleteTitle>Delete title</TR_UI.TitleManager.DeleteTitle>
+  <TR_UI.TitleManager.ConfirmDelete>Delete {0}?</TR_UI.TitleManager.ConfirmDelete>
+  <TR_UI.TitleManager.DeleteWarning>This permanently removes the title and its settings.</TR_UI.TitleManager.DeleteWarning>
+  <TR_UI.TitleManager.TitleInUse>Title in use</TR_UI.TitleManager.TitleInUse>
+  <TR_UI.TitleManager.ReassignFirst>To delete {0}, revoke or reassign every holder.</TR_UI.TitleManager.ReassignFirst>
+  <TR_UI.TitleManager.ViewHolders>View holders</TR_UI.TitleManager.ViewHolders>
+  <TR_UI.TitleManager.HeldTitles>Revoke or reassign titles first. Holders: {0}.</TR_UI.TitleManager.HeldTitles>
+</LanguageData>

@@ -1,4 +1,5 @@
-using TitularRoyalty.UI.Controls;
+using TitularRoyalty.Localisation.UI;
+using TitularRoyalty.UI.Widget;
 using UnityEngine;
 
 namespace TitularRoyalty.UI.Windows;
@@ -13,15 +14,14 @@ internal sealed class Dialog_TitleHolders(Dialog_ManageTitles owner, TitleDesign
     {
         RectDivider layout = Layout(inRect);
         Pawn[] holders = owner.Holders(title);
-        Header(ref layout, title.label, "TR_UI_HolderCount".Translate(holders.Length));
-        TitleWidgets.Note(layout.NewRow(40, VerticalJustification.Bottom), "TR_UI_JumpHint".Translate());
+        Header(ref layout, title.label, HolderKeys.HolderCount.Translate(holders.Length));
         HolderWidgets.List(layout, holders, ref scroll, DrawActions);
     }
 
     private void DrawActions(Rect row, Pawn person)
     {
         RectDivider actions = Layout(row);
-        if (TitleWidgets.Button(actions.NewCol(66), "TR_UI_Jump".Translate(),
+        if (TitleWidgets.Button(actions.NewCol(66), HolderKeys.Jump.Translate(),
             enabled: CameraJumper.CanJump(person)))
         {
             Close();
@@ -30,9 +30,9 @@ internal sealed class Dialog_TitleHolders(Dialog_ManageTitles owner, TitleDesign
             return;
         }
 
-        if (TitleWidgets.Button(actions, "TR_UI_Revoke".Translate(), ButtonKind.Danger))
-            Open(new Dialog_TitleConfirmation("TR_UI_RevokeName".Translate(title.label, person.LabelShortCap),
-                "TR_UI_RevokeHint".Translate(), "TR_UI_Revoke".Translate(), () =>
+        if (TitleWidgets.Button(actions, HolderKeys.Revoke.Translate(), ButtonKind.Danger))
+            Open(new Dialog_TitleConfirmation(HolderKeys.ConfirmRevoke.Translate(title.label, person.LabelShortCap),
+                HolderKeys.RevokeHint.Translate(), HolderKeys.Revoke.Translate(), () =>
                 {
                     if (Find.PlayerTitles.Designs.Contains(title) && person.PlayerTitle == title.Title)
                         person.RevokeTitle();

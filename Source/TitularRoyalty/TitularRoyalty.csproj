@@ -11,7 +11,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <GenerateDependencyFile>false</GenerateDependencyFile>
 
-    <RootNamespace>TitularRoyalty2</RootNamespace>
+    <RootNamespace>TitularRoyalty</RootNamespace>
     <OutputType>Library</OutputType>
 
     <RimWorldDir Condition="'$(RimWorldDir)' == ''">/mnt/nu-nvme/SteamLibrary/steamapps/common/RimWorld</RimWorldDir>

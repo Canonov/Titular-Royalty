@@ -1,0 +1,22 @@
+<LanguageData>
+  <TR_UI.TitleEditor.EditTitle>Edit {0}</TR_UI.TitleEditor.EditTitle>
+  <TR_UI.TitleEditor.SaveTitle>Save title</TR_UI.TitleEditor.SaveTitle>
+  <TR_UI.TitleEditor.SaveFailed>Unable to save this draft, check the titles and try again.</TR_UI.TitleEditor.SaveFailed>
+  <TR_UI.TitleEditor.InvalidDraft>Check the title requirements.</TR_UI.TitleEditor.InvalidDraft>
+  <TR_UI.TitleEditor.NameRequired>Enter a title name.</TR_UI.TitleEditor.NameRequired>
+  <TR_UI.TitleEditor.UnsavedDraft>Unsaved draft</TR_UI.TitleEditor.UnsavedDraft>
+  <TR_UI.TitleEditor.AffectedHolders>Unsaved draft  ·  Holders affected: {0}</TR_UI.TitleEditor.AffectedHolders>
+  <TR_UI.TitleEditor.TopOfTier>Moves to the top of {0}.</TR_UI.TitleEditor.TopOfTier>
+  <TR_UI.TitleEditor.ChangeIcon>Change icon</TR_UI.TitleEditor.ChangeIcon>
+  <TR_UI.TitleEditor.PrimaryTitle>Primary title</TR_UI.TitleEditor.PrimaryTitle>
+  <TR_UI.TitleEditor.Required>Required</TR_UI.TitleEditor.Required>
+  <TR_UI.TitleEditor.FemaleTitle>Female title</TR_UI.TitleEditor.FemaleTitle>
+  <TR_UI.TitleEditor.UsePrimary>Use primary title</TR_UI.TitleEditor.UsePrimary>
+  <TR_UI.TitleEditor.Tier>Tier</TR_UI.TitleEditor.Tier>
+  <TR_UI.TitleEditor.Description>Description</TR_UI.TitleEditor.Description>
+  <TR_UI.TitleEditor.Optional>Optional</TR_UI.TitleEditor.Optional>
+  <TR_UI.TitleEditor.SelectIcon>Title icon</TR_UI.TitleEditor.SelectIcon>
+  <TR_UI.TitleEditor.AutomaticIcon>Automatic</TR_UI.TitleEditor.AutomaticIcon>
+  <TR_UI.TitleEditor.RankIcons>Default Rank Icons</TR_UI.TitleEditor.RankIcons>
+  <TR_UI.TitleEditor.FollowTier>Follow tier  ·  {0}</TR_UI.TitleEditor.FollowTier>
+</LanguageData>

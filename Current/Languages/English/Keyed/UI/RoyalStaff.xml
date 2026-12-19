@@ -1,0 +1,6 @@
+<LanguageData>
+  <TR_UI.RoyalStaff.GrantTo>Grant to {0}</TR_UI.RoyalStaff.GrantTo>
+  <TR_UI.RoyalStaff.CurrentTitle>Current · {0}</TR_UI.RoyalStaff.CurrentTitle>
+  <TR_UI.RoyalStaff.Untitled>Untitled</TR_UI.RoyalStaff.Untitled>
+  <TR_UI.RoyalStaff.AssignmentHint>Choosing a title replaces the current one immediately.</TR_UI.RoyalStaff.AssignmentHint>
+</LanguageData>
