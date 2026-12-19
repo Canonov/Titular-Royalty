@@ -9,6 +9,7 @@ internal static class PresetKeys
     public const string ReviewAssignments = "TR_UI.RealmPresets.ReviewAssignments";
     public const string ReplaceRoster = "TR_UI.RealmPresets.ReplaceRoster";
     public const string ImportTitle = "TR_UI.RealmPresets.ImportTitle";
+    public const string EditingCopy = "TR_UI.RealmPresets.EditingCopy";
     public const string NoTitles = "TR_UI.RealmPresets.NoTitles";
     public const string StartingFeatures = "TR_UI.RealmPresets.StartingFeatures";
     public const string NoFeatures = "TR_UI.RealmPresets.NoFeatures";

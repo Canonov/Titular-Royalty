@@ -61,6 +61,6 @@ internal sealed class PresetDetailsPanel
         }
 
         Widgets.EndScrollView();
-        return TitleWidgets.Button(import, PresetKeys.ImportTitle.Translate(), ButtonKind.Primary, !full);
+        return TitleWidgets.Button(import, PresetKeys.ImportTitle.Translate(), enabled: !full);
     }
 }

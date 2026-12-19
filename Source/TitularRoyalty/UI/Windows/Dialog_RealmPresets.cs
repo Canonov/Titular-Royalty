@@ -66,7 +66,10 @@ internal sealed class Dialog_RealmPresets : TitleWindow
         bool duplicate = manager.Designs.Any(title =>
             string.Equals(title.label, selected.label, StringComparison.OrdinalIgnoreCase));
         if (details.Draw(layout, selected, owner.Full, duplicate))
+        {
             Open(Dialog_TitleEditor.FromPreset(owner, selected));
+            Messages.Message(PresetKeys.EditingCopy.Translate(selected.label), MessageTypeDefOf.NeutralEvent);
+        }
     }
 
     private void DrawList(Rect area)

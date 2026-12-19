@@ -6,6 +6,7 @@
   <TR_UI.RealmPresets.ReviewAssignments>Review holders..</TR_UI.RealmPresets.ReviewAssignments>
   <TR_UI.RealmPresets.ReplaceRoster>Replace all titles..</TR_UI.RealmPresets.ReplaceRoster>
   <TR_UI.RealmPresets.ImportTitle>Import title..</TR_UI.RealmPresets.ImportTitle>
+  <TR_UI.RealmPresets.EditingCopy>You are now editing a copy of {0}.</TR_UI.RealmPresets.EditingCopy>
   <TR_UI.RealmPresets.NoTitles>No titles in this preset.</TR_UI.RealmPresets.NoTitles>
   <TR_UI.RealmPresets.StartingFeatures>Starting features</TR_UI.RealmPresets.StartingFeatures>
   <TR_UI.RealmPresets.NoFeatures>No features selected.</TR_UI.RealmPresets.NoFeatures>
