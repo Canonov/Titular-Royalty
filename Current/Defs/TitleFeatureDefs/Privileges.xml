@@ -3,7 +3,7 @@
   <TitularRoyalty.Titles.Defs.TitleFeatureCategoryDef>
     <defName>TR_FeatureCategory_Privileges</defName>
     <label>Privileges</label>
-    <order>2</order>
+    <order>3</order>
   </TitularRoyalty.Titles.Defs.TitleFeatureCategoryDef>
 
   <TitularRoyalty.Titles.Defs.TitleFeatureDef>

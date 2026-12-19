@@ -32,13 +32,14 @@ public static class TitleUtility
     /// <summary>Checks whether deleting a title or replacing the entire roster would affect a holder.</summary>
     public static bool HasHolders(PlayerTitleDef? title = null) => GetHolders(title).Any();
 
-    /// <summary>Refreshes apparel, meditation and eligible heirs after rebuilding live title defs.</summary>
+    /// <summary>Refreshes work availability, apparel, meditation and eligible heirs after rebuilding live title defs.</summary>
     public static void RefreshTitleHolders()
     {
         foreach (var pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
         {
             if (pawn.PlayerTitle is not { } held) continue;
             pawn.apparel?.Notify_TitleChanged();
+            pawn.Notify_DisabledWorkTypesChanged();
             MeditationFocusTypeAvailabilityCache.ClearFor(pawn);
             if (held.canBeInherited) pawn.royalty.AssignHeirIfNone(held, Faction.OfPlayer);
         }

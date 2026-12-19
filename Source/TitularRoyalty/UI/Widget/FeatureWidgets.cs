@@ -20,7 +20,7 @@ internal static class FeatureWidgets
         return new Rect(index % columns * pitch, y + index / columns * (height + gap), pitch - gap, height);
     }
 
-    public static bool FeatureTile(Rect rect, TitleFeatureDef feature, bool selected)
+    public static bool FeatureTile(Rect rect, TitleFeatureDef feature, bool selected, string replacement)
     {
         bool hover = Mouse.IsOver(rect);
         TitleSurfaces.IconTile(rect, selected, hover, feature: true);
@@ -29,7 +29,14 @@ internal static class FeatureWidgets
 
         DrawPoints(rect, art.yMax + 10, feature);
 
-        TooltipHandler.TipRegion(rect, $"{feature.LabelCap}\n{feature.description}");
+        string tip = $"{feature.LabelCap}\n{feature.description}";
+        if (replacement != null)
+        {
+            Widgets.DrawBoxSolidWithOutline(rect, Color.clear, hover ? TitleTheme.Warning : TitleTheme.DangerEdge);
+            TitleWidgets.Label(new Rect(rect.xMax - 17, rect.y + 1, 16, 20), "!", TitleTheme.Warning);
+            tip += $"\n\n{replacement.Colorize(TitleTheme.Warning)}";
+        }
+        TooltipHandler.TipRegion(rect, tip);
         return Widgets.ButtonInvisible(rect);
     }
 

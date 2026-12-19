@@ -220,3 +220,11 @@ Under `Current/Languages/English/Keyed/`, keep `TR_Commands.<Purpose>` in `Comma
 ### Feature incompatibilities
 
 Use shared `exclusionTags` for groups where every pair conflicts. For a specific pair, put `<incompatibleWith><li>OtherFeatureDefName</li></incompatibleWith>` on either feature. References must resolve, be unique within the list and exclude the declaring feature. Conflicts are symmetric and do not propagate through other features. The picker previews and replaces all conflicting choices. Design validation rejects conflicts in presets and drafts.
+
+### Work restrictions
+
+`TitleFeatureEffect_WorkRestriction` combines vanilla flags from `<tags><li>Cleaning</li></tags>`. `TitleFeatureEffect_WorkPassion` takes `<minimum>Minor</minimum>` or `Major` and requires the shared `TR_WorkPassion` exclusion tag. Declare covered choices in the bundle's `incompatibleWith` list. Points are fixed per feature regardless of the holder's skills.
+
+`TitleWorkUtility` evaluates each WorkTypeDef using the highest passion among its relevant skills. Major passion exempts that work from title restrictions. A minimum passion also blocks unskilled work. Patient and bed rest are exempt. Player titles keep these rules separate from vanilla conceit. Shared work tags are suppressed if they would block an exempt job. Hunting never adds a violence or shooting incapability.
+
+`Patch_TitleWork` extends temporary disabled work, work tags and vanilla title explanations. The holder cache follows `Pawn.Notify_DisabledWorkTypesChanged()`. Call this after custom changes to passions. Vanilla grants, revocations and gene changes already notify, while roster rebuilds and growth choices refresh explicitly. Removing a restriction leaves disabled work priorities at zero.

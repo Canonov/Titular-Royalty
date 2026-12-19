@@ -14,11 +14,23 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
     private string query;
     private (TitleFeatureCategoryDef Category, TitleFeatureDef[] Choices)[] categoriesWithChoices;
     private string hint;
-    private TitleFeatureDef clicked;
+    private TitleFeatureDef clicked, hovered, hoveredThisFrame;
+    private readonly Dictionary<TitleFeatureDef, string> replacements = [];
+
+    /// <summary>Cache replacement labels for the current draft, including choices hidden by search.</summary>
+    private string ReplacementLabel(TitleFeatureDef feature)
+    {
+        if (replacements.TryGetValue(feature, out string label)) return label;
+        string[] names = draft.features.Where(feature.ConflictsWith)
+            .Select(choice => choice.LabelCap.ToString()).ToArray();
+        return replacements[feature] = names.Length == 0 ? null :
+            FeatureKeys.ReplaceFeatures.Translate(string.Join(", ", names)).ToString();
+    }
 
     public void Draw(Rect area, bool compact)
     {
         clicked = null;
+        hoveredThisFrame = null;
         hint = FeatureKeys.PointsHint.Translate();
         DrawSelection(ref area, compact);
         DrawSearch(ref area);
@@ -28,8 +40,13 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
         DrawLibrary(area);
         TitleWidgets.Label(hintRect, hint, TitleTheme.Muted, GameFont.Tiny);
         // Delay toggles until both grids have finished iterating over this frame's selection.
+        hovered = hoveredThisFrame;
         if (clicked != null)
+        {
             draft.ToggleFeature(clicked);
+            replacements.Clear();
+            hovered = null;
+        }
     }
 
     private void Filter(string next)
@@ -78,11 +95,15 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
             Rect tile = FeatureWidgets.Cell(i, width, y, compact);
             TitleFeatureDef feature = choices[i];
             bool selected = draft.features.Contains(feature);
-            if (FeatureWidgets.FeatureTile(tile, feature, selected))
+            string replacement = selected ? null : ReplacementLabel(feature);
+            if (FeatureWidgets.FeatureTile(tile, feature, selected, replacement))
                 clicked = feature;
+            if (selected && hovered != null && hovered != feature && hovered.ConflictsWith(feature))
+                Widgets.DrawLightHighlight(tile);
             if (!Mouse.IsOver(tile))
                 continue;
-            UpdateHint(feature, selected);
+            hoveredThisFrame = feature;
+            UpdateHint(feature, selected, replacement);
         }
     }
 
@@ -138,15 +159,12 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
             folded.Remove(category);
     }
 
-    private void UpdateHint(TitleFeatureDef feature, bool selected)
+    private void UpdateHint(TitleFeatureDef feature, bool selected, string replacement)
     {
-        TitleFeatureDef[] replaced = draft.features.Where(feature.ConflictsWith).ToArray();
-        int delta = (selected ? 0 : feature.points) - replaced.Sum(choice => choice.points);
+        int delta = selected ? -feature.points : feature.points - draft.features.Where(feature.ConflictsWith).Sum(choice => choice.points);
         string action = selected
             ? FeatureKeys.RemoveFeature.Translate(feature.LabelCap)
-            : replaced.Length == 0
-                ? FeatureKeys.AddFeature.Translate(feature.LabelCap)
-                : FeatureKeys.ReplaceFeatures.Translate(string.Join(", ", replaced.Select(choice => choice.LabelCap)));
+            : replacement ?? FeatureKeys.AddFeature.Translate(feature.LabelCap).ToString();
 
         hint = FeatureKeys.FeatureHint.Translate(action, delta.ToString("+0;-0;0"), feature.description ?? "");
     }

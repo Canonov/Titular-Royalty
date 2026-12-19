@@ -5,6 +5,9 @@ public sealed class PlayerTitleDef : RoyalTitleDef
 {
     public string iconName;
     public TitleTiers titleTier;
+    public WorkTags restrictedWork;
+    public Passion minimumWorkPassion;
+    public bool RestrictsWork => restrictedWork != WorkTags.None || minimumWorkPassion != Passion.None;
 
     /// <summary>Clears design state while keeping the generated def identity intact.</summary>
     public void Reset()
@@ -16,6 +19,8 @@ public sealed class PlayerTitleDef : RoyalTitleDef
         tags = [];
         awardThought = lostThought = null;
         minExpectation = null;
+        restrictedWork = WorkTags.None;
+        minimumWorkPassion = Passion.None;
         requiredMinimumApparelQuality = QualityCategory.Awful;
         canBeInherited = allowDignifiedMeditationFocus = false;
         ClearCachedData();

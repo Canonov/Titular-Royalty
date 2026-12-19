@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <TitularRoyalty.Titles.Defs.TitleFeatureCategoryDef>
+    <defName>TR_FeatureCategory_WorkRestrictions</defName>
+    <label>Work restrictions</label>
+    <order>2</order>
+  </TitularRoyalty.Titles.Defs.TitleFeatureCategoryDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_Cleaning</defName>
+    <label>No cleaning</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>1</points>
+    <description>Refuses cleaning unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon1</iconPath>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>Cleaning</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_Hauling</defName>
+    <label>No hauling</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>1</points>
+    <description>Refuses hauling unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon1</iconPath>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>Hauling</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_Firefighting</defName>
+    <label>No firefighting</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>1</points>
+    <description>Refuses firefighting unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon1</iconPath>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>Firefighting</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_Mining</defName>
+    <label>No mining</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>1</points>
+    <description>Refuses mining unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon1</iconPath>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>Mining</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_Hunting</defName>
+    <label>No hunting</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>1</points>
+    <description>Refuses hunting unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon1</iconPath>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>Hunting</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_Cooking</defName>
+    <label>No cooking</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>1</points>
+    <description>Refuses cooking unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon1</iconPath>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>Cooking</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_Constructing</defName>
+    <label>No construction</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>1</points>
+    <description>Refuses construction unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon1</iconPath>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>Constructing</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_Animals</defName>
+    <label>No animal handling</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>1</points>
+    <description>Refuses animal handling unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon1</iconPath>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>Animals</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_Artistic</defName>
+    <label>No artistic work</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>1</points>
+    <description>Refuses artistic work unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon1</iconPath>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>Artistic</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_Caring</defName>
+    <label>No medical work</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>1</points>
+    <description>Refuses medical work unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon1</iconPath>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>Caring</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_Intellectual</defName>
+    <label>No intellectual work</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>1</points>
+    <description>Refuses intellectual work unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon1</iconPath>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>Intellectual</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_PlantWork</defName>
+    <label>No plant work</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>2</points>
+    <description>Refuses growing and plant cutting unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon2</iconPath>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>PlantWork</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_Crafting</defName>
+    <label>No crafting</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>3</points>
+    <description>Refuses smithing, tailoring and crafting unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon3</iconPath>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>Crafting</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_ManualDumb</defName>
+    <label>No menial work</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>2</points>
+    <description>Refuses hauling and cleaning unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon2</iconPath>
+    <incompatibleWith>
+      <li>TR_Feature_WorkRestrictions_Cleaning</li>
+      <li>TR_Feature_WorkRestrictions_Hauling</li>
+    </incompatibleWith>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>ManualDumb</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_ManualSkilled</defName>
+    <label>No skilled labor</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>5</points>
+    <description>Refuses cooking, construction, plant work, mining and crafting unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon5</iconPath>
+    <incompatibleWith>
+      <li>TR_Feature_WorkRestrictions_Cooking</li>
+      <li>TR_Feature_WorkRestrictions_Constructing</li>
+      <li>TR_Feature_WorkRestrictions_PlantWork</li>
+      <li>TR_Feature_WorkRestrictions_Mining</li>
+      <li>TR_Feature_WorkRestrictions_Crafting</li>
+    </incompatibleWith>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>ManualSkilled</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_Commoner</defName>
+    <label>No commoner work</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>8</points>
+    <description>Refuses commoner work, including firefighting, medical care, manual labor and research unless the holder has a major passion for a relevant skill.</description>
+    <iconPath>TRIcons/RankIcon5</iconPath>
+    <incompatibleWith>
+      <li>TR_Feature_WorkRestrictions_Cleaning</li>
+      <li>TR_Feature_WorkRestrictions_Hauling</li>
+      <li>TR_Feature_WorkRestrictions_Firefighting</li>
+      <li>TR_Feature_WorkRestrictions_Mining</li>
+      <li>TR_Feature_WorkRestrictions_Hunting</li>
+      <li>TR_Feature_WorkRestrictions_Cooking</li>
+      <li>TR_Feature_WorkRestrictions_Constructing</li>
+      <li>TR_Feature_WorkRestrictions_Animals</li>
+      <li>TR_Feature_WorkRestrictions_Artistic</li>
+      <li>TR_Feature_WorkRestrictions_Caring</li>
+      <li>TR_Feature_WorkRestrictions_Intellectual</li>
+      <li>TR_Feature_WorkRestrictions_PlantWork</li>
+      <li>TR_Feature_WorkRestrictions_Crafting</li>
+      <li>TR_Feature_WorkRestrictions_ManualDumb</li>
+      <li>TR_Feature_WorkRestrictions_ManualSkilled</li>
+    </incompatibleWith>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
+        <tags>
+          <li>Commoner</li>
+        </tags>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_Minor</defName>
+    <label>Minor passion required</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>5</points>
+    <description>Requires minor or major passion in at least one relevant skill. Blocks unskilled work. Receiving treatment and bed rest remain available.</description>
+    <iconPath>TRIcons/RankIcon5</iconPath>
+    <exclusionTags>
+      <li>TR_WorkPassion</li>
+    </exclusionTags>
+    <incompatibleWith>
+      <li>TR_Feature_WorkRestrictions_Cleaning</li>
+      <li>TR_Feature_WorkRestrictions_Hauling</li>
+      <li>TR_Feature_WorkRestrictions_Firefighting</li>
+      <li>TR_Feature_WorkRestrictions_ManualDumb</li>
+    </incompatibleWith>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkPassion">
+        <minimum>Minor</minimum>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+
+  <TitularRoyalty.Titles.Defs.TitleFeatureDef>
+    <defName>TR_Feature_WorkRestrictions_Major</defName>
+    <label>Major passion required</label>
+    <category>TR_FeatureCategory_WorkRestrictions</category>
+    <points>8</points>
+    <description>Requires major passion in at least one relevant skill. Blocks unskilled work. Receiving treatment and bed rest remain available.</description>
+    <iconPath>TRIcons/RankIcon5</iconPath>
+    <exclusionTags>
+      <li>TR_WorkPassion</li>
+    </exclusionTags>
+    <incompatibleWith>
+      <li>TR_Feature_WorkRestrictions_Cleaning</li>
+      <li>TR_Feature_WorkRestrictions_Hauling</li>
+      <li>TR_Feature_WorkRestrictions_Firefighting</li>
+      <li>TR_Feature_WorkRestrictions_Mining</li>
+      <li>TR_Feature_WorkRestrictions_Hunting</li>
+      <li>TR_Feature_WorkRestrictions_Cooking</li>
+      <li>TR_Feature_WorkRestrictions_Constructing</li>
+      <li>TR_Feature_WorkRestrictions_Animals</li>
+      <li>TR_Feature_WorkRestrictions_Artistic</li>
+      <li>TR_Feature_WorkRestrictions_Caring</li>
+      <li>TR_Feature_WorkRestrictions_Intellectual</li>
+      <li>TR_Feature_WorkRestrictions_PlantWork</li>
+      <li>TR_Feature_WorkRestrictions_Crafting</li>
+      <li>TR_Feature_WorkRestrictions_ManualDumb</li>
+      <li>TR_Feature_WorkRestrictions_ManualSkilled</li>
+      <li>TR_Feature_WorkRestrictions_Commoner</li>
+    </incompatibleWith>
+    <effects>
+      <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkPassion">
+        <minimum>Major</minimum>
+      </li>
+    </effects>
+  </TitularRoyalty.Titles.Defs.TitleFeatureDef>
+</Defs>
