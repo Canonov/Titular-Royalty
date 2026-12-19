@@ -26,14 +26,17 @@ internal abstract class TitleWindow : Window
         new(rect, ID, Vector2.one * (Compact ? TitleTheme.CompactGap : TitleTheme.Gap));
 
     /// <summary>Reserves the header and returns the available area between the crest and close button.</summary>
-    protected Rect HeaderArea(ref RectDivider layout, bool crest = false)
+    protected Rect HeaderArea(ref RectDivider layout, Texture2D crest = null, Color? tint = null)
     {
-        Rect row = layout.NewRow(crest ? 56 : 44);
+        Rect row = layout.NewRow(crest != null ? 56 : 44);
         dragArea = new Rect(0, 0, windowRect.width - 26, Margin + row.height);
         row.xMax -= 8;
-        if (crest)
+        if (crest != null)
         {
-            Widgets.DrawTextureFitted(new Rect(row.x, row.center.y - 23, 46, 46), Resources.Crest, 1);
+            Color previousColor = GUI.color;
+            GUI.color = tint ?? previousColor;
+            Widgets.DrawTextureFitted(new Rect(row.x, row.center.y - 23, 46, 46), crest, 1);
+            GUI.color = previousColor;
             Widgets.DrawBoxSolid(new Rect(row.x + 57, row.y + 4, 1, row.height - 8), TitleTheme.Line);
             row.xMin += 69;
         }
@@ -55,7 +58,7 @@ internal abstract class TitleWindow : Window
     }
 
     protected void Header(ref RectDivider layout, string title, string subtitle = null, bool crest = false) =>
-        Caption(HeaderArea(ref layout, crest), title, subtitle);
+        Caption(HeaderArea(ref layout, crest ? Resources.Crest : null), title, subtitle);
 
     protected static void Open(Window child) => Find.WindowStack.Add(child);
 }

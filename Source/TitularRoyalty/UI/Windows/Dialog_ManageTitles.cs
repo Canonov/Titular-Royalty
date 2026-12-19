@@ -173,7 +173,7 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
 
     private void DrawHeader(ref RectDivider layout)
     {
-        RectDivider header = Layout(HeaderArea(ref layout, true));
+        RectDivider header = Layout(HeaderArea(ref layout, Faction.OfPlayer.def.FactionIcon, Faction.OfPlayer.Color));
         Rect create = header.NewCol(106, HorizontalJustification.Right);
         Rect presets = header.NewCol(123, HorizontalJustification.Right);
         Caption(header, Faction.OfPlayer.Name, ManagerKeys.TitleCount.Translate(rows.Count, TitlePool.Capacity));
