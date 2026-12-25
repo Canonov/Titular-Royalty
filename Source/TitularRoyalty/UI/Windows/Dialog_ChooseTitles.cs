@@ -60,7 +60,7 @@ internal sealed class Dialog_ChooseTitles : TitleWindow
             if (current || !Widgets.ButtonInvisible(row))
                 continue;
             if (Find.PlayerTitles.Designs.Contains(title))
-                person.GrantTitle(title.Title);
+                person.GrantPlayerTitle(title.Title);
             Close();
             break;
         }

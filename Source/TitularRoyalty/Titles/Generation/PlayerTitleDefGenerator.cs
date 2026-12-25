@@ -7,7 +7,7 @@ namespace TitularRoyalty.Titles.Generation;
 internal static class PlayerTitleDefGenerator
 {
     /// <summary>Creates the pool before cross-reference resolution and reapplies designs after hot reload.</summary>
-    static void Postfix(bool hotReload)
+    private static void Postfix(bool hotReload)
     {
         if (!ModsConfig.RoyaltyActive) return;
         for (int i = 1; i <= TitlePool.Capacity; i++)

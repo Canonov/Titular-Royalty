@@ -4,7 +4,8 @@ namespace TitularRoyalty.Titles.Effects;
 public sealed class TitleFeatureEffect_Clothing : TitleFeatureEffect
 {
     // Awful is a valid quality, so reserve an undefined value for missing XML.
-    public QualityCategory quality = (QualityCategory)byte.MaxValue;
+    [UsedImplicitly(ImplicitUseKindFlags.Assign)]
+    public QualityCategory quality = (QualityCategory)255;
 
     /// <inheritdoc/>
     public override void Apply(PlayerTitleDef title) => title.requiredMinimumApparelQuality = quality;

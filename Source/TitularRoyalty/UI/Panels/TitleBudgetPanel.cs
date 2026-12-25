@@ -12,7 +12,7 @@ internal static class TitleBudgetPanel
     {
         TitleSurfaces.BudgetPanel(area);
         area = area.ContractedBy(9, 3);
-        int earned = draft.Downside, minimum = draft.Tier.minimum, left = draft.Balance;
+        int earned = draft.Downsides, minimum = draft.Tier.minimum, left = draft.PointBalance;
         DrawTotals(area, earned, minimum, left);
 
         area.yMin += 23;

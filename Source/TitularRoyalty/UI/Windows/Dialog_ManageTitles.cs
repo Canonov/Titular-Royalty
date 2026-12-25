@@ -42,7 +42,7 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
 
     internal void RefreshHolders()
     {
-        holders = TitleUtility.GetHolders().GroupBy(pawn => pawn.PlayerTitle)
+        holders = TitleUtility.GetAllPlayerTitleHolders().GroupBy(pawn => pawn.PlayerTitle)
             .ToDictionary(group => group.Key, group => group.ToArray());
     }
 
@@ -239,7 +239,7 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
         Find.Targeter.BeginTargeting(TargetingParameters.ForColonist(), target =>
         {
             if (target.Pawn is { } pawn && manager.Designs.Contains(title))
-                pawn.GrantTitle(title.Title);
+                pawn.GrantPlayerTitle(title.Title);
         }, highlightAction: null, targetValidator: null, actionWhenFinished: () => Open(this), onGuiAction: _ =>
             Widgets.MouseAttachedLabel(title.label));
     }

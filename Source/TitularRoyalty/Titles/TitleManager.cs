@@ -2,22 +2,21 @@ using TitularRoyalty.Localisation.UI;
 
 namespace TitularRoyalty;
 
-/// <summary>Owns the ordered designs for one game and coordinates changes to runtime titles.</summary>
-/// <remarks>Keep this namespace stable. Scribe stores the component's full type name.</remarks>
-public sealed class TitleManager : GameComponent
+/// <summary>Owns the ordered designs for one game and manages changes to runtime titles.</summary>
+[UsedImplicitly]
+public class TitleManager : GameComponent
 {
     private List<TitleDesign> designs = [];
     public IReadOnlyList<TitleDesign> Designs => designs;
 
     public TitleManager(Game game) { }
+    
+    public override void ExposeData()
+    {
+        Scribe_Collections.Look(ref designs, "TRDesigns", LookMode.Deep);
+    }
 
-    /// <summary>Persists the roster in ascending rank order, including its slot assignments.</summary>
-    public override void ExposeData() => Scribe_Collections.Look(ref designs, "TRDesigns", LookMode.Deep);
-
-    /// <summary>Seeds a new game with independent copies of the Kingdom titles.</summary>
     public override void StartedNewGame() => Initialize(newGame: true);
-
-    /// <summary>Restores the saved roster, including an intentionally empty one.</summary>
     public override void LoadedGame() => Initialize(newGame: false);
 
     private void Initialize(bool newGame)
@@ -29,13 +28,18 @@ public sealed class TitleManager : GameComponent
         if (newGame)
             Replace(DefDatabase<RealmTypeDef>.GetNamed("RealmType_Kingdom"));
         else
-            ApplyChanges();
+            ApplyChanges(); // Restores the saved titles roster
     }
 
     private static bool RejectIfHeld(PlayerTitleDef title = null)
     {
-        var names = TitleUtility.GetHolders(title).Select(p => p.LabelShort).ToArray();
-        if (names.Length == 0) return false;
+        var names = TitleUtility.GetAllPlayerTitleHolders(title)
+            .Select(pawn => pawn.LabelShort)
+            .ToArray();
+        
+        if (names.Length == 0) 
+            return false;
+        
         Messages.Message(ManagerKeys.HeldTitles.Translate(string.Join(", ", names)), MessageTypeDefOf.RejectInput);
         return true;
     }
@@ -43,15 +47,19 @@ public sealed class TitleManager : GameComponent
     /// <summary>Validates and copies a preset into an unheld roster. Failure leaves the roster intact.</summary>
     public bool Replace(RealmTypeDef preset)
     {
-        if (designs.Count > 0 && RejectIfHeld()) return false;
-        if (!TryPreparePreset(preset, out List<TitleDesign> incomingDesigns)) return false;
+        if (designs.Count > 0 && RejectIfHeld()) 
+            return false;
+        if (!TryPreparePreset(preset, out List<TitleDesign> incomingDesigns)) 
+            return false;
+        
         designs = incomingDesigns;
         ApplyChanges();
+        
         return true;
     }
 
-    internal static bool CanReplace(RealmTypeDef preset) =>
-        preset?.titles is { Count: > 0 and <= TitlePool.Capacity } titles && titles.All(d => d?.Valid == true);
+    public static bool CanReplace(RealmTypeDef preset) =>
+        preset?.titles is { Count: > 0 and <= TitlePool.Capacity } titles && titles.All(design => design?.Valid == true);
 
     private static bool TryPreparePreset(RealmTypeDef preset, out List<TitleDesign> incoming)
     {
@@ -69,16 +77,16 @@ public sealed class TitleManager : GameComponent
     }
 
     /// <summary>Recheck the exact pawn and title pairs approved by the player before releasing any slot.</summary>
-    internal bool ReplaceAndRevoke(RealmTypeDef preset, IReadOnlyDictionary<Pawn, PlayerTitleDef> reviewed)
+    public bool ReplaceAndRevoke(RealmTypeDef preset, IReadOnlyDictionary<Pawn, PlayerTitleDef> reviewed)
     {
         if (!TryPreparePreset(preset, out List<TitleDesign> incomingDesigns)) return false;
 
-        IEnumerable<Pawn> currentHolders = TitleUtility.GetHolders().Distinct();
+        IEnumerable<Pawn> currentHolders = TitleUtility.GetAllPlayerTitleHolders().Distinct();
 
         foreach (Pawn pawn in currentHolders)
         {
             if (pawn.PlayerTitle == reviewed[pawn])
-                pawn.RevokeTitle();
+                pawn.RevokePlayerTitle();
         }
 
         if (RejectIfHeld()) return false;
@@ -124,7 +132,7 @@ public sealed class TitleManager : GameComponent
     }
 
     /// <summary>Checks for an adjacent rank in the same tier. Positive one moves up.</summary>
-    public bool CanMove(TitleDesign design, int delta)
+    private bool CanMove(TitleDesign design, int delta)
     {
         int index = designs.IndexOf(design);
         return index >= 0 && delta is -1 or 1 && designs.ElementAtOrDefault(index + delta)?.tier == design.tier;

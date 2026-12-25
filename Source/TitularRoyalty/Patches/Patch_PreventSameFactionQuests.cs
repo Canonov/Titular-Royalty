@@ -1,5 +1,6 @@
 using HarmonyLib;
 using RimWorld.QuestGen;
+// ReSharper disable InconsistentNaming
 
 namespace TitularRoyalty.Patches;
 

@@ -114,7 +114,7 @@ internal sealed class Dialog_RealmPresets : TitleWindow
     private void ConfirmReplacement()
     {
         RealmTypeDef replacement = preset;
-        var reviewed = TitleUtility.GetHolders().Distinct().ToDictionary(pawn => pawn, pawn => pawn.PlayerTitle);
+        var reviewed = TitleUtility.GetAllPlayerTitleHolders().Distinct().ToDictionary(pawn => pawn, pawn => pawn.PlayerTitle);
         bool revoke = reviewed.Count > 0;
         string message = PresetKeys.ReplaceWarning.Translate(manager.Designs.Count, replacement.LabelCap, titles.Length);
         if (revoke)

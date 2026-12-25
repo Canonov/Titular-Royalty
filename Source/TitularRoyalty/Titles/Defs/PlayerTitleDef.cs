@@ -41,7 +41,7 @@ public sealed class PlayerTitleDef : RoyalTitleDef
         awardThought = DefDatabase<ThoughtDef>.GetNamed("GainedTitle");
         lostThought = DefDatabase<ThoughtDef>.GetNamed("LostTitle");
 
-        bool allowPerks = design.Downside >= design.Tier.minimum && design.Balance >= 0;
+        bool allowPerks = design.Downsides >= design.Tier.minimum && design.PointBalance >= 0;
         foreach (var feature in design.features)
             if (feature.points >= 0 || allowPerks)
                 feature.Apply(this);

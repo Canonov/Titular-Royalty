@@ -35,7 +35,7 @@ internal sealed class Dialog_TitleHolders(Dialog_ManageTitles owner, TitleDesign
                 HolderKeys.RevokeHint.Translate(), HolderKeys.Revoke.Translate(), () =>
                 {
                     if (Find.PlayerTitles.Designs.Contains(title) && person.PlayerTitle == title.Title)
-                        person.RevokeTitle();
+                        person.RevokePlayerTitle();
                     owner.RefreshHolders();
                 }));
     }

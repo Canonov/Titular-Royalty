@@ -3,6 +3,7 @@ namespace TitularRoyalty.Titles.Effects;
 /// <summary>Sets the holder's minimum expectation level.</summary>
 public sealed class TitleFeatureEffect_Expectations : TitleFeatureEffect
 {
+    [UsedImplicitly(ImplicitUseKindFlags.Assign)] 
     public ExpectationDef expectation;
 
     /// <inheritdoc/>

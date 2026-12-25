@@ -9,14 +9,20 @@ public static class TitlePool
     public static string GetDefName(int slot) => $"TR_PlayerTitle_{slot:00}";
 
     /// <summary>Resolves the same def that vanilla royalty trackers serialize.</summary>
-    public static PlayerTitleDef Get(int slot) =>
-        (PlayerTitleDef)DefDatabase<RoyalTitleDef>.GetNamed(GetDefName(slot));
+    public static PlayerTitleDef Get(int slot)
+    {
+        return (PlayerTitleDef)DefDatabase<RoyalTitleDef>.GetNamed(GetDefName(slot));
+    }
 
     /// <summary>Returns the lowest free slot, or zero when all slots are occupied.</summary>
     public static int GetAvailableSlot(IReadOnlyList<TitleDesign> designs)
     {
         for (int slot = 1; slot <= Capacity; slot++)
-            if (designs.All(d => d.slot != slot)) return slot;
+        {
+            if (designs.All(design => design.slot != slot)) 
+                return slot;
+        }
+        
         return 0;
     }
 
@@ -24,29 +30,31 @@ public static class TitlePool
     public static void Rebuild(IReadOnlyList<TitleDesign> designs)
     {
         var active = new List<PlayerTitleDef>(designs.Count);
-        foreach (var design in designs)
+        foreach (TitleDesign design in designs)
         {
-            var title = design.Title;
+            PlayerTitleDef title = design.Title;
             active.Add(title);
             title.ApplyDesign(design, active.Count * 100);
         }
         for (int slot = 1; slot <= Capacity; slot++)
         {
-            var title = Get(slot);
+            PlayerTitleDef title = Get(slot);
             if (!active.Contains(title)) title.Reset();
         }
 
-        foreach (var faction in DefDatabase<FactionDef>.AllDefs.Where(f => f.isPlayer))
+        foreach (FactionDef factionDef in DefDatabase<FactionDef>.AllDefs.Where(def => def.isPlayer))
         {
-            Refresh(faction.RoyalTitlesAllInSeniorityOrderForReading);
-            Refresh(faction.RoyalTitlesAwardableInSeniorityOrderForReading);
+            Refresh(factionDef.RoyalTitlesAllInSeniorityOrderForReading);
+            Refresh(factionDef.RoyalTitlesAwardableInSeniorityOrderForReading);
         }
+
+        return;
 
         void Refresh(List<RoyalTitleDef> list)
         {
-            list.RemoveAll(t => t is PlayerTitleDef);
+            list.RemoveAll(titleDef => titleDef is PlayerTitleDef);
             list.AddRange(active);
-            list.SortBy(t => t.seniority);
+            list.SortBy(titleDef => titleDef.seniority);
         }
     }
 }
