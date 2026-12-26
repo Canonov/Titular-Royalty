@@ -1,0 +1,26 @@
+# Git-style patterns relative to the mod root. Later ! rules can restore files.
+# Repository metadata, editor settings and local tooling
+.*
+/Source/
+/artifacts/
+/build.py
+/_PublisherPlus.xml
+*.code-workspace
+__pycache__/
+*.pyc
+
+# Documentation and authoring files
+/*.md
+/RealmTypeDef_Template.xml
+*.pdn
+
+# Generated files (keep the runtime DLLs)
+*.dds
+*.pdb
+*.deps.json
+*.cache
+*.tmp
+*.log
+*~
+Thumbs.db
+[Dd]esktop.ini

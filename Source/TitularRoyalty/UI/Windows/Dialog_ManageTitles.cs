@@ -6,7 +6,7 @@ using UnityEngine;
 namespace TitularRoyalty.UI.Windows;
 
 /// <summary>Highest-first roster. Each tier owns its own reorder group and keyboard grip.</summary>
-internal sealed class Dialog_ManageTitles() : TitleWindow(770, 790)
+public sealed class Dialog_ManageTitles() : TitleWindow(770, 790)
 {
     private const float RowHeight = 46, HeadingHeight = 31;
     private const float ScrollBar = 18, RowPadding = 5, GripWidth = 25, GripGap = 6;
