@@ -104,7 +104,7 @@
       <li>
         <rank>Emperor</rank>
         <label>TRRealm_Emperor</label>
-        <texturePath>TRIcons/RankIcon5</texturePath>
+        <texturePath>TRRealmIcons/TRRealm_Emperor</texturePath>
       </li>
       <li>
         <rank>King</rank>
@@ -246,7 +246,7 @@
       <li>
         <rank>Emperor</rank>
         <label>TRRealm_Emperor</label>
-        <texturePath>TRRealmIcons/TRRealm_Emperor</texturePath>
+        <texturePath>TRIcons/RankIcon5</texturePath>
       </li>
       <li>
         <rank>EmperorJeweled</rank>

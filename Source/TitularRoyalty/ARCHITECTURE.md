@@ -203,7 +203,7 @@ Use `pawn.GetPlayerTitle()` for active gameplay effects. Use `pawn.GetPlayerTitl
 | `Patch_PawnRoyaltyTracker_SetTitle` | Invalidates cached holders when a player title changes. |
 | `Patch_TitleInheritance` | Preserves vanilla heir selection and letters, then grants the exact player title in the deferred award callback. Other factions retain vanilla favor awards. |
 | `Patch_PreventSameFactionQuests` | Excludes player pawns from quest roles that require faction royalty. |
-| `Patch_RoyalTitleIcons` | Draws custom player title icons when VFE Empire integration is enabled. |
+| `Patch_RoyalTitleIcons` | Draws player title icons over a faction-colored glow in Widgets.DefIcon. The Bio title row uses the same glow. The info card header draws the icon alone. A standalone hook supplies the hyperlink title when VFE Empire is absent. |
 | `Patch_ThingDef_IsRangedWeapon` | Excludes the royal staff from ranged weapon classification. |
 
 When updating RimWorld, verify the compiler-generated callback under `Pawn_RoyaltyTracker.Notify_PawnKilled` still captures `titleLocal` and `outcome`. In a live session, test lower and higher ranked heirs, another faction's inheritance, off-map holders, and switching between two saves with different designs in the same slot.

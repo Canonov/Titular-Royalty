@@ -12,17 +12,15 @@ public class TitularRoyaltyMod : Mod
         ApplyPatches();
     }
 
-    /// <summary>Loads general patches and enables the icon patch when VFE Empire is active.</summary>
+    /// <summary>Use the standalone title icon hooks only when VFE Empire is absent.</summary>
     private static void ApplyPatches()
     {
         var harmony = new Harmony("com.TitularRoyalty.patches");
         var assembly = typeof(TitularRoyaltyMod).Assembly;
 
-        // Add icons to the Royal Titles
-        if (ModLister.HasActiveModWithName("Vanilla Factions Expanded - Empire"))
-            harmony.PatchCategory(assembly, "VFEEmpire");
+        if (!ModsConfig.IsActive("oskarpotocki.vfe.empire"))
+            harmony.PatchCategory(assembly, TRPatchCategories.VFENotEnabled);
 
-        // Apply Patches
         harmony.PatchAllUncategorized(assembly);
     }
 }

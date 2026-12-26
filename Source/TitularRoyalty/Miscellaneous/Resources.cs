@@ -10,9 +10,10 @@ public class Resources
     public static readonly Texture2D TRWidget = ContentFinder<Texture2D>.Get("UI/TRwidget");
     public static readonly Texture2D TRCrownWidget = ContentFinder<Texture2D>.Get("UI/TRcrownwidget");
 
-    internal static readonly Texture2D Crest = ContentFinder<Texture2D>.Get("UI/Icons/CrownIcon");
+    public static readonly Texture2D TitleGlow = ContentFinder<Texture2D>.Get("UI/Icons/TitleGlow");
+    public static readonly Texture2D Crest = ContentFinder<Texture2D>.Get("UI/Icons/CrownIcon");
     private static readonly Dictionary<string, Texture2D> FeatureIcons = [];
-    internal static readonly Texture2D FeatureFade = CreateFeatureFade();
+    public static readonly Texture2D FeatureFade = CreateFeatureFade();
 
     public static Dictionary<string, Texture2D> CustomIcons => TitleIcons.Textures;
 
