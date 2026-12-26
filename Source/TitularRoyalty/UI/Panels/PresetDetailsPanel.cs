@@ -11,7 +11,7 @@ internal sealed class PresetDetailsPanel
     private Vector2 scroll;
     private TitleDesign previous;
 
-    public bool Draw(Rect area, TitleDesign design, bool full, bool duplicate)
+    public bool Draw(Rect area, TitleDesign design, TitleIconSetDef set, bool full, bool duplicate)
     {
         if (previous != design)
             scroll = Vector2.zero;
@@ -35,7 +35,7 @@ internal sealed class PresetDetailsPanel
 
         Widgets.BeginScrollView(list, ref scroll, new Rect(0, 0, width, height));
 
-        TitleRowWidgets.Identity(new Rect(0, 0, width, 45), design);
+        TitleRowWidgets.Identity(new Rect(0, 0, width, 45), design, set);
 
         string icon = design.iconName == null
             ? PresetKeys.AutomaticIcon.Translate()

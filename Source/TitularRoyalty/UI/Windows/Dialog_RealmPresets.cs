@@ -65,7 +65,7 @@ internal sealed class Dialog_RealmPresets : TitleWindow
         DrawList(layout.NewCol(layout.Rect.width * .48f, marginOverride: 16));
         bool duplicate = manager.Designs.Any(title =>
             string.Equals(title.label, selected.label, StringComparison.OrdinalIgnoreCase));
-        if (details.Draw(layout, selected, owner.Full, duplicate))
+        if (details.Draw(layout, selected, preset.PreviewSet, owner.Full, duplicate))
         {
             Open(Dialog_TitleEditor.FromPreset(owner, selected));
             Messages.Message(PresetKeys.EditingCopy.Translate(selected.label), MessageTypeDefOf.NeutralEvent);
@@ -149,7 +149,7 @@ internal sealed class Dialog_RealmPresets : TitleWindow
             Widgets.DrawBoxSolidWithOutline(row, TitleTheme.Selected, TitleTheme.Accent);
         else
             Widgets.DrawHighlightIfMouseover(row);
-        TitleRowWidgets.Identity(new Rect(6, y, width - 42, 47), title);
+        TitleRowWidgets.Identity(new Rect(6, y, width - 42, 47), title, preset.PreviewSet);
         var count = new Rect(width - 34, y, 32, 47);
         TitleWidgets.Label(count, title.features.Count.ToString(), TitleTheme.Muted, GameFont.Tiny, TextAnchor.MiddleCenter);
         TooltipHandler.TipRegion(count, PresetKeys.StartingFeatures.Translate());

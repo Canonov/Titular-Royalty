@@ -6,7 +6,7 @@ using UnityEngine;
 namespace TitularRoyalty.UI.Windows;
 
 /// <summary>Highest-first roster. Each tier owns its own reorder group and keyboard grip.</summary>
-internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
+internal sealed class Dialog_ManageTitles() : TitleWindow(770, 790)
 {
     private const float RowHeight = 46, HeadingHeight = 31;
     private const float ScrollBar = 18, RowPadding = 5, GripWidth = 25, GripGap = 6;
@@ -190,6 +190,9 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
         RectDivider header = Layout(HeaderArea(ref layout, Faction.OfPlayer.def.FactionIcon, Faction.OfPlayer.Color));
         Rect create = header.NewCol(106, HorizontalJustification.Right);
         Rect presets = header.NewCol(123, HorizontalJustification.Right);
+        Rect sets = header.NewCol(115, HorizontalJustification.Right);
+        if (TitleWidgets.Button(sets.ContractedBy(0, 10), "TR_UI.Icons.Set".Translate()))
+            Open(new Dialog_TitleIconSets());
         Caption(header, Faction.OfPlayer.Name, ManagerKeys.TitleCount.Translate(rows.Count, TitlePool.Capacity));
         if (TitleWidgets.Button(create.ContractedBy(0, 10),
             Full ? ManagerKeys.RosterFull.Translate() : ManagerKeys.NewTitle.Translate(), enabled: !Full))

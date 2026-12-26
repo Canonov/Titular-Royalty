@@ -27,7 +27,7 @@ See the [1.7 architecture and modding guide](Source/TitularRoyalty/ARCHITECTURE.
 ## 1.7 Update
 - Title Editor UI available in the Manage Titles menu.
 - You can use this to override the title labels, whether it can be inherited, can use meditation focus, what icon it uses and what expectations it has.
-- You can also change the Icons the title uses, it takes any icon in Textures/TRIcons or the default for the Title Tier
+- Choose an icon set in Manage Titles. Individual titles can follow their preset rank or tier, or use a fixed icon. Extras includes loose textures from `Textures/TRIcons` and VFE Empire icons. See [adding icon sets](Source/TitularRoyalty/ARCHITECTURE.md#title-icon-sets).
 - Vanilla Factions Expanded - Empire Integrations 
 
 ## 1.8 Update

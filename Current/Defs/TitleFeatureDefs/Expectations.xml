@@ -12,7 +12,7 @@
     <category>TR_FeatureCategory_Expectations</category>
     <points>1</points>
     <description>Minimum expectations of Moderate</description>
-    <iconPath>TRIcons/RankIcon0</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon0</iconPath>
     <exclusionTags>
       <li>TR_ExpectationLevel</li>
     </exclusionTags>
@@ -29,7 +29,7 @@
     <category>TR_FeatureCategory_Expectations</category>
     <points>2</points>
     <description>Minimum expectations of High</description>
-    <iconPath>TRIcons/RankIcon0</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon0</iconPath>
     <exclusionTags>
       <li>TR_ExpectationLevel</li>
     </exclusionTags>
@@ -46,7 +46,7 @@
     <category>TR_FeatureCategory_Expectations</category>
     <points>4</points>
     <description>Minimum expectations of Noble</description>
-    <iconPath>TRIcons/RankIcon0</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon0</iconPath>
     <exclusionTags>
       <li>TR_ExpectationLevel</li>
     </exclusionTags>
@@ -63,7 +63,7 @@
     <category>TR_FeatureCategory_Expectations</category>
     <points>5</points>
     <description>Minimum expectations of Royal</description>
-    <iconPath>TRIcons/RankIcon0</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon0</iconPath>
     <exclusionTags>
       <li>TR_ExpectationLevel</li>
     </exclusionTags>
@@ -80,7 +80,7 @@
     <category>TR_FeatureCategory_Expectations</category>
     <points>3</points>
     <description>Minimum expectations of SkyHigh</description>
-    <iconPath>TRIcons/RankIcon0</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon0</iconPath>
     <exclusionTags>
       <li>TR_ExpectationLevel</li>
     </exclusionTags>

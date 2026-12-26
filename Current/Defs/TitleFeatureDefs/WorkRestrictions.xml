@@ -12,7 +12,7 @@
     <category>TR_FeatureCategory_WorkRestrictions</category>
     <points>1</points>
     <description>Refuses cleaning unless the holder has a major passion for a relevant skill.</description>
-    <iconPath>TRIcons/RankIcon1</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon1</iconPath>
     <effects>
       <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
         <tags>
@@ -28,7 +28,7 @@
     <category>TR_FeatureCategory_WorkRestrictions</category>
     <points>1</points>
     <description>Refuses hauling unless the holder has a major passion for a relevant skill.</description>
-    <iconPath>TRIcons/RankIcon1</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon1</iconPath>
     <effects>
       <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
         <tags>
@@ -44,7 +44,7 @@
     <category>TR_FeatureCategory_WorkRestrictions</category>
     <points>1</points>
     <description>Refuses firefighting unless the holder has a major passion for a relevant skill.</description>
-    <iconPath>TRIcons/RankIcon1</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon1</iconPath>
     <effects>
       <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
         <tags>
@@ -60,7 +60,7 @@
     <category>TR_FeatureCategory_WorkRestrictions</category>
     <points>1</points>
     <description>Refuses mining unless the holder has a major passion for a relevant skill.</description>
-    <iconPath>TRIcons/RankIcon1</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon1</iconPath>
     <effects>
       <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
         <tags>
@@ -76,7 +76,7 @@
     <category>TR_FeatureCategory_WorkRestrictions</category>
     <points>1</points>
     <description>Refuses hunting unless the holder has a major passion for a relevant skill.</description>
-    <iconPath>TRIcons/RankIcon1</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon1</iconPath>
     <effects>
       <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
         <tags>
@@ -92,7 +92,7 @@
     <category>TR_FeatureCategory_WorkRestrictions</category>
     <points>1</points>
     <description>Refuses cooking unless the holder has a major passion for a relevant skill.</description>
-    <iconPath>TRIcons/RankIcon1</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon1</iconPath>
     <effects>
       <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
         <tags>
@@ -108,7 +108,7 @@
     <category>TR_FeatureCategory_WorkRestrictions</category>
     <points>1</points>
     <description>Refuses construction unless the holder has a major passion for a relevant skill.</description>
-    <iconPath>TRIcons/RankIcon1</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon1</iconPath>
     <effects>
       <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
         <tags>
@@ -124,7 +124,7 @@
     <category>TR_FeatureCategory_WorkRestrictions</category>
     <points>1</points>
     <description>Refuses animal handling unless the holder has a major passion for a relevant skill.</description>
-    <iconPath>TRIcons/RankIcon1</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon1</iconPath>
     <effects>
       <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
         <tags>
@@ -140,7 +140,7 @@
     <category>TR_FeatureCategory_WorkRestrictions</category>
     <points>1</points>
     <description>Refuses artistic work unless the holder has a major passion for a relevant skill.</description>
-    <iconPath>TRIcons/RankIcon1</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon1</iconPath>
     <effects>
       <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
         <tags>
@@ -156,7 +156,7 @@
     <category>TR_FeatureCategory_WorkRestrictions</category>
     <points>1</points>
     <description>Refuses medical work unless the holder has a major passion for a relevant skill.</description>
-    <iconPath>TRIcons/RankIcon1</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon1</iconPath>
     <effects>
       <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
         <tags>
@@ -172,7 +172,7 @@
     <category>TR_FeatureCategory_WorkRestrictions</category>
     <points>1</points>
     <description>Refuses intellectual work unless the holder has a major passion for a relevant skill.</description>
-    <iconPath>TRIcons/RankIcon1</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon1</iconPath>
     <effects>
       <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
         <tags>
@@ -188,7 +188,7 @@
     <category>TR_FeatureCategory_WorkRestrictions</category>
     <points>2</points>
     <description>Refuses growing and plant cutting unless the holder has a major passion for a relevant skill.</description>
-    <iconPath>TRIcons/RankIcon2</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon2</iconPath>
     <effects>
       <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
         <tags>
@@ -204,7 +204,7 @@
     <category>TR_FeatureCategory_WorkRestrictions</category>
     <points>3</points>
     <description>Refuses smithing, tailoring and crafting unless the holder has a major passion for a relevant skill.</description>
-    <iconPath>TRIcons/RankIcon3</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon3</iconPath>
     <effects>
       <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_WorkRestriction">
         <tags>
@@ -220,7 +220,7 @@
     <category>TR_FeatureCategory_WorkRestrictions</category>
     <points>2</points>
     <description>Refuses hauling and cleaning unless the holder has a major passion for a relevant skill.</description>
-    <iconPath>TRIcons/RankIcon2</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon2</iconPath>
     <incompatibleWith>
       <li>TR_Feature_WorkRestrictions_Cleaning</li>
       <li>TR_Feature_WorkRestrictions_Hauling</li>

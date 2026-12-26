@@ -14,31 +14,10 @@ public class Resources
     private static readonly Dictionary<string, Texture2D> FeatureIcons = [];
     internal static readonly Texture2D FeatureFade = CreateFeatureFade();
 
-    private static Dictionary<string, Texture2D> customIcons;
-    public static Dictionary<string, Texture2D> CustomIcons
-    {
-        get
-        {
-            if (customIcons.NullOrEmpty())
-            {
-                customIcons = ContentFinder<Texture2D>.GetAllInFolder("TRIcons").ToDictionary(x => x.name, x => x);
+    public static Dictionary<string, Texture2D> CustomIcons => TitleIcons.Textures;
 
-                if (ModLister.HasActiveModWithName("Vanilla Factions Expanded - Empire"))
-                {
-                    foreach (var icon in ContentFinder<Texture2D>.GetAllInFolder("UI/NobleRanks"))
-                    {
-                        customIcons.Add(icon.name, icon);
-                    }
-                }
-            }
-
-            return customIcons;
-        }
-    }
-
-    /// <summary>Resolves the chosen icon or tier default, falling back to the crown.</summary>
     public static Texture2D GetTitleIcon(PlayerTitleDef title) =>
-        CustomIcons.GetValueOrDefault(title.iconName ?? $"RankIcon{(int)title.titleTier}", CrownIcon);
+        TitleIcons.Get(title.iconName, title.iconRank, title.titleTier);
 
     /// <summary>Cache feature icons on first draw, using the crown for missing artwork.</summary>
     internal static Texture2D GetFeatureIcon(TitleFeatureDef feature)

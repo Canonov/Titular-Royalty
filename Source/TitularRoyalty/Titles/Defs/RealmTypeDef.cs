@@ -4,5 +4,7 @@ namespace TitularRoyalty.Titles.Defs;
 public class RealmTypeDef : Def
 {
     public string iconPath;
+    public TitleIconSetDef iconSet;
+    internal TitleIconSetDef PreviewSet => TitleIcons.Resolve(iconSet);
     public List<TitleDesign> titles = [];
 }

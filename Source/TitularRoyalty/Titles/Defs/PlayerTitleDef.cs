@@ -3,7 +3,7 @@ namespace TitularRoyalty.Titles.Defs;
 /// <summary>A reusable royal title referenced by vanilla pawn royalty trackers.</summary>
 public sealed class PlayerTitleDef : RoyalTitleDef
 {
-    public string iconName;
+    public string iconName, iconRank;
     public TitleTiers titleTier;
     public WorkTags restrictedWork;
     public Passion minimumWorkPassion;
@@ -13,7 +13,7 @@ public sealed class PlayerTitleDef : RoyalTitleDef
     public void Reset()
     {
         label = defName;
-        labelFemale = description = iconName = null;
+        labelFemale = description = iconName = iconRank = null;
         titleTier = default;
         seniority = favorCost = 0;
         tags = [];
@@ -34,6 +34,7 @@ public sealed class PlayerTitleDef : RoyalTitleDef
         labelFemale = string.IsNullOrWhiteSpace(design.labelFemale) ? null : design.labelFemale;
         description = design.description;
         iconName = design.iconName;
+        iconRank = design.AutomaticRank;
         titleTier = design.tier;
         seniority = newSeniority;
         tags = ["PlayerTitle"];

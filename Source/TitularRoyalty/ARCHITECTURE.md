@@ -56,7 +56,7 @@ flowchart TD
 ```
 
 1. With Royalty active, the generator registers `TR_PlayerTitle_01` through `TR_PlayerTitle_50` in `DefDatabase<RoyalTitleDef>`. Preserve these names. Vanilla pawn royalty trackers serialize title references by def name.
-2. `TitleManager.ExposeData` deep-scribes the ordered list under `TRDesigns`. Each entry stores `slot`, `label`, `labelFemale`, `description`, `iconName`, `tier` and feature def references under `features`. Keep feature def names stable. Missing references are removed on load. An empty roster stays empty.
+2. `TitleManager.ExposeData` deep-scribes the ordered list under `TRDesigns`. Each entry stores `slot`, `label`, `labelFemale`, `description`, `iconName`, `iconRank`, `followTier`, `tier` and feature def references under `features`. Keep feature def names stable. Missing references are removed on load. An empty roster stays empty.
 3. `Save` assigns the lowest free slot to a draft with slot zero. The existing slot survives edits. New and retiered designs go at the top of their tier. `Move` swaps adjacent entries only within one tier. The list runs low to high and the UI displays the reverse.
 4. `ApplyChanges` preserves the within-tier order. `TitlePool.Rebuild` assigns seniority in steps of 100. `PlayerTitleDef.ApplyDesign` resets the slot, copies metadata, configures vanilla fields, applies each eligible feature’s effects and clears cached labels. Unused slots lose their tags, effects and awardability.
 5. Both player faction title lists are refreshed. `TitleThoughtUtility.Notify_TitlesChanged` expires the 250-tick holder cache. `TitleUtility.RefreshTitleHolders` updates apparel, meditation availability and missing eligible heirs.
@@ -110,7 +110,7 @@ Keep one XML file per category in `TitleFeatureDefs/`. Place the `TitleFeatureCa
   <category>TR_FeatureCategory_Clothing</category>
   <points>2</points>
   <description>Minimum apparel quality of Good</description>
-  <iconPath>TRIcons/RankIcon1</iconPath>
+  <iconPath>UI/TitleFeatures/Temporary/RankIcon1</iconPath>
   <exclusionTags>
     <li>TR_ApparelQuality</li>
   </exclusionTags>
@@ -236,3 +236,11 @@ Use shared `exclusionTags` for groups where every pair conflicts. For a specific
 `TitleWorkUtility` evaluates each WorkTypeDef using the highest passion among its relevant skills. Major passion exempts that work from title restrictions. A minimum passion also blocks unskilled work. Patient and bed rest are exempt. Player titles keep these rules separate from vanilla conceit. Shared work tags are suppressed if they would block an exempt job. Hunting never adds a violence or shooting incapability.
 
 `Patch_TitleWork` extends temporary disabled work, work tags and vanilla title explanations. The holder cache follows `Pawn.Notify_DisabledWorkTypesChanged()`. Call this after custom changes to passions. Vanilla grants, revocations and gene changes already notify, while roster rebuilds and growth choices refresh explicitly. Removing a restriction leaves disabled work priorities at zero.
+
+## Title icon sets
+
+Copy the first def in [Realms.xml](../../Current/Defs/TitleIconSetDefs/Realms.xml) into your mod's Defs folder. Give it a unique defName and label. Each ordered icon entry supplies a stable rank, a label (translation key or literal) and a texturePath relative to Textures without the extension. Use the same rank identifiers across sets. Each tierDefaults field must name an entry in that set. Invalid sets log an error and are skipped.
+
+Set `<iconSet>TR_Realms</iconSet>` on a RealmTypeDef to select a set when replacing the roster. Add `<iconRank>Baron</iconRank>` to a title to follow that rank. An absent or unmatched rank uses the tier default. A fixed `iconName` takes precedence and can reference a registered texture path or a legacy texture name. The save stores the active set under `TRIconSet`. Importing one title keeps the current set.
+
+Use `<pickerOnly>true</pickerOnly>` for collections without tier defaults. The built-in Extras collection also receives unassigned TRIcons and active VFE Empire textures. Fixed choices remain unchanged when switching sets.

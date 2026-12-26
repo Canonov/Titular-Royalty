@@ -1,0 +1,10 @@
+<LanguageData>
+  <TR_UI.Icons.RankIcon3>Legacy high noble</TR_UI.Icons.RankIcon3>
+  <TR_UI.Icons.RankIcon4>Legacy royalty</TR_UI.Icons.RankIcon4>
+  <TR_UI.Icons.Set>Icon set</TR_UI.Icons.Set>
+  <TR_UI.Icons.Active>{0} (active)</TR_UI.Icons.Active>
+  <TR_UI.Icons.Rank>Follow rank · {0}</TR_UI.Icons.Rank>
+  <TR_UI.Icons.Hint>Automatic title icons will update. Fixed icons will be preserved.</TR_UI.Icons.Hint>
+  <TR_UI.Icons.Apply>Apply</TR_UI.Icons.Apply>
+  <TR_UI.Icons.Categories>Categories</TR_UI.Icons.Categories>
+</LanguageData>

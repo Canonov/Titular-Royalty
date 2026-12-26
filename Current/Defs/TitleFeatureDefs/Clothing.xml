@@ -12,7 +12,7 @@
     <category>TR_FeatureCategory_Clothing</category>
     <points>1</points>
     <description>Minimum apparel quality of Normal</description>
-    <iconPath>TRIcons/RankIcon1</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon1</iconPath>
     <exclusionTags>
       <li>TR_ApparelQuality</li>
     </exclusionTags>
@@ -29,7 +29,7 @@
     <category>TR_FeatureCategory_Clothing</category>
     <points>2</points>
     <description>Minimum apparel quality of Good</description>
-    <iconPath>TRIcons/RankIcon1</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon1</iconPath>
     <exclusionTags>
       <li>TR_ApparelQuality</li>
     </exclusionTags>
@@ -46,7 +46,7 @@
     <category>TR_FeatureCategory_Clothing</category>
     <points>3</points>
     <description>Minimum apparel quality of Excellent</description>
-    <iconPath>TRIcons/RankIcon1</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon1</iconPath>
     <exclusionTags>
       <li>TR_ApparelQuality</li>
     </exclusionTags>

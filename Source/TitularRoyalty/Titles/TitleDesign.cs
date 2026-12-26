@@ -5,6 +5,9 @@ public sealed class TitleDesign : IExposable
 {
     public int slot;
     public string label = "", labelFemale = "", description = "", iconName;
+    public string iconRank;
+    public bool followTier;
+    public string AutomaticRank => followTier ? null : iconRank;
     public TitleTiers tier;
     public List<TitleFeatureDef> features = [];
 
@@ -41,6 +44,8 @@ public sealed class TitleDesign : IExposable
         Scribe_Values.Look(ref label, "label", "");
         Scribe_Values.Look(ref labelFemale, "labelFemale", "");
         Scribe_Values.Look(ref description, "description", "");
+        Scribe_Values.Look(ref iconRank, "iconRank");
+        Scribe_Values.Look(ref followTier, "followTier");
         Scribe_Values.Look(ref iconName, "iconName");
         Scribe_Values.Look(ref tier, "tier");
         Scribe_Collections.Look(ref features, "features", LookMode.Def);

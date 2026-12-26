@@ -12,7 +12,7 @@
     <category>TR_FeatureCategory_Succession</category>
     <points>-1</points>
     <description>Allows this title to pass to an heir.</description>
-    <iconPath>TRIcons/RankIcon3</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon3</iconPath>
     <effects>
       <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_Succession" />
     </effects>

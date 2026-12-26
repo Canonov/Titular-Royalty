@@ -12,7 +12,7 @@
     <category>TR_FeatureCategory_Privileges</category>
     <points>-1</points>
     <description>Allows dignified meditation.</description>
-    <iconPath>TRIcons/RankIcon2</iconPath>
+    <iconPath>UI/TitleFeatures/Temporary/RankIcon2</iconPath>
     <effects>
       <li Class="TitularRoyalty.Titles.Effects.TitleFeatureEffect_Meditation" />
     </effects>

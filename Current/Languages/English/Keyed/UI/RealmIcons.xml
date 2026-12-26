@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <TRRealm_Archduke>Archduke</TRRealm_Archduke>
+  <TRRealm_ArchdukeJeweled>Archduke\nJeweled</TRRealm_ArchdukeJeweled>
+  <TRRealm_ArchdukePlain>Archduke\nPlain</TRRealm_ArchdukePlain>
+  <TRRealm_Baron>Baron</TRRealm_Baron>
+  <TRRealm_BaronJeweled>Baron\nJeweled</TRRealm_BaronJeweled>
+  <TRRealm_Baronet>Baronet</TRRealm_Baronet>
+  <TRRealm_BaronetJeweled>Baronet\nJeweled</TRRealm_BaronetJeweled>
+  <TRRealm_BaronetPlain>Baronet\nPlain</TRRealm_BaronetPlain>
+  <TRRealm_Count>Count</TRRealm_Count>
+  <TRRealm_CountJeweled>Count\nJeweled</TRRealm_CountJeweled>
+  <TRRealm_CountPlain>Count\nPlain</TRRealm_CountPlain>
+  <TRRealm_CrownPrince>Crown Prince</TRRealm_CrownPrince>
+  <TRRealm_CrownPrincePlain>Crown Prince\nPlain</TRRealm_CrownPrincePlain>
+  <TRRealm_Duke>Duke</TRRealm_Duke>
+  <TRRealm_DukeJeweled>Duke\nJeweled</TRRealm_DukeJeweled>
+  <TRRealm_DukePlain>Duke\nPlain</TRRealm_DukePlain>
+  <TRRealm_Emperor>Emperor</TRRealm_Emperor>
+  <TRRealm_EmperorJeweled>Emperor\nJeweled</TRRealm_EmperorJeweled>
+  <TRRealm_EmperorPlain>Emperor\nPlain</TRRealm_EmperorPlain>
+  <TRRealm_Esquire>Esquire</TRRealm_Esquire>
+  <TRRealm_EsquireJeweled>Esquire\nJeweled</TRRealm_EsquireJeweled>
+  <TRRealm_Freeholder>Freeholder</TRRealm_Freeholder>
+  <TRRealm_FreeholderJeweled>Freeholder\nJeweled</TRRealm_FreeholderJeweled>
+  <TRRealm_Gentleman>Gentleman</TRRealm_Gentleman>
+  <TRRealm_GentlemanJeweled>Gentleman\nJeweled</TRRealm_GentlemanJeweled>
+  <TRRealm_ImperialPrince>Imperial Prince</TRRealm_ImperialPrince>
+  <TRRealm_ImperialPrinceJeweled>Imperial Prince\nJeweled</TRRealm_ImperialPrinceJeweled>
+  <TRRealm_ImperialPrincePlain>Imperial Prince\nPlain</TRRealm_ImperialPrincePlain>
+  <TRRealm_King>King</TRRealm_King>
+  <TRRealm_KingJeweled>King\nJeweled</TRRealm_KingJeweled>
+  <TRRealm_KingPlain>King\nPlain</TRRealm_KingPlain>
+  <TRRealm_Knight>Knight</TRRealm_Knight>
+  <TRRealm_KnightBanneret>Knight-Banneret</TRRealm_KnightBanneret>
+  <TRRealm_KnightBanneretJeweled>Knight-Banneret\nJeweled</TRRealm_KnightBanneretJeweled>
+  <TRRealm_KnightJeweled>Knight\nJeweled</TRRealm_KnightJeweled>
+  <TRRealm_KnightPlain>Knight\nPlain</TRRealm_KnightPlain>
+  <TRRealm_LordCommander>Lord Commander</TRRealm_LordCommander>
+  <TRRealm_LordCommanderJeweled>Lord Commander\nJeweled</TRRealm_LordCommanderJeweled>
+  <TRRealm_Prince>Prince</TRRealm_Prince>
+  <TRRealm_PrinceConsort>Prince Consort</TRRealm_PrinceConsort>
+  <TRRealm_PrinceConsortPlain>Prince Consort\nPlain</TRRealm_PrinceConsortPlain>
+  <TRRealm_PrinceJeweled>Prince\nJeweled</TRRealm_PrinceJeweled>
+  <TRRealm_PrincePlain>Prince\nPlain</TRRealm_PrincePlain>
+  <TRRealm_Squire>Squire</TRRealm_Squire>
+  <TRRealm_SquireJeweled>Squire\nJeweled</TRRealm_SquireJeweled>
+  <TRRealm_Viscount>Viscount</TRRealm_Viscount>
+  <TRRealm_ViscountJeweled>Viscount\nJeweled</TRRealm_ViscountJeweled>
+  <TRRealm_Yeoman>Yeoman</TRRealm_Yeoman>
+  <TRRealm_YeomanJeweled>Yeoman\nJeweled</TRRealm_YeomanJeweled>
+</LanguageData>

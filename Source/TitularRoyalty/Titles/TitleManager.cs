@@ -6,6 +6,10 @@ namespace TitularRoyalty;
 [UsedImplicitly]
 public class TitleManager : GameComponent
 {
+    private TitleIconSetDef iconSet;
+    public TitleIconSetDef IconSet => iconSet;
+    internal void SetIconSet(TitleIconSetDef set) => iconSet = TitleIcons.Resolve(set);
+
     private List<TitleDesign> designs = [];
     public IReadOnlyList<TitleDesign> Designs => designs;
 
@@ -13,6 +17,7 @@ public class TitleManager : GameComponent
     
     public override void ExposeData()
     {
+        Scribe_Defs.Look(ref iconSet, "TRIconSet");
         Scribe_Collections.Look(ref designs, "TRDesigns", LookMode.Deep);
     }
 
@@ -52,6 +57,7 @@ public class TitleManager : GameComponent
         if (!TryPreparePreset(preset, out List<TitleDesign> incomingDesigns)) 
             return false;
         
+        iconSet = preset.iconSet ?? TitleIconSetDefOf.TR_Realms;
         designs = incomingDesigns;
         ApplyChanges();
         
@@ -93,6 +99,7 @@ public class TitleManager : GameComponent
             pawn.RevokePlayerTitle();
 
         if (RejectIfHeld()) return false;
+        iconSet = preset.iconSet ?? TitleIconSetDefOf.TR_Realms;
         designs = incomingDesigns;
         ApplyChanges();
         return true;

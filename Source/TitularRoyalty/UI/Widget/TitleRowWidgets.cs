@@ -7,8 +7,8 @@ namespace TitularRoyalty.UI.Widget;
 /// <summary>Common visual identity used by roster rows, preset details and editor drafts.</summary>
 internal static class TitleRowWidgets
 {
-    public static Texture2D Icon(TitleDesign design) =>
-        Resources.CustomIcons.GetValueOrDefault(design.iconName ?? $"RankIcon{(int)design.tier}", Resources.CrownIcon);
+    public static Texture2D Icon(TitleDesign design, TitleIconSetDef set = null) =>
+        TitleIcons.Get(design.iconName, design.AutomaticRank, design.tier, set);
 
     /// <summary>Draws the dragged title above the scroll view in screen coordinates.</summary>
     public static void DragPreview(TitleDesign title)
@@ -22,16 +22,16 @@ internal static class TitleRowWidgets
         }, doBackground: false, shadowAlpha: 0);
     }
 
-    public static void Insignia(Rect badge, TitleDesign design)
+    public static void Insignia(Rect badge, TitleDesign design, TitleIconSetDef set = null)
     {
         Widgets.DrawBoxSolidWithOutline(badge, TitleTheme.Inset, TitleTheme.Line);
-        Widgets.DrawTextureFitted(badge.ContractedBy(3), Icon(design), 1);
+        Widgets.DrawTextureFitted(badge.ContractedBy(3), Icon(design, set), 1);
     }
 
-    public static void Identity(Rect rect, TitleDesign design)
+    public static void Identity(Rect rect, TitleDesign design, TitleIconSetDef set = null)
     {
         var badge = new Rect(rect.x, rect.center.y - TitleTheme.Icon / 2, TitleTheme.Icon, TitleTheme.Icon);
-        Insignia(badge, design);
+        Insignia(badge, design, set);
         rect.xMin += TitleTheme.Icon + TitleTheme.Gap;
         if (string.IsNullOrWhiteSpace(design.labelFemale) || design.label == design.labelFemale)
             TitleWidgets.Label(rect, design.label);
