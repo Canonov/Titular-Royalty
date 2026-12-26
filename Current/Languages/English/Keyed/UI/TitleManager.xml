@@ -14,5 +14,5 @@
   <TR_UI.TitleManager.HeldTitles>Revoke or reassign titles first. Holders: {0}.</TR_UI.TitleManager.HeldTitles>
   <TR_UI.TitleManager.AssignmentsChanged>Title assignments changed. Review the holders again before replacing the roster.</TR_UI.TitleManager.AssignmentsChanged>
   <TR_UI.TitleManager.Repair>Check tier, features and budget. Perks suspended.</TR_UI.TitleManager.Repair>
-  <TR_UI.TitleManager.Quarantined>Removed {0} invalid or duplicate title entries from the roster. Recoverable entries are stored separately in the save. See the log for details.</TR_UI.TitleManager.Quarantined>
+  <TR_UI.TitleManager.DiscardedDesigns>Removed {0} invalid or duplicate title entries from the roster. See the log for details.</TR_UI.TitleManager.DiscardedDesigns>
 </LanguageData>

@@ -17,5 +17,5 @@ internal static class ManagerKeys
     public const string HeldTitles = "TR_UI.TitleManager.HeldTitles";
     public const string AssignmentsChanged = "TR_UI.TitleManager.AssignmentsChanged";
     public const string Repair = "TR_UI.TitleManager.Repair";
-    public const string Quarantined = "TR_UI.TitleManager.Quarantined";
+    public const string DiscardedDesigns = "TR_UI.TitleManager.DiscardedDesigns";
 }

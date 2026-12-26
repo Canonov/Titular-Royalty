@@ -64,7 +64,7 @@ flowchart TD
 
 ### Recovery and validation
 
-On load and rebuild, keep the first structurally usable entry per slot. Store duplicate, out-of-range, unnamed and unknown-tier entries separately under `TRQuarantinedDesigns`. The game logs affected entries. Recovery requires inspecting the saved data. Occupied slots remain reserved even without a roster entry.
+On load and rebuild, keep the first structurally usable entry per slot. Discard null, duplicate, out-of-range, unnamed and unknown-tier entries. The game warns the player and logs each discarded entry. Occupied slots remain reserved even without a roster entry.
 
 `TitleValidation` excludes invalid features and both sides of conflicts from points and effects. Resolved selections remain editable. Valid downsides continue to apply while configuration or funding problems suspend perks. Missing or ambiguous tier defs invalidate the selection until repaired. Missing feature references are logged and removed.
 

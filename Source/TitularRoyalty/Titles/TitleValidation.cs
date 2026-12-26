@@ -59,7 +59,7 @@ public static class TitleValidation
             Minimum: tier?.minimum ?? 0);
     }
 
-    internal static int QuarantineInvalidSlots(List<TitleDesign> roster, List<TitleDesign> quarantine)
+    internal static int DiscardInvalidDesigns(List<TitleDesign> roster)
     {
         HashSet<int> claimed = [];
         return roster.RemoveAll(design =>
@@ -70,8 +70,7 @@ public static class TitleValidation
                 return false;
             }
 
-            if (design != null) quarantine.Add(design);
-            Log.Warning($"[Titular Royalty] Invalid or duplicate roster entry: slot {design?.slot}, label '{design?.label}', tier {design?.tier}.");
+            Log.Warning($"[Titular Royalty] Discarded invalid or duplicate roster entry: slot {design?.slot}, label '{design?.label}', tier {design?.tier}.");
             return true;
         });
     }

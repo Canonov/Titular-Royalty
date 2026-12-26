@@ -7,7 +7,6 @@ namespace TitularRoyalty;
 public class TitleManager : GameComponent
 {
     private List<TitleDesign> designs = [];
-    private List<TitleDesign> quarantined = [];
     public IReadOnlyList<TitleDesign> Designs => designs;
 
     public TitleManager(Game game) { }
@@ -15,7 +14,6 @@ public class TitleManager : GameComponent
     public override void ExposeData()
     {
         Scribe_Collections.Look(ref designs, "TRDesigns", LookMode.Deep);
-        Scribe_Collections.Look(ref quarantined, "TRQuarantinedDesigns", LookMode.Deep);
     }
 
     public override void StartedNewGame() => Initialize(newGame: true);
@@ -169,10 +167,9 @@ public class TitleManager : GameComponent
     {
         if (!ModsConfig.RoyaltyActive) return;
         
-        quarantined ??= [];
-        int removed = TitleValidation.QuarantineInvalidSlots(designs, quarantined);
+        int removed = TitleValidation.DiscardInvalidDesigns(designs);
         if (removed > 0)
-            Messages.Message(ManagerKeys.Quarantined.Translate(removed), MessageTypeDefOf.CautionInput);
+            Messages.Message(ManagerKeys.DiscardedDesigns.Translate(removed), MessageTypeDefOf.CautionInput);
 
         TitleDesign[] ordered = designs.OrderBy(d => d.tier).ToArray();
         designs.Clear();
