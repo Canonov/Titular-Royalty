@@ -8,7 +8,7 @@ public class TitularRoyaltyMod : Mod
 {
     public TitularRoyaltyMod(ModContentPack content) : base(content)
     {
-        Log.Message($"Loading Titular Royalty v-{content.ModMetaData.ModVersion}");
+        TRLog.Message($"Loading v{content.ModMetaData.ModVersion}");
         ApplyPatches();
     }
 

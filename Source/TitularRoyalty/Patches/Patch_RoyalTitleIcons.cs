@@ -22,7 +22,7 @@ public static class Patch_RoyalTitleIcons
             return false;
         }
 
-        Log.Message("Titular Royalty: Could not find icon for " + titleDef.defName + " in DefIcon_RoyalIconsPrefix.");
+        TRLog.Message($"Could not find icon for {titleDef.defName}.");
         return true;
     }
 }

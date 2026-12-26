@@ -70,7 +70,7 @@ public static class TitleValidation
                 return false;
             }
 
-            Log.Warning($"[Titular Royalty] Discarded invalid or duplicate roster entry: slot {design?.slot}, label '{design?.label}', tier {design?.tier}.");
+            TRLog.Warning($"Discarded invalid or duplicate roster entry: slot {design?.slot}, label '{design?.label}', tier {design?.tier}.");
             return true;
         });
     }

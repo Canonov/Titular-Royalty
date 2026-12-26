@@ -46,6 +46,6 @@ public sealed class TitleDesign : IExposable
         Scribe_Collections.Look(ref features, "features", LookMode.Def);
         features ??= [];
         if (Scribe.mode == LoadSaveMode.LoadingVars && features.RemoveAll(feature => feature == null) > 0)
-            Log.Warning($"[Titular Royalty] Removed unresolved features from '{label}' (slot {slot}).");
+            TRLog.Warning($"Removed unresolved features from '{label}' (slot {slot}).");
     }
 }
