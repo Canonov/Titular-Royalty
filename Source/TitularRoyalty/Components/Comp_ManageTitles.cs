@@ -39,7 +39,7 @@ public class Comp_ManageTitles : ThingComp
             Find.WindowStack.Add(window);
         }, iconTex: Resources.CrownIcon, iconColor: Color.white);
 
-        if (selPawn.PlayerTitle is not { canBeInherited: true } selPawnTitle) yield break;
+        if (selPawn.GetPlayerTitle() is not { canBeInherited: true } selPawnTitle) yield break;
 
         var setHeirOption = new FloatMenuOption(CommandKeys.SetHeir.Translate(selPawn.Name.ToStringShort),
             delegate { Find.Targeter.BeginTargeting(TargetingParameters.ForColonist(), SetHeirAction); });
@@ -48,7 +48,7 @@ public class Comp_ManageTitles : ThingComp
 
         void SetHeirAction(LocalTargetInfo targetinfo)
         {
-            PlayerTitleDef targetPawnTitle = targetinfo.Pawn.PlayerTitle;
+            PlayerTitleDef targetPawnTitle = targetinfo.Pawn.GetPlayerTitle(evenIfInactive: true);
 
             if (targetPawnTitle == null || targetPawnTitle.seniority < selPawnTitle.seniority)
             {

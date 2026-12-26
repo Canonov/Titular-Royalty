@@ -9,7 +9,7 @@ public static class TitlePool
     public static string GetDefName(int slot) => $"TR_PlayerTitle_{slot:00}";
 
     /// <summary>Resolves the same def that vanilla royalty trackers serialize.</summary>
-    public static PlayerTitleDef Get(int slot)
+    public static PlayerTitleDef GetDefFromSlot(int slot)
     {
         return (PlayerTitleDef)DefDatabase<RoyalTitleDef>.GetNamed(GetDefName(slot));
     }
@@ -17,9 +17,13 @@ public static class TitlePool
     /// <summary>Returns the lowest free slot, or zero when all slots are occupied.</summary>
     public static int GetAvailableSlot(IReadOnlyList<TitleDesign> designs)
     {
+        var occupied = TitleUtility.GetAllPlayerTitleHolders()
+            .Select(pawn => pawn.GetPlayerTitle(evenIfInactive: true))
+            .ToHashSet();
+        
         for (int slot = 1; slot <= Capacity; slot++)
         {
-            if (designs.All(design => design.slot != slot)) 
+            if (designs.All(design => design.slot != slot) && !occupied.Contains(GetDefFromSlot(slot)))
                 return slot;
         }
         
@@ -38,7 +42,7 @@ public static class TitlePool
         }
         for (int slot = 1; slot <= Capacity; slot++)
         {
-            PlayerTitleDef title = Get(slot);
+            PlayerTitleDef title = GetDefFromSlot(slot);
             if (!active.Contains(title)) title.Reset();
         }
 

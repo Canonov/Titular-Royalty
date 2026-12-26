@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.0 (unreleased)
+
+- Added a save-specific title editor, realm presets and configurable title features for RimWorld 1.7.
+- Protected suppressed assignments during roster changes and added validation for saved titles.
+- Applied player title expectation minimums independently of conceit.
+- Corrected the RimWorld 1.6 VFE Empire preset load path.
+
 ## 1.8.1
 - Fixed custom title changes resetting after reloading a save in RimWorld 1.6.
 

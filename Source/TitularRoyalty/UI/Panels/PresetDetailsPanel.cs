@@ -41,7 +41,7 @@ internal sealed class PresetDetailsPanel
             ? PresetKeys.AutomaticIcon.Translate()
             : PresetKeys.CustomIcon.Translate();
 
-        TitleWidgets.Note(new Rect(0, 46, width, 22), $"{design.Tier.LabelCap}  ·  {icon}");
+        TitleWidgets.Note(new Rect(0, 46, width, 22), $"{design.TierLabel}  ·  {icon}");
         if (descHeight > 0)
             Widgets.Label(new Rect(0, 70, width, descHeight), design.description);
         TitleWidgets.Heading(new Rect(0, 72 + descHeight, width, 30), PresetKeys.StartingFeatures.Translate());

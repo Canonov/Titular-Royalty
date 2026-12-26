@@ -7,6 +7,7 @@ namespace TitularRoyalty;
 public class TitleManager : GameComponent
 {
     private List<TitleDesign> designs = [];
+    private List<TitleDesign> quarantined = [];
     public IReadOnlyList<TitleDesign> Designs => designs;
 
     public TitleManager(Game game) { }
@@ -14,6 +15,7 @@ public class TitleManager : GameComponent
     public override void ExposeData()
     {
         Scribe_Collections.Look(ref designs, "TRDesigns", LookMode.Deep);
+        Scribe_Collections.Look(ref quarantined, "TRQuarantinedDesigns", LookMode.Deep);
     }
 
     public override void StartedNewGame() => Initialize(newGame: true);
@@ -47,7 +49,7 @@ public class TitleManager : GameComponent
     /// <summary>Validates and copies a preset into an unheld roster. Failure leaves the roster intact.</summary>
     public bool Replace(RealmTypeDef preset)
     {
-        if (designs.Count > 0 && RejectIfHeld()) 
+        if (RejectIfHeld())
             return false;
         if (!TryPreparePreset(preset, out List<TitleDesign> incomingDesigns)) 
             return false;
@@ -81,13 +83,16 @@ public class TitleManager : GameComponent
     {
         if (!TryPreparePreset(preset, out List<TitleDesign> incomingDesigns)) return false;
 
-        IEnumerable<Pawn> currentHolders = TitleUtility.GetAllPlayerTitleHolders().Distinct();
-
-        foreach (Pawn pawn in currentHolders)
+        Pawn[] holders = TitleUtility.GetAllPlayerTitleHolders().Distinct().ToArray();
+        if (holders.Length != reviewed.Count || holders.Any(pawn =>
+                !reviewed.TryGetValue(pawn, out var title) || pawn.GetPlayerTitle(evenIfInactive: true) != title))
         {
-            if (pawn.PlayerTitle == reviewed[pawn])
-                pawn.RevokePlayerTitle();
+            Messages.Message(ManagerKeys.AssignmentsChanged.Translate(), MessageTypeDefOf.RejectInput);
+            return false;
         }
+
+        foreach (Pawn pawn in holders)
+            pawn.RevokePlayerTitle();
 
         if (RejectIfHeld()) return false;
         designs = incomingDesigns;
@@ -164,6 +169,11 @@ public class TitleManager : GameComponent
     {
         if (!ModsConfig.RoyaltyActive) return;
         
+        quarantined ??= [];
+        int removed = TitleValidation.QuarantineInvalidSlots(designs, quarantined);
+        if (removed > 0)
+            Messages.Message(ManagerKeys.Quarantined.Translate(removed), MessageTypeDefOf.CautionInput);
+
         TitleDesign[] ordered = designs.OrderBy(d => d.tier).ToArray();
         designs.Clear();
         designs.AddRange(ordered);

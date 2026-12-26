@@ -82,7 +82,7 @@ internal sealed class Dialog_RealmPresets : TitleWindow
             TitleDesign title = titles[i];
             if (i == 0 || titles[i - 1].tier != title.tier)
             {
-                TitleWidgets.Heading(new Rect(0, y, width, 29), title.Tier.LabelCap);
+                TitleWidgets.Heading(new Rect(0, y, width, 29), title.TierLabel);
                 y += 32;
             }
             DrawTitleRow(title, width, y);
@@ -114,7 +114,7 @@ internal sealed class Dialog_RealmPresets : TitleWindow
     private void ConfirmReplacement()
     {
         RealmTypeDef replacement = preset;
-        var reviewed = TitleUtility.GetAllPlayerTitleHolders().Distinct().ToDictionary(pawn => pawn, pawn => pawn.PlayerTitle);
+        var reviewed = TitleUtility.GetAllPlayerTitleHolders().Distinct().ToDictionary(pawn => pawn, pawn => pawn.GetPlayerTitle(evenIfInactive: true));
         bool revoke = reviewed.Count > 0;
         string message = PresetKeys.ReplaceWarning.Translate(manager.Designs.Count, replacement.LabelCap, titles.Length);
         if (revoke)

@@ -6,11 +6,14 @@ public static class TitleUtility
 {
     extension(Pawn pawn)
     {
-        public PlayerTitleDef? PlayerTitle => pawn.royalty?.GetCurrentTitle(Faction.OfPlayer) as PlayerTitleDef;
+        /// <summary>Include suppressed assignments only for ownership and slot management.</summary>
+        public PlayerTitleDef? GetPlayerTitle(bool evenIfInactive = false) =>
+            (evenIfInactive ? pawn.royalty?.GetCurrentTitleInFaction(Faction.OfPlayer)?.def
+                : pawn.royalty?.GetCurrentTitle(Faction.OfPlayer)) as PlayerTitleDef;
         
         public void GrantPlayerTitle(PlayerTitleDef title)
         {
-            if (pawn.royalty == null || pawn.PlayerTitle == title) 
+            if (pawn.royalty == null || pawn.GetPlayerTitle(evenIfInactive: true) == title)
                 return;
             
             if (Find.PlayerTitles.Designs.Any(design => design.Title == title))
@@ -19,8 +22,8 @@ public static class TitleUtility
         
         public void RevokePlayerTitle()
         {
-            if (pawn.PlayerTitle != null)
-                pawn.royalty.SetTitle(Faction.OfPlayer, null, grantRewards: false);
+            if (pawn.GetPlayerTitle(evenIfInactive: true) != null)
+                pawn.royalty.SetTitle(Faction.OfPlayer, null, grantRewards: false, sendLetter: pawn.GetPlayerTitle() != null);
         }
     }
 
@@ -28,7 +31,7 @@ public static class TitleUtility
     public static IEnumerable<Pawn> GetAllPlayerTitleHolders(PlayerTitleDef? title = null)
     {
         return PawnsFinder.AllMapsWorldAndTemporary_AliveOrDead
-            .Where(pawn => pawn.PlayerTitle is { } held && (title == null || title == held));
+            .Where(pawn => pawn.GetPlayerTitle(evenIfInactive: true) is { } held && (title == null || title == held));
     }
 
     /// <summary>Checks whether deleting a title or replacing the entire roster would affect a holder.</summary>
@@ -39,7 +42,7 @@ public static class TitleUtility
     {
         foreach (Pawn pawn in PawnsFinder.AllMapsWorldAndTemporary_Alive)
         {
-            if (pawn.PlayerTitle is not { } held) 
+            if (pawn.GetPlayerTitle() is not { } held)
                 continue;
             
             pawn.apparel?.Notify_TitleChanged();

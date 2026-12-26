@@ -26,13 +26,13 @@ internal sealed class Dialog_ChooseTitles : TitleWindow
         string[] names = forms.Select((form, i) => form != roster[i].label && forms.Count(x => x == form) > 1
             ? $"{form} ({roster[i].label})" : form).ToArray();
         return names.Select((name, i) => names.Count(x => x == name) > 1
-            ? $"{name} · {roster[i].Tier.LabelCap} #{i + 1}" : name).ToArray();
+            ? $"{name} · {roster[i].TierLabel} #{i + 1}" : name).ToArray();
     }
 
     public override void DoWindowContents(Rect inRect)
     {
         RectDivider layout = Layout(inRect);
-        int currentIndex = person.PlayerTitle is { } held ? Array.FindIndex(roster, design => design.Title == held) : -1;
+        int currentIndex = person.GetPlayerTitle(evenIfInactive: true) is { } held ? Array.FindIndex(roster, design => design.Title == held) : -1;
         string currentTitle = currentIndex >= 0 ? labels[currentIndex] : StaffKeys.Untitled.Translate();
         Header(ref layout, StaffKeys.GrantTo.Translate(person.LabelShortCap), StaffKeys.CurrentTitle.Translate(currentTitle));
         TitleWidgets.Note(layout.NewRow(44), StaffKeys.AssignmentHint.Translate());

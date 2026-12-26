@@ -47,7 +47,7 @@ internal static class HolderWidgets
                 actions(new Rect(row.xMax - 158, row.y + 10, 158, 33), person);
             }
             string detail = Location(person);
-            if (actions == null && person.PlayerTitle is { } title)
+            if (actions == null && person.GetPlayerTitle(evenIfInactive: true) is { } title)
                 detail = $"{title.GetLabelFor(person)}  ·  {detail}";
             Person(caption, person, detail);
         }

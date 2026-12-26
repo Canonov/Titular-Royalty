@@ -25,7 +25,7 @@ internal static class TitleIdentityPanel
         var tier = new Rect(area.x, area.y, area.width * .32f, h);
         TitleWidgets.Label(new Rect(tier.x, tier.y, tier.width, 20), EditorKeys.Tier.Translate(), TitleTheme.Muted, GameFont.Tiny);
         tier.yMin += 20;
-        if (TitleWidgets.Button(tier, draft.Tier.LabelCap + "  ▾"))
+        if (TitleWidgets.Button(tier, draft.TierLabel + "  ▾"))
             Find.WindowStack.Add(new FloatMenu(DefDatabase<TitleTierDef>.AllDefs.OrderBy(t => t.tier)
                 .Select(t => new FloatMenuOption(t.LabelCap, () => draft.tier = t.tier)).ToList()));
         area.xMin = tier.xMax + 10;

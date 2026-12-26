@@ -1,6 +1,6 @@
 # Titular Royalty
 
-Create a title hierarchy for your RimWorld colony. The current version targets RimWorld 1.7 with Royalty and Harmony. The published 1.6 version uses the earlier title system.
+Create a title hierarchy for your RimWorld colony. The unreleased 2.0.0 rework targets RimWorld 1.7 with Royalty and Harmony. The published 1.6 version uses the earlier title system.
 
 ## Managing titles in RimWorld 1.7
 
@@ -8,11 +8,11 @@ Open the title manager from the map controls or a throne. New colonies start wit
 
 - Choose **New title** or **Edit** to change names, description, icon, tier and features. Accept the editor to save your changes.
 - Each downside point pays for one perk point. Meet the tier minimum and keep the remaining balance at zero or above.
-- Use the arrows to move a title within its tier. Higher tiers always outrank lower tiers.
+- Drag rows or use the keyboard to move a title within its tier. Higher tiers always outrank lower tiers.
 - Grant a title from its row or target a pawn with the Staff of Royalty. Use **Revoke title** to remove one.
-- Reassign or revoke all holders before deleting a title. Applying a realm preset replaces the entire list and requires an unheld roster.
+- Reassign or revoke all holders before deleting a title. Applying a realm preset replaces the entire list after you review and confirm any required revocations. Suppressed titles still count as owned.
 
-Inheritance and clothing requirements are configured per title. Holder and family mood effects apply automatically to eligible pawns.
+Inheritance, work restrictions and clothing requirements are configured per title. At home, active title expectation minimums apply regardless of conceit, before Ideology role adjustments. A warning beside a title means its perks are suspended. Open the editor to repair its features, tier or budget. Holder and family mood effects apply automatically to eligible pawns.
 
 ## Development
 

@@ -14,7 +14,7 @@ public class ThoughtWorker_FamilyHasTitle : ThoughtWorker
         foreach (Pawn otherPawn in TitleThoughtUtility.TitledPlayerPawnsForReading)
         {
             if (otherPawn.Faction != Faction.OfPlayer || !TitleThoughtUtility.PawnIsCloseFamily(p, otherPawn) ||
-                otherPawn.PlayerTitle is not { } titleDef)
+                otherPawn.GetPlayerTitle() is not { } titleDef)
             {
                 continue;
             }

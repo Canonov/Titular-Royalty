@@ -9,29 +9,14 @@ public sealed class TitleDesign : IExposable
     public List<TitleFeatureDef> features = [];
 
     /// <summary>Resolves this saved design's assigned runtime slot.</summary>
-    public PlayerTitleDef Title => TitlePool.Get(slot);
+    public PlayerTitleDef Title => TitlePool.GetDefFromSlot(slot);
     
-    public TitleTierDef Tier => DefDatabase<TitleTierDef>.AllDefs.Single(t => t.tier == tier);
-    
-    public int Downsides => features.Sum(featureDef => Math.Max(0, featureDef.points));
-    public int PointBalance => features.Sum(featureDef => featureDef.points);
+    public TitleTierDef Tier => TitleValidation.ResolveTier(tier);
+    public string TierLabel => Tier?.LabelCap.ToString() ?? tier.ToString();
 
-    /// <summary>Checks the name, feature bindings, exclusions, tier minimum and available points.</summary>
-    public bool Valid
-    {
-        get
-        {
-            if (string.IsNullOrWhiteSpace(label) || features == null || !Enum.IsDefined(tier)) return false;
-            for (int i = 0; i < features.Count; i++)
-            {
-                TitleFeatureDef feature = features[i];
-                if (feature == null || feature.FeatureErrors().Any()) return false;
-                for (int j = 0; j < i; j++)
-                    if (feature.ConflictsWith(features[j])) return false;
-            }
-            return Downsides >= Tier.minimum && PointBalance >= 0;
-        }
-    }
+    public int Downsides => TitleValidation.Evaluate(this).Downsides;
+    public int PointBalance => TitleValidation.Evaluate(this).Balance;
+    public bool Valid => !string.IsNullOrWhiteSpace(label) && TitleValidation.Evaluate(this).Funded;
 
     /// <summary>Removes a selected feature or replaces conflicting selections before adding it.</summary>
     public void ToggleFeature(TitleFeatureDef feature)
@@ -60,6 +45,7 @@ public sealed class TitleDesign : IExposable
         Scribe_Values.Look(ref tier, "tier");
         Scribe_Collections.Look(ref features, "features", LookMode.Def);
         features ??= [];
-        features.RemoveAll(featureDef => featureDef == null);
+        if (Scribe.mode == LoadSaveMode.LoadingVars && features.RemoveAll(feature => feature == null) > 0)
+            Log.Warning($"[Titular Royalty] Removed unresolved features from '{label}' (slot {slot}).");
     }
 }

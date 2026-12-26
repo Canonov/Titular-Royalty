@@ -69,7 +69,7 @@ internal sealed class Dialog_TitleEditor : TitleWindow
 
         string reason = string.IsNullOrWhiteSpace(draft.label) ? EditorKeys.NameRequired.Translate() :
             !valid ? EditorKeys.InvalidDraft.Translate() :
-            original == null || draft.tier != original.tier ? EditorKeys.TopOfTier.Translate(draft.Tier.LabelCap) : "";
+            original == null || draft.tier != original.tier ? EditorKeys.TopOfTier.Translate(draft.TierLabel) : "";
         TitleWidgets.Note(actions, reason, valid ? TitleTheme.Muted : TitleTheme.Warning);
     }
 

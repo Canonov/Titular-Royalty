@@ -16,7 +16,7 @@ internal sealed class Dialog_TitleIcons(TitleDesign draft) : TitleWindow(375, 47
         RectDivider layout = Layout(inRect);
         Header(ref layout, EditorKeys.SelectIcon.Translate());
         TitleWidgets.Heading(layout.NewRow(28), EditorKeys.AutomaticIcon.Translate());
-        if (TitleWidgets.Button(layout.NewRow(38), EditorKeys.FollowTier.Translate(draft.Tier.LabelCap)))
+        if (TitleWidgets.Button(layout.NewRow(38), EditorKeys.FollowTier.Translate(draft.TierLabel)))
         {
             draft.iconName = null;
             Close();

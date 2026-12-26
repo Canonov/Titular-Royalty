@@ -12,11 +12,15 @@ internal static class TitleBudgetPanel
     {
         TitleSurfaces.BudgetPanel(area);
         area = area.ContractedBy(9, 3);
-        int earned = draft.Downsides, minimum = draft.Tier.minimum, left = draft.PointBalance;
+        var evaluation = TitleValidation.Evaluate(draft);
+        int earned = evaluation.Downsides, minimum = evaluation.Minimum, left = evaluation.Balance;
         DrawTotals(area, earned, minimum, left);
 
         area.yMin += 23;
-        DrawStatus(area, draft, earned, minimum, left);
+        if (!evaluation.ConfigurationValid)
+            TitleWidgets.Note(area, ManagerKeys.Repair.Translate(), TitleTheme.Warning);
+        else
+            DrawStatus(area, draft, earned, minimum, left);
     }
 
     private static void DrawStatus(Rect area, TitleDesign draft, int earned, int minimum, int left)
@@ -28,7 +32,7 @@ internal static class TitleBudgetPanel
             return;
         }
 
-        string status = earned < minimum ? BudgetKeys.TierShortfall.Translate(draft.Tier.LabelCap, minimum - earned) + " " : "";
+        string status = earned < minimum ? BudgetKeys.TierShortfall.Translate(draft.TierLabel, minimum - earned) + " " : "";
         if (left < 0)
             status += BudgetKeys.OverBudget.Translate(-left) + " ";
 

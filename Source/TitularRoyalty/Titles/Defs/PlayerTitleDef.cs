@@ -9,7 +9,7 @@ public sealed class PlayerTitleDef : RoyalTitleDef
     public Passion minimumWorkPassion;
     public bool RestrictsWork => restrictedWork != WorkTags.None || minimumWorkPassion != Passion.None;
 
-    /// <summary>Clears design state while keeping the generated def identity intact.</summary>
+    /// <summary>Clears design state</summary>
     public void Reset()
     {
         label = defName;
@@ -26,8 +26,8 @@ public sealed class PlayerTitleDef : RoyalTitleDef
         ClearCachedData();
     }
 
-    /// <summary>Replaces this slot's metadata and effects with the current design and rank.</summary>
-    public void ApplyDesign(TitleDesign design, int seniority)
+    /// <summary>Replaces this slot's data and effects with the current design and rank</summary>
+    public void ApplyDesign(TitleDesign design, int newSeniority)
     {
         Reset();
         label = design.label;
@@ -35,16 +35,16 @@ public sealed class PlayerTitleDef : RoyalTitleDef
         description = design.description;
         iconName = design.iconName;
         titleTier = design.tier;
-        this.seniority = seniority;
+        seniority = newSeniority;
         tags = ["PlayerTitle"];
         favorCost = 100;
         awardThought = DefDatabase<ThoughtDef>.GetNamed("GainedTitle");
         lostThought = DefDatabase<ThoughtDef>.GetNamed("LostTitle");
 
-        bool allowPerks = design.Downsides >= design.Tier.minimum && design.PointBalance >= 0;
-        foreach (var feature in design.features)
-            if (feature.points >= 0 || allowPerks)
-                feature.Apply(this);
+        var evaluation = TitleValidation.Evaluate(design);
+        foreach (TitleFeatureDef feature in evaluation.Usable.Where(feature => feature.points >= 0 || evaluation.Funded))
+            feature.Apply(this);
+        
         ClearCachedData();
     }
 }

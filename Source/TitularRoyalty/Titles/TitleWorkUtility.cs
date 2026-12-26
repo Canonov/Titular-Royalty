@@ -17,7 +17,7 @@ public static class TitleWorkUtility
     {
         if (pawn.royalty == null || Scribe.mode != LoadSaveMode.Inactive || Faction.OfPlayerSilentFail == null) return null;
         if (Cache.TryGetValue(pawn, out WorkRestrictions cached)) return cached;
-        if (pawn.PlayerTitle is not { RestrictsWork: true } title) return null;
+        if (pawn.GetPlayerTitle() is not { RestrictsWork: true } title) return null;
 
         List<WorkTypeDef> blocked = [];
         var allowedTags = WorkTags.None;

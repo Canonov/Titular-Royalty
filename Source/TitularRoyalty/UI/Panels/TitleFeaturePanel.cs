@@ -54,6 +54,7 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
         query = next;
         libraryScroll = Vector2.zero;
         categoriesWithChoices = DefDatabase<TitleFeatureDef>.AllDefs
+            .Where(TitleValidation.UsableFeature)
             .Where(feature => feature.label.Contains(query, StringComparison.OrdinalIgnoreCase))
             .GroupBy(feature => feature.category)
             .OrderBy(category => category.Key.order)
@@ -161,7 +162,9 @@ internal sealed class TitleFeaturePanel(TitleDesign draft)
 
     private void UpdateHint(TitleFeatureDef feature, bool selected, string replacement)
     {
-        int delta = selected ? -feature.points : feature.points - draft.features.Where(feature.ConflictsWith).Sum(choice => choice.points);
+        var preview = draft.Copy();
+        preview.ToggleFeature(feature);
+        int delta = preview.PointBalance - draft.PointBalance;
         string action = selected
             ? FeatureKeys.RemoveFeature.Translate(feature.LabelCap)
             : replacement ?? FeatureKeys.AddFeature.Translate(feature.LabelCap).ToString();

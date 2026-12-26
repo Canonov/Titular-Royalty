@@ -51,7 +51,7 @@ public static class Patch_TitleWork
     [HarmonyPostfix, HarmonyPatch(typeof(ChoiceLetter_GrowthMoment), nameof(ChoiceLetter_GrowthMoment.MakeChoices))]
     private static void RefreshPassions(ChoiceLetter_GrowthMoment __instance)
     {
-        if (__instance.pawn?.PlayerTitle?.RestrictsWork == true)
+        if (__instance.pawn?.GetPlayerTitle()?.RestrictsWork == true)
             __instance.pawn.Notify_DisabledWorkTypesChanged();
     }
 }

@@ -23,7 +23,7 @@ flowchart LR
 
 | Location | Responsibilities |
 | --- | --- |
-| `Titles/` | `TitleManager` owns the roster. `TitleDesign` represents a saved entry, template or draft. `TitleTiers` defines rank order and thought stages. `TitlePool` synchronizes defs. `TitleUtility` handles pawns. `TitleAccess` provides game access. |
+| `Titles/` | `TitleManager` owns the roster. `TitleDesign` represents a saved entry, template or draft. `TitleTiers` defines rank order and thought stages. `TitlePool` synchronizes defs. `TitleUtility` handles pawns. `TitleAccessExtensions` provides game access. |
 | `Titles/Defs/` | `PlayerTitleDef` carries live Royalty fields. `RealmTypeDef` supplies a preset. `TitleTierDef` sets the minimum cost. `TitleFeatureCategoryDef` controls display order. `TitleFeatureDef` groups one or more effects under a single name, point value and set of exclusions. |
 | `Titles/Effects/` | `TitleFeatureEffect` defines how to apply and validate one effect. The concrete effects set apparel quality, minimum expectations, inheritance and dignified meditation. |
 | `Titles/Generation/` | `PlayerTitleDefGenerator` registers the implied defs and requests synchronization after hot reload. |
@@ -34,7 +34,7 @@ flowchart LR
 
 Title namespaces follow the folders under `TitularRoyalty.Titles`. Keep **`TitularRoyalty.TitleManager`** in the root namespace. RimWorld records the concrete class name when saving the game component list. Renaming the component would require a save migration.
 
-`TitleAccess` uses Waylith's Prepatcher-compatible `[PrepatcherField, InjectComponent]` accessor. Both `Current.Game.PlayerTitles` and `Find.PlayerTitles` resolve the game-owned component. The throwing accessor body signals missing injection. Avoid caching the component across games.
+`TitleAccessExtensions` uses Waylith's Prepatcher-compatible `[PrepatcherField, InjectComponent]` accessor. Both `Current.Game.PlayerTitles` and `Find.PlayerTitles` resolve the game-owned component. The throwing accessor body signals missing injection. Avoid caching the component across games.
 
 ## Generation, saving and synchronization
 
@@ -45,7 +45,7 @@ flowchart TD
     Slots --> Load[Load game]
     New --> Kingdom[Copy RealmType_Kingdom]
     Load --> Read[Read TRDesigns]
-    Kingdom --> Apply[TitleManager.Apply]
+    Kingdom --> Apply[TitleManager.ApplyChanges]
     Read --> Apply
     Change[Accepted roster change or completed def reload] --> Apply
     Apply --> Order[Stable sort by tier]
@@ -58,9 +58,15 @@ flowchart TD
 1. With Royalty active, the generator registers `TR_PlayerTitle_01` through `TR_PlayerTitle_50` in `DefDatabase<RoyalTitleDef>`. Preserve these names. Vanilla pawn royalty trackers serialize title references by def name.
 2. `TitleManager.ExposeData` deep-scribes the ordered list under `TRDesigns`. Each entry stores `slot`, `label`, `labelFemale`, `description`, `iconName`, `tier` and feature def references under `features`. Keep feature def names stable. Missing references are removed on load. An empty roster stays empty.
 3. `Save` assigns the lowest free slot to a draft with slot zero. The existing slot survives edits. New and retiered designs go at the top of their tier. `Move` swaps adjacent entries only within one tier. The list runs low to high and the UI displays the reverse.
-4. `Apply` preserves the within-tier order. `TitlePool.Rebuild` assigns seniority in steps of 100. `PlayerTitleDef.ApplyDesign` resets the slot, copies metadata, configures vanilla fields, applies each eligible feature’s effects and clears cached labels. Unused slots lose their tags, effects and awardability.
+4. `ApplyChanges` preserves the within-tier order. `TitlePool.Rebuild` assigns seniority in steps of 100. `PlayerTitleDef.ApplyDesign` resets the slot, copies metadata, configures vanilla fields, applies each eligible feature’s effects and clears cached labels. Unused slots lose their tags, effects and awardability.
 5. Both player faction title lists are refreshed. `TitleThoughtUtility.Notify_TitlesChanged` expires the 250-tick holder cache. `TitleUtility.RefreshTitleHolders` updates apparel, meditation availability and missing eligible heirs.
 6. `Delete` checks holders before releasing a slot. `Replace` checks the entire roster and validates the incoming preset before copying it. Holder searches include off-map, temporary and dead pawns so a reused slot cannot silently change their title.
+
+### Recovery and validation
+
+On load and rebuild, keep the first structurally usable entry per slot. Store duplicate, out-of-range, unnamed and unknown-tier entries separately under `TRQuarantinedDesigns`. The game logs affected entries. Recovery requires inspecting the saved data. Occupied slots remain reserved even without a roster entry.
+
+`TitleValidation` excludes invalid features and both sides of conflicts from points and effects. Resolved selections remain editable. Valid downsides continue to apply while configuration or funding problems suspend perks. Missing or ambiguous tier defs invalidate the selection until repaired. Missing feature references are logged and removed.
 
 ## Editing and points
 
@@ -89,7 +95,7 @@ All paths below are relative to `Current/Defs/`. Keep unique def names across th
 
 ### Categories and features
 
-Keep one XML file per category in `TitleFeatureDefs/`. Place the `TitleFeatureCategoryDef` first, followed by its features. Use `TR_FeatureCategory_<Category>` for the category and `TR_Feature_<Category>_<Name>` for its features. The category's `order` controls its position in the picker. Existing saves using the original short feature names are upgraded when loaded.
+Keep one XML file per category in `TitleFeatureDefs/`. Place the `TitleFeatureCategoryDef` first, followed by its features. Use `TR_FeatureCategory_<Category>` for the category and `TR_Feature_<Category>_<Name>` for its features. The category's `order` controls its position in the picker.
 
 ```xml
 <TitularRoyalty.Titles.Defs.TitleFeatureCategoryDef>
@@ -187,10 +193,12 @@ Copy [the realm template](../../RealmTypeDef_Template.xml) into `RealmTypeDefs/`
 
 ## Pawn ownership and patches
 
-Use `pawn.PlayerTitle`, `pawn.GrantTitle(title)` and `pawn.RevokeTitle()` for player titles. These operations use the vanilla tracker for the player faction with rewards disabled. The throne allows a holder with succession enabled to choose an untitled or lower-ranked heir.
+Use `pawn.GetPlayerTitle()` for active gameplay effects. Use `pawn.GetPlayerTitle(evenIfInactive: true)` for stored ownership, including wild pawns and mutants whose titles are suppressed. Grant and revoke through `pawn.GrantPlayerTitle(title)` and `pawn.RevokePlayerTitle()`. These operations use the vanilla tracker for the player faction with rewards disabled. The throne allows a holder with succession enabled to choose an untitled or lower-ranked heir.
 
 | Patch | Purpose |
 | --- | --- |
+| `Patch_TitleExpectations` | A Harmony field-read infix applies active player minimums at home regardless of conceit, before role offsets. Stored conceit and other factions are unchanged. |
+| `Patch_TitleWork` | Applies temporary work restrictions and invalidates cached eligibility. |
 | `Patch_AddManageTitlesWidget` | Opens the manager from the map controls. |
 | `Patch_PawnRoyaltyTracker_SetTitle` | Invalidates cached holders when a player title changes. |
 | `Patch_TitleInheritance` | Preserves vanilla heir selection and letters, then grants the exact player title in the deferred award callback. Other factions retain vanilla favor awards. |
@@ -207,13 +215,13 @@ The map widget, throne and **Debug actions → Titular Royalty → Manage titles
 - The manager displays a reversed snapshot of the ascending saved roster. Dragging and keyboard moves convert the final display index to a storage index for `TitleManager.MoveTo`. Only same-tier moves are valid. Slots stay attached to designs.
 - The paused manager groups holders by runtime title on opening and refreshes after changes. Map targeting closes the manager temporarily. Completion and cancellation reopen it. Revocation checks the current assignment before changing it.
 - The editor owns a detached draft. Saving commits through `TitleManager.Save` and reveals the changed row. Closing without saving discards the draft. Feature filtering, folding and scroll state live in the panels.
-- Controls in `UI/Widgets/` use the `TitularRoyalty.UI.Controls` namespace to avoid conflicts with Verse.Widgets. Styling owns artwork and surfaces.
+- Controls in `UI/Widget/` use the `TitularRoyalty.UI.Widget` namespace to avoid conflicts with Verse.Widgets. Styling owns artwork and surfaces.
 - Realm presets open a highest-first browser. Importing copies a template into a slot-zero editor draft. Saving returns to the browser and reveals the new title in the manager. Duplicate names are allowed.
-- Full replacement validates and copies the entire preset before changing assignments. Ordinary `Replace` refuses held rosters. Only the explicit revoke-and-replace confirmation calls `ReplaceAndRevoke`, which verifies the reviewed pawn/title pairs and checks for remaining holders before reusing slots. Cancelling has no side effects.
+- Full replacement validates and copies the entire preset before changing assignments. Ordinary `Replace` refuses held rosters. Only the explicit revoke-and-replace confirmation calls `ReplaceAndRevoke`, which verifies the entire reviewed assignment snapshot before the first revocation and checks for remaining holders before reusing slots. Cancelling has no side effects.
 
 ## Localization
 
-Declare each mod-owned keyed string as a `public const string` in an internal static class under `Localization/`. Import `TitularRoyalty.UI.Localization` for UI keys and `TitularRoyalty.Localization` for command keys. Translate at the point of use so the active language and formatting arguments apply.
+Declare each mod-owned keyed string as a `public const string` in an internal static class under `Localisation/`. Import `TitularRoyalty.Localisation.UI` for UI keys and `TitularRoyalty.Localisation` for command keys. Translate at the point of use so the active language and formatting arguments apply.
 
 Under `Current/Languages/English/Keyed/`, keep `TR_Commands.<Purpose>` in `Commands.xml` and `TR_UI.<Area>.<Purpose>` in `UI/<Area>.xml`. For example, `ManagerKeys.NewTitle` maps to `TR_UI.TitleManager.NewTitle` in `TitleManager.xml`. Use `CommonKeys` for shared wording and keep vanilla keys such as `Cancel` and `Close` in RimWorld's own catalog. Preserve numbered placeholders when translating. Def labels and descriptions continue to use RimWorld's def translation system.
 

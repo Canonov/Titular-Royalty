@@ -21,7 +21,8 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
     private TitleDesign reveal;
 
     internal int HolderCount => holders.Values.Sum(group => group.Length);
-    internal bool Full => manager.Designs.Count >= TitlePool.Capacity;
+    internal bool Full { get; private set; }
+    private readonly HashSet<TitleDesign> needsRepair = [];
 
     public override void PostOpen()
     {
@@ -34,6 +35,9 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
     {
         rows.Clear();
         rows.AddRange(manager.Designs.Reverse());
+        needsRepair.Clear();
+        foreach (var design in rows)
+            if (!design.Valid) needsRepair.Add(design);
         reveal = changed;
         focused = null;
         groups.Clear();
@@ -42,8 +46,10 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
 
     internal void RefreshHolders()
     {
-        holders = TitleUtility.GetAllPlayerTitleHolders().GroupBy(pawn => pawn.PlayerTitle)
+        holders = TitleUtility.GetAllPlayerTitleHolders().Distinct()
+            .GroupBy(pawn => pawn.GetPlayerTitle(evenIfInactive: true))
             .ToDictionary(group => group.Key, group => group.ToArray());
+        Full = holders.Keys.Union(manager.Designs.Select(d => d.Title)).Count() >= TitlePool.Capacity;
     }
 
     internal Pawn[] Holders(TitleDesign title) => holders.GetValueOrDefault(title.Title, Array.Empty<Pawn>());
@@ -119,7 +125,7 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
             int end = start + 1;
             while (end < rows.Count && rows[end].tier == rows[start].tier)
                 end++;
-            TitleWidgets.Heading(new Rect(0, top, view.width, HeadingHeight), rows[start].Tier.LabelCap);
+            TitleWidgets.Heading(new Rect(0, top, view.width, HeadingHeight), rows[start].TierLabel);
             top += HeadingHeight;
             DrawTier(start, end, top, view.width);
             top += (end - start) * RowHeight;
@@ -168,7 +174,15 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(644, 790)
                 string.Join("\n", Holders(title).Select(p => $"{p.LabelShortCap} · {HolderWidgets.Location(p)}")));
         if (TitleWidgets.Button(count, (total == 0 ? "–" : total.ToString()) + "  ›", ButtonKind.Bare))
             Open(new Dialog_TitleHolders(this, title));
-        TitleRowWidgets.Identity(cols.Identity.ExpandedBy(0, 5), title);
+        Rect identity = cols.Identity.ExpandedBy(0, 5);
+        if (needsRepair.Contains(title))
+        {
+            var warning = new Rect(identity.x, identity.y, 16, identity.height);
+            TitleWidgets.Label(warning, "!", TitleTheme.Warning);
+            TooltipHandler.TipRegion(warning, ManagerKeys.Repair.Translate());
+            identity.xMin += 16;
+        }
+        TitleRowWidgets.Identity(identity, title);
     }
 
     private void DrawHeader(ref RectDivider layout)

@@ -9,7 +9,7 @@ public class ThoughtWorker_TitledPawnOpinion : ThoughtWorker
         if (p == otherPawn || p?.Faction != Faction.OfPlayer)
             return ThoughtState.Inactive;
 
-        return otherPawn?.Faction == Faction.OfPlayer && otherPawn.PlayerTitle is { } titleDef
+        return otherPawn?.Faction == Faction.OfPlayer && otherPawn.GetPlayerTitle() is { } titleDef
             ? TitleThoughtUtility.ThoughtStateForTitle(titleDef)
             : ThoughtState.Inactive;
     }
