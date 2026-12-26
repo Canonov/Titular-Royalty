@@ -34,7 +34,7 @@ internal sealed class Dialog_ChooseTitles : TitleWindow
         RectDivider layout = Layout(inRect);
         int currentIndex = person.GetPlayerTitle(evenIfInactive: true) is { } held ? Array.FindIndex(roster, design => design.Title == held) : -1;
         string currentTitle = currentIndex >= 0 ? labels[currentIndex] : StaffKeys.Untitled.Translate();
-        Header(ref layout, StaffKeys.GrantTo.Translate(person.LabelShortCap), StaffKeys.CurrentTitle.Translate(currentTitle));
+        DrawHeader(ref layout, StaffKeys.GrantTo.Translate(person.LabelShortCap), StaffKeys.CurrentTitle.Translate(currentTitle));
         TitleWidgets.Note(layout.NewRow(44), StaffKeys.AssignmentHint.Translate());
         if (TitleWidgets.Button(layout.NewRow(34, VerticalJustification.Bottom), "Close".Translate()))
             Close();

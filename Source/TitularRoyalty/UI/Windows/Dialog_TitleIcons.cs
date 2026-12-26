@@ -25,7 +25,7 @@ internal sealed class Dialog_TitleIcons : TitleWindow
     public override void DoWindowContents(Rect inRect)
     {
         var layout = Layout(inRect);
-        Header(ref layout, EditorKeys.SelectIcon.Translate());
+        DrawHeader(ref layout, EditorKeys.SelectIcon.Translate());
         TitleWidgets.Heading(layout.NewRow(28), EditorKeys.AutomaticIcon.Translate());
         var actions = Layout(layout.NewRow(38));
         if (draft.iconRank != null)

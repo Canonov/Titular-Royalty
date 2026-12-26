@@ -5,28 +5,28 @@ using UnityEngine;
 namespace TitularRoyalty.UI.Windows;
 
 /// <summary>Common modal frame with scaled margins and a single close control.</summary>
-internal abstract class TitleWindow : Window
+public abstract class TitleWindow : Window
 {
     private readonly Vector2 size;
     private Rect dragArea;
     protected bool Compact => windowRect.height < 720;
     protected override float Margin => Compact ? 11 : StandardMargin;
-    public override Vector2 InitialSize => new(Math.Min(size.x, Verse.UI.screenWidth * .98f),
-        Math.Min(size.y, Verse.UI.screenHeight * .96f));
+    public override Vector2 InitialSize =>
+        new Vector2(Math.Min(size.x, Verse.UI.screenWidth * .98f), Math.Min(size.y, Verse.UI.screenHeight * .96f));
 
     protected TitleWindow(float width, float height) : base(TitleWindowDrawing.Instance)
     {
-        size = new(width, height);
+        size = new Vector2(width, height);
         absorbInputAroundWindow = grayOutIfOtherDialogOpen = forcePause = true;
         doCloseX = true;
         closeOnAccept = false;
     }
 
     protected RectDivider Layout(Rect rect) =>
-        new(rect, ID, Vector2.one * (Compact ? TitleTheme.CompactGap : TitleTheme.Gap));
+        new RectDivider(rect, ID, Vector2.one * (Compact ? TitleTheme.CompactGap : TitleTheme.Gap));
 
     /// <summary>Reserves the header and returns the available area between the crest and close button.</summary>
-    protected Rect HeaderArea(ref RectDivider layout, Texture2D crest = null, Color? tint = null)
+    protected Rect GetHeaderArea(ref RectDivider layout, Texture2D crest = null, Color? tint = null)
     {
         Rect row = layout.NewRow(crest != null ? 56 : 44);
         dragArea = new Rect(0, 0, windowRect.width - 26, Margin + row.height);
@@ -50,15 +50,15 @@ internal abstract class TitleWindow : Window
             GUI.DragWindow(dragArea);
     }
 
-    protected static void Caption(Rect rect, string title, string subtitle = null)
+    protected static void DrawCaption(Rect rect, string title, string subtitle = null)
     {
         TitleWidgets.Label(new Rect(rect.x, rect.center.y - (subtitle == null ? 14 : 24), rect.width, 29), title, font: GameFont.Medium);
         TitleWidgets.Label(new Rect(rect.x, rect.center.y + 5, rect.width, 19),
             subtitle ?? string.Empty, TitleTheme.Gold, GameFont.Tiny);
     }
 
-    protected void Header(ref RectDivider layout, string title, string subtitle = null, bool crest = false) =>
-        Caption(HeaderArea(ref layout, crest ? Resources.Crest : null), title, subtitle);
+    protected void DrawHeader(ref RectDivider layout, string title, string subtitle = null, bool crest = false) =>
+        DrawCaption(GetHeaderArea(ref layout, crest ? Resources.Crest : null), title, subtitle);
 
-    protected static void Open(Window child) => Find.WindowStack.Add(child);
+    protected static void OpenWindow(Window child) => Find.WindowStack.Add(child);
 }

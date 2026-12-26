@@ -20,8 +20,8 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(770, 790)
     private Dictionary<PlayerTitleDef, Pawn[]> holders;
     private TitleDesign reveal;
 
-    internal int HolderCount => holders.Values.Sum(group => group.Length);
-    internal bool Full { get; private set; }
+    public int HolderCount => holders.Values.Sum(group => group.Length);
+    public bool Full { get; private set; }
     private readonly HashSet<TitleDesign> needsRepair = [];
 
     public override void PostOpen()
@@ -31,20 +31,21 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(770, 790)
     }
 
     /// <summary>Snapshot the paused roster after a change, grouping all holders in one world scan.</summary>
-    internal void Refresh(TitleDesign changed = null)
+    public void Refresh(TitleDesign changed = null)
     {
         rows.Clear();
         rows.AddRange(manager.Designs.Reverse());
+        
         needsRepair.Clear();
-        foreach (var design in rows)
-            if (!design.Valid) needsRepair.Add(design);
+        needsRepair.AddRange(rows.Where(design => !design.Valid));
+        
         reveal = changed;
         focused = null;
         groups.Clear();
         RefreshHolders();
     }
 
-    internal void RefreshHolders()
+    public void RefreshHolders()
     {
         holders = TitleUtility.GetAllPlayerTitleHolders().Distinct()
             .GroupBy(pawn => pawn.GetPlayerTitle(evenIfInactive: true))
@@ -52,7 +53,7 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(770, 790)
         Full = holders.Keys.Union(manager.Designs.Select(d => d.Title)).Count() >= TitlePool.Capacity;
     }
 
-    internal Pawn[] Holders(TitleDesign title) => holders.GetValueOrDefault(title.Title, Array.Empty<Pawn>());
+    public Pawn[] GetDesignHolders(TitleDesign title) => holders.GetValueOrDefault(title.Title, Array.Empty<Pawn>());
 
     private void Move(int from, int to)
     {
@@ -84,14 +85,14 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(770, 790)
             : ManagerKeys.ReorderHint.Translate());
         Rect heading = layout.NewRow(20);
         heading.width -= ScrollBar;
-        var columns = Columns(heading.ContractedBy(RowPadding, 0));
+        var columns = GetColumns(heading.ContractedBy(RowPadding, 0));
         TitleWidgets.Label(columns.Identity, ManagerKeys.TitleColumn.Translate(), TitleTheme.Muted, GameFont.Tiny);
         TitleWidgets.Label(columns.Count, CommonKeys.Holders.Translate(),
             TitleTheme.Muted, GameFont.Tiny, TextAnchor.MiddleCenter);
         DrawRoster(layout);
     }
 
-    private (Rect Identity, Rect Count, Rect Edit, Rect Grant, Rect Delete) Columns(Rect row)
+    private (Rect Identity, Rect Count, Rect Edit, Rect Grant, Rect Delete) GetColumns(Rect row)
     {
         row.xMin += GripWidth + GripGap;
         RectDivider cols = Layout(row);
@@ -160,21 +161,31 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(770, 790)
 
         DrawGrip(row, title, movable);
 
-        var cols = Columns(row.ContractedBy(0, 5));
-        if (TitleRowWidgets.DeleteButton(cols.Delete, title.label))
+        (Rect columnRect, Rect count, Rect edit, Rect grant, Rect delete) = GetColumns(row.ContractedBy(0, 5));
+        
+        if (TitleRowWidgets.DeleteButton(delete, title.label))
             Dialog_TitleConfirmation.Delete(this, title);
-        if (TitleWidgets.Button(cols.Grant, CommonKeys.Grant.Translate()))
+        
+        if (TitleWidgets.Button(grant, CommonKeys.Grant.Translate()))
             BeginGrant(title);
-        if (TitleWidgets.Button(cols.Edit, CommonKeys.Edit.Translate()))
-            Open(new Dialog_TitleEditor(this, title));
-        Rect count = cols.Count;
-        int total = Holders(title).Length;
+        
+        if (TitleWidgets.Button(edit, CommonKeys.Edit.Translate()))
+            OpenWindow(new Dialog_TitleEditor(this, title));
+
+        int total = GetDesignHolders(title).Length;
         if (!ReorderableWidget.Dragging && Mouse.IsOver(count))
-            TooltipHandler.TipRegion(count, total == 0 ? CommonKeys.NoHolders.Translate() :
-                string.Join("\n", Holders(title).Select(p => $"{p.LabelShortCap} · {HolderWidgets.Location(p)}")));
+        {
+            TooltipHandler.TipRegion(count, total == 0 
+                ? CommonKeys.NoHolders.Translate() 
+                : string.Join("\n", GetDesignHolders(title).Select(p => $"{p.LabelShortCap} · {HolderWidgets.Location(p)}")));
+        }
+        
         if (TitleWidgets.Button(count, (total == 0 ? "–" : total.ToString()) + "  ›", ButtonKind.Bare))
-            Open(new Dialog_TitleHolders(this, title));
-        Rect identity = cols.Identity.ExpandedBy(0, 5);
+        {
+            OpenWindow(new Dialog_TitleHolders(this, title));
+        }
+        
+        Rect identity = columnRect.ExpandedBy(0, 5);
         if (needsRepair.Contains(title))
         {
             var warning = new Rect(identity.x, identity.y, 16, identity.height);
@@ -187,18 +198,18 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(770, 790)
 
     private void DrawHeader(ref RectDivider layout)
     {
-        RectDivider header = Layout(HeaderArea(ref layout, Faction.OfPlayer.def.FactionIcon, Faction.OfPlayer.Color));
+        RectDivider header = Layout(GetHeaderArea(ref layout, Faction.OfPlayer.def.FactionIcon, Faction.OfPlayer.Color));
         Rect create = header.NewCol(106, HorizontalJustification.Right);
         Rect presets = header.NewCol(123, HorizontalJustification.Right);
         Rect sets = header.NewCol(115, HorizontalJustification.Right);
         if (TitleWidgets.Button(sets.ContractedBy(0, 10), "TR_UI.Icons.Set".Translate()))
-            Open(new Dialog_TitleIconSets());
-        Caption(header, Faction.OfPlayer.Name, ManagerKeys.TitleCount.Translate(rows.Count, TitlePool.Capacity));
+            OpenWindow(new Dialog_TitleIconSets());
+        DrawCaption(header, Faction.OfPlayer.Name, ManagerKeys.TitleCount.Translate(rows.Count, TitlePool.Capacity));
         if (TitleWidgets.Button(create.ContractedBy(0, 10),
             Full ? ManagerKeys.RosterFull.Translate() : ManagerKeys.NewTitle.Translate(), enabled: !Full))
-            Open(new Dialog_TitleEditor(this));
+            OpenWindow(new Dialog_TitleEditor(this));
         if (TitleWidgets.Button(presets.ContractedBy(0, 10), PresetKeys.RealmPresets.Translate()))
-            Open(new Dialog_RealmPresets(this));
+            OpenWindow(new Dialog_RealmPresets(this));
     }
 
     private void HandleKeyboardMove()
@@ -257,25 +268,26 @@ internal sealed class Dialog_ManageTitles() : TitleWindow(770, 790)
         {
             if (target.Pawn is { } pawn && manager.Designs.Contains(title))
                 pawn.GrantPlayerTitle(title.Title);
-        }, highlightAction: null, targetValidator: null, actionWhenFinished: () => Open(this), onGuiAction: _ =>
+        }, highlightAction: null, targetValidator: null, actionWhenFinished: () => OpenWindow(this), onGuiAction: _ =>
             Widgets.MouseAttachedLabel(title.label));
     }
 
     private void HandleRowInput(Rect row, TitleDesign title)
     {
-        if (Event.current.type == EventType.MouseDown && Mouse.IsOver(row))
-        {
-            focused = null;
-            if (Event.current.button == 1)
-            {
-                Event.current.Use();
-                Open(new FloatMenu([
-                    new(CommonKeys.Edit.Translate(), () => Open(new Dialog_TitleEditor(this, title))),
-                    new(CommonKeys.Grant.Translate(), () => BeginGrant(title)),
-                    new(CommonKeys.Holders.Translate(), () => Open(new Dialog_TitleHolders(this, title))),
-                    new(CommonKeys.Delete.Translate(), () => Dialog_TitleConfirmation.Delete(this, title))
-                ]));
-            }
-        }
+        if (Event.current.type != EventType.MouseDown || !Mouse.IsOver(row)) 
+            return;
+        
+        focused = null;
+        
+        if (Event.current.button != 1) 
+            return;
+        
+        Event.current.Use();
+        OpenWindow(new FloatMenu([
+            new FloatMenuOption(CommonKeys.Edit.Translate(), () => OpenWindow(new Dialog_TitleEditor(this, title))),
+            new FloatMenuOption(CommonKeys.Grant.Translate(), () => BeginGrant(title)),
+            new FloatMenuOption(CommonKeys.Holders.Translate(), () => OpenWindow(new Dialog_TitleHolders(this, title))),
+            new FloatMenuOption(CommonKeys.Delete.Translate(), () => Dialog_TitleConfirmation.Delete(this, title))
+        ]));
     }
 }

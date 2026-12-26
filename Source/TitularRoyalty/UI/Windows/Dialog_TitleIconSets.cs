@@ -18,7 +18,7 @@ internal sealed class Dialog_TitleIconSets() : TitleWindow(760, 540)
     public override void DoWindowContents(Rect inRect)
     {
         var layout = Layout(inRect);
-        Header(ref layout, "TR_UI.Icons.Set".Translate());
+        DrawHeader(ref layout, "TR_UI.Icons.Set".Translate());
         var buttons = Layout(layout.NewRow(40, VerticalJustification.Bottom));
         if (TitleWidgets.Button(buttons.NewCol(108), "Cancel".Translate())) Close();
         if (TitleWidgets.Button(buttons.NewCol(128, HorizontalJustification.Right),

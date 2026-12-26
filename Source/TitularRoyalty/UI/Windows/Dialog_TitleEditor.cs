@@ -77,9 +77,9 @@ internal sealed class Dialog_TitleEditor : TitleWindow
     {
         string title = original != null ? EditorKeys.EditTitle.Translate(original.label)
             : importing ? PresetKeys.ImportDraft.Translate() : ManagerKeys.NewTitle.Translate();
-        int holders = original == null ? 0 : owner.Holders(original).Length;
+        int holders = original == null ? 0 : owner.GetDesignHolders(original).Length;
         string subtitle = holders == 0 ? EditorKeys.UnsavedDraft.Translate() : EditorKeys.AffectedHolders.Translate(holders);
-        Header(ref layout, title, subtitle);
+        DrawHeader(ref layout, title, subtitle);
     }
 
     private void DrawBody(Rect body)
@@ -93,7 +93,7 @@ internal sealed class Dialog_TitleEditor : TitleWindow
         }
         RectDivider fields = Layout(body);
         if (TitleIdentityPanel.Draw(fields.NewRow(110), draft))
-            Open(new Dialog_TitleIcons(draft));
+            OpenWindow(new Dialog_TitleIcons(draft));
         features.Draw(fields, Compact);
         if (overflow)
             Widgets.EndScrollView();

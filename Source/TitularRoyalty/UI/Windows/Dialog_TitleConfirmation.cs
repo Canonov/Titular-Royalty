@@ -1,4 +1,5 @@
 using TitularRoyalty.Localisation.UI;
+using TitularRoyalty.UI.Styling;
 using TitularRoyalty.UI.Widget;
 using UnityEngine;
 
@@ -10,21 +11,41 @@ internal sealed class Dialog_TitleConfirmation(string title, string message, str
     : TitleWindow(490, 240 + Math.Min(holders?.Length ?? 0, 5) * 54)
 {
     private Vector2 scroll;
+    private float messageHeight = 84;
+
+    public override Vector2 InitialSize
+    {
+        get
+        {
+            Vector2 size = base.InitialSize;
+            if (destructive) return size;
+
+            size.x = Math.Min(size.x, 420);
+            using var style = new TextBlock(GameFont.Small, TextAnchor.MiddleLeft, true, Color.white);
+            messageHeight = Mathf.Ceil(Text.CalcHeight(message, size.x - 2 * Margin));
+            float content = 44 + messageHeight + Math.Min(holders?.Length ?? 0, 5) * 54 + 36;
+            size.y = Math.Min(size.y, content + 2 * Margin + 3 * TitleTheme.CompactGap);
+            return size;
+        }
+    }
 
     public override void DoWindowContents(Rect inRect)
     {
         RectDivider layout = Layout(inRect);
-        Header(ref layout, title);
+        DrawHeader(ref layout, title);
         RectDivider buttons = Layout(layout.NewRow(36, VerticalJustification.Bottom));
-        if (TitleWidgets.Button(buttons.NewCol(104), "Cancel".Translate()))
+        float actionWidth = destructive ? 180 : Math.Min(132, (buttons.Rect.width - TitleTheme.CompactGap) / 2);
+        Rect action = buttons.NewCol(actionWidth, HorizontalJustification.Right);
+        Rect cancel = destructive ? buttons.NewCol(104) : buttons.NewCol(actionWidth, HorizontalJustification.Right);
+        if (TitleWidgets.Button(cancel, "Cancel".Translate()))
             Close();
-        if (TitleWidgets.Button(buttons.NewCol(180, HorizontalJustification.Right), confirm,
-            destructive ? ButtonKind.Danger : ButtonKind.Primary))
+        if (TitleWidgets.Button(action, confirm,
+            destructive ? ButtonKind.Danger : ButtonKind.Normal))
         {
             Close();
             accepted();
         }
-        TitleWidgets.Label(layout.NewRow(84), message, wrap: true);
+        TitleWidgets.Label(layout.NewRow(messageHeight), message, wrap: true);
         if (holders != null)
             HolderWidgets.List(layout, holders, ref scroll);
     }
@@ -32,13 +53,13 @@ internal sealed class Dialog_TitleConfirmation(string title, string message, str
     public static void Delete(Dialog_ManageTitles owner, TitleDesign design)
     {
         owner.RefreshHolders();
-        Pawn[] holders = owner.Holders(design);
+        Pawn[] holders = owner.GetDesignHolders(design);
         if (holders.Length != 0)
-            Open(new Dialog_TitleConfirmation(ManagerKeys.TitleInUse.Translate(),
+            OpenWindow(new Dialog_TitleConfirmation(ManagerKeys.TitleInUse.Translate(),
                 ManagerKeys.ReassignFirst.Translate(design.label),
-                ManagerKeys.ViewHolders.Translate(), () => Open(new Dialog_TitleHolders(owner, design)), holders, false));
+                ManagerKeys.ViewHolders.Translate(), () => OpenWindow(new Dialog_TitleHolders(owner, design)), holders, false));
         else
-            Open(new Dialog_TitleConfirmation(ManagerKeys.ConfirmDelete.Translate(design.label),
+            OpenWindow(new Dialog_TitleConfirmation(ManagerKeys.ConfirmDelete.Translate(design.label),
                 ManagerKeys.DeleteWarning.Translate(),
                 ManagerKeys.DeleteTitle.Translate(), () =>
                 {

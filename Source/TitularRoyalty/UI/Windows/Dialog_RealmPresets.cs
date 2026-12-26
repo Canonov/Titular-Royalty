@@ -45,7 +45,7 @@ internal sealed class Dialog_RealmPresets : TitleWindow
     public override void DoWindowContents(Rect inRect)
     {
         RectDivider layout = Layout(inRect);
-        Header(ref layout, PresetKeys.RealmPresets.Translate(),
+        DrawHeader(ref layout, PresetKeys.RealmPresets.Translate(),
             PresetKeys.RosterSummary.Translate(Faction.OfPlayer.Name, manager.Designs.Count, TitlePool.Capacity), true);
         if (preset == null)
         {
@@ -67,7 +67,7 @@ internal sealed class Dialog_RealmPresets : TitleWindow
             string.Equals(title.label, selected.label, StringComparison.OrdinalIgnoreCase));
         if (details.Draw(layout, selected, preset.PreviewSet, owner.Full, duplicate))
         {
-            Open(Dialog_TitleEditor.FromPreset(owner, selected));
+            OpenWindow(Dialog_TitleEditor.FromPreset(owner, selected));
             Messages.Message(PresetKeys.EditingCopy.Translate(selected.label), MessageTypeDefOf.NeutralEvent);
         }
     }
@@ -120,7 +120,7 @@ internal sealed class Dialog_RealmPresets : TitleWindow
         if (revoke)
             message = PresetKeys.RevokeWarning.Translate(reviewed.Count) + "\n" + message;
 
-        Open(new Dialog_TitleConfirmation(PresetKeys.ConfirmReplace.Translate(replacement.LabelCap),
+        OpenWindow(new Dialog_TitleConfirmation(PresetKeys.ConfirmReplace.Translate(replacement.LabelCap),
             message, revoke ? PresetKeys.RevokeAndReplace.Translate() : PresetKeys.ConfirmAction.Translate(),
             () =>
             {
@@ -138,7 +138,7 @@ internal sealed class Dialog_RealmPresets : TitleWindow
         TitleWidgets.Label(controls.NewCol(90, HorizontalJustification.Right), PresetKeys.TierCount.Translate(tiers), TitleTheme.Muted,
             align: TextAnchor.MiddleRight);
         if (TitleWidgets.Button(controls, PresetKeys.PresetSummary.Translate(preset.LabelCap, titles.Length) + "    ▾"))
-            Open(new FloatMenu(DefDatabase<RealmTypeDef>.AllDefs.Select(p =>
+            OpenWindow(new FloatMenu(DefDatabase<RealmTypeDef>.AllDefs.Select(p =>
                 new FloatMenuOption(PresetKeys.PresetSummary.Translate(p.LabelCap, p.titles?.Count ?? 0), () => Select(p))).ToList()));
     }
 
