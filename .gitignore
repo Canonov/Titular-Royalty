@@ -51,6 +51,7 @@ $RECYCLE.BIN/
 mono_crash.*
 
 # Build results
+/Current/Assemblies/TitularRoyalty.dll
 [Dd]ebug/
 [Dd]ebugPublic/
 [Rr]elease/
