@@ -6,6 +6,11 @@ namespace TitularRoyalty;
 [UsedImplicitly]
 public class TitularRoyaltyMod : Mod
 {
+    public static class PatchCategories
+    {
+        public const string VFENotEnabled = "TR_TitleIcons";
+    }
+
     public TitularRoyaltyMod(ModContentPack content) : base(content)
     {
         TRLog.Message($"Loading v{content.ModMetaData.ModVersion}");
@@ -19,7 +24,7 @@ public class TitularRoyaltyMod : Mod
         var assembly = typeof(TitularRoyaltyMod).Assembly;
 
         if (!ModsConfig.IsActive("oskarpotocki.vfe.empire"))
-            harmony.PatchCategory(assembly, TRPatchCategories.VFENotEnabled);
+            harmony.PatchCategory(assembly, PatchCategories.VFENotEnabled);
 
         harmony.PatchAllUncategorized(assembly);
     }

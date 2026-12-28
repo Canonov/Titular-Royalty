@@ -1,6 +1,7 @@
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
+// ReSharper disable InconsistentNaming
 
 namespace TitularRoyalty.Patches;
 

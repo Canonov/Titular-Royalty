@@ -58,7 +58,7 @@ public static class Patch_TitleCardHeader
 }
 
 /// <summary>VFE Empire already supplies the missing title def for hyperlinks.</summary>
-[HarmonyPatchCategory(TRPatchCategories.VFENotEnabled)]
+[HarmonyPatchCategory(TitularRoyaltyMod.PatchCategories.VFENotEnabled)]
 [HarmonyPatch(typeof(Widgets), nameof(Widgets.HyperlinkWithIcon))]
 public static class Patch_TitleIconSources
 {
